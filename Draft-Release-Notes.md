@@ -15,3 +15,11 @@ Bug Fixes
 
 Deprecations
 - Old REST API URLs without a version prefix will be removed in a future release.
+
+Sprint 04-11-2016
+
+Features
+- Improved Scale error tracking to detect task launch issues and general algorithm errors with no exit code mapping
+
+Bug Fixes
+- Fixed issues tracking NFS and database errors that occur in the pre and post tasks
