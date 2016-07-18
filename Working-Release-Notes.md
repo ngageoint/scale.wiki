@@ -1,3 +1,6 @@
+**Known Issues**
+- Over time Docker volumes created by Scale will accumulate on the nodes. These volumes will need to be deleted on a regular basis (recommended at least hourly). A script can be set up to run under cron or as a DCOS task that periodically deletes any dangling Docker volumes.
+
 **Sprint 07-04-2016**
 
 New Features
