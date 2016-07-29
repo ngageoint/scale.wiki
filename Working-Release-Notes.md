@@ -6,7 +6,6 @@
 New Features
 - Refactored ingest process to allow Strike monitors; one monitor allows the previous capability of monitoring a file system directory and a new monitor allows the polling of an SQS queue for file creation notifications for an S3 bucket. **This requires mounting each Strike's mount field location on each node (i.e. a Strike with mount "host:/my/path" must have that NFS remote path mounted on each node as "/my/path"). This is needed for an automatically created host workspace for each Strike that represents the old mount location.** ([Issue 19](https://github.com/ngageoint/scale/issues/19))
 - New REST API for retrieving a list of currently PENDING jobs, similar to the list of RUNNING jobs ([Issue 283](https://github.com/ngageoint/scale/issues/283))
-- New UI page to visualize all products created from an ingested source file ([Issue 380](https://github.com/ngageoint/scale/issues/380))
 
 Enhancements/Updates
 - Improvement to UI Nodes page ([Issue 331](https://github.com/ngageoint/scale/issues/331))
