@@ -1,21 +1,26 @@
+Breaking Changes
+================
+- New environment variables are required to connect Scale to logstash (env SCALE_LOGGING_ADDRESS) and ElasticSearch (env SCALE_ELASTICSEARCH_URL) for the new logging capability. Alternatively in a DC/OS environment you can set DEPLOY_LOGGING to 'true', which will automatically deploy logstash and ElasticSearch in DC/OS for you. See the docs for more info.
+
 Known Issues
 ============
 - Over time Docker volumes created by Scale will accumulate on the nodes. These volumes will need to be deleted on a regular basis (recommended at least hourly). A script can be set up to run under cron or as a DC/OS task that periodically deletes any dangling Docker volumes.
 
------ Sprint MM-DD-2016 -----
-=====================
-
 New Features
 ============
-- N/A
+- New logging capability utilizing logstash and ElasticSearch ([Issue 15](https://github.com/ngageoint/scale/issues/15))
+- New env var CONFIG_URI allows Scale to pass a Docker credentials file to Mesos for running Docker tasks ([Issue 370](https://github.com/ngageoint/scale/issues/370))
 
 Enhancements/Updates
 ====================
-- N/A
+- Associated jobs and products are now displayed on the UI ingest detail page ([Issue 380](https://github.com/ngageoint/scale/issues/380))
+- Minor improvement to handling of Scale Docker image tagging ([Issue 419](https://github.com/ngageoint/scale/issues/419))
+- Added documentation for Job Configuration, a JSON document schema used internally by Scale ([Issue 218](https://github.com/ngageoint/scale/issues/218))
 
 Bug Fixes
 =========
-- N/A
+- Fixes made to the UI nodes page ([Issue 410](https://github.com/ngageoint/scale/issues/410), [Issue 408](https://github.com/ngageoint/scale/issues/408))
+- Unit test correction involving the mesos.interface Python library ([Issue 391](https://github.com/ngageoint/scale/issues/391))
 
 JSON Schema Changes
 ===================
@@ -27,4 +32,4 @@ Database Migrations
 
 Deprecations
 ============
-- N/A
+- The old REST API endpoint for retrieving job execution logs is deprecated in favor of a new, more powerful, log API. See the REST API documentation for details.
