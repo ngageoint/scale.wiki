@@ -28,7 +28,7 @@ JSON Schema Changes
 
 Database Migrations
 ===================
-- N/A
+- The job_exe current_stdout_url and current_stderr_url fields are removed as part of the new logging capability.
 
 Deprecations
 ============
