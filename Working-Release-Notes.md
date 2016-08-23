@@ -1,6 +1,11 @@
 Breaking Changes
 ================
-- New environment variables are required to connect Scale to logstash (env SCALE_LOGGING_ADDRESS) and ElasticSearch (env SCALE_ELASTICSEARCH_URL) for the new logging capability. Alternatively in a DC/OS environment you can set DEPLOY_LOGGING to 'true', which will automatically deploy logstash and ElasticSearch in DC/OS for you. See the docs for more info.
+- New environment variables are required to connect Scale to logstash (env SCALE_LOGGING_ADDRESS) and ElasticSearch (env SCALE_ELASTICSEARCH_URL) for the new logging capability. Alternatively in a DC/OS environment you can set DEPLOY_LOGGING to 'true', which will automatically deploy logstash in DC/OS for you. See the docs for more info.
+
+Deprecated
+==========
+- Use of the REST API without the version in the URL is deprecated. Please add the v3 version to your REST API calls. See the REST API documentation for more details.
+- The old REST API endpoint for retrieving job execution logs is deprecated in favor of a new, more powerful, log API. See the REST API documentation for details.
 
 Known Issues
 ============
@@ -29,7 +34,3 @@ JSON Schema Changes
 Database Migrations
 ===================
 - The job_exe current_stdout_url and current_stderr_url fields are removed as part of the new logging capability.
-
-Deprecations
-============
-- The old REST API endpoint for retrieving job execution logs is deprecated in favor of a new, more powerful, log API. See the REST API documentation for details.
