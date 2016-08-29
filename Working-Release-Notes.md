@@ -15,17 +15,25 @@ New Features
 ============
 - New logging capability utilizing logstash and ElasticSearch ([Issue 15](https://github.com/ngageoint/scale/issues/15))
 - New env var CONFIG_URI allows Scale to pass a Docker credentials file to Mesos for running Docker tasks ([Issue 370](https://github.com/ngageoint/scale/issues/370))
+- New UI page for creating and managing Strikes [Issue 287](https://github.com/ngageoint/scale/issues/287)
 
 Enhancements/Updates
 ====================
 - Associated jobs and products are now displayed on the UI ingest detail page ([Issue 380](https://github.com/ngageoint/scale/issues/380))
 - Minor improvement to handling of Scale Docker image tagging ([Issue 419](https://github.com/ngageoint/scale/issues/419))
 - Added documentation for Job Configuration, a JSON document schema used internally by Scale ([Issue 218](https://github.com/ngageoint/scale/issues/218))
+- UI now uses the REST API version prefix [Issue 411](https://github.com/ngageoint/scale/issues/411)
+- Metrics page now shows total sum/count [Issue 433](https://github.com/ngageoint/scale/issues/433)
+- System job types can now be paused [Issue 393](https://github.com/ngageoint/scale/issues/393)
 
 Bug Fixes
 =========
 - Fixes made to the UI nodes page ([Issue 410](https://github.com/ngageoint/scale/issues/410), [Issue 408](https://github.com/ngageoint/scale/issues/408))
 - Unit test correction involving the mesos.interface Python library ([Issue 391](https://github.com/ngageoint/scale/issues/391))
+- Fixed job re-queue button on job detail page ([Issue 427](https://github.com/ngageoint/scale/issues/427))
+- Fixed recipe trigger page not handling data_types field [Issue 428](https://github.com/ngageoint/scale/issues/428)
+- Fixed pausing/resuming a node on the nodes page [Issue 426](https://github.com/ngageoint/scale/issues/426)
+- Fixed various issues with nodes REST API [Issue 418](https://github.com/ngageoint/scale/issues/418)
 
 JSON Schema Changes
 ===================
