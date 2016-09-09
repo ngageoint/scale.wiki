@@ -25,6 +25,9 @@ Enhancements/Updates
 - UI now uses the REST API version prefix [Issue 411](https://github.com/ngageoint/scale/issues/411)
 - Metrics page now shows total sum/count [Issue 433](https://github.com/ngageoint/scale/issues/433)
 - System job types can now be paused [Issue 393](https://github.com/ngageoint/scale/issues/393)
+- Improved scheduler response to Mesos status updates; also the database now stores all Mesos task status updates [Issue 412](https://github.com/ngageoint/scale/issues/412)
+- Added file name filtering on the ingests page [Issue 60](https://github.com/ngageoint/scale/issues/60)
+- Added additional task/execution information to the job detail page [Issue 430](https://github.com/ngageoint/scale/issues/430)
 
 Bug Fixes
 =========
@@ -34,6 +37,8 @@ Bug Fixes
 - Fixed recipe trigger page not handling data_types field [Issue 428](https://github.com/ngageoint/scale/issues/428)
 - Fixed pausing/resuming a node on the nodes page [Issue 426](https://github.com/ngageoint/scale/issues/426)
 - Fixed various issues with nodes REST API [Issue 418](https://github.com/ngageoint/scale/issues/418)
+- Fixed issue where finished tasks were not getting exit codes set to 0 [Issue 359](https://github.com/ngageoint/scale/issues/359)
+- Fixed bug where unset CONFIG_URI environment variables caused the scheduler to fail [Issue 456](https://github.com/ngageoint/scale/issues/456)
 
 JSON Schema Changes
 ===================
@@ -42,3 +47,4 @@ JSON Schema Changes
 Database Migrations
 ===================
 - The job_exe current_stdout_url and current_stderr_url fields are removed as part of the new logging capability.
+- A new table named task_update is created to hold all task status updates from Mesos.
