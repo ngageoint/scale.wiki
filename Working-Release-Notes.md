@@ -16,6 +16,8 @@ New Features
 - New logging capability utilizing logstash and ElasticSearch ([Issue 15](https://github.com/ngageoint/scale/issues/15))
 - New env var CONFIG_URI allows Scale to pass a Docker credentials file to Mesos for running Docker tasks ([Issue 370](https://github.com/ngageoint/scale/issues/370))
 - New UI page for creating and managing Strikes ([Issue 287](https://github.com/ngageoint/scale/issues/287))
+- New S3 mounting feature to improve performance for jobs that read only a small part of a large file from an S3 bucket ([Issue 389](https://github.com/ngageoint/scale/issues/389))
+- New REST API allowing the user to re-process a recipe ([Issue 457](https://github.com/ngageoint/scale/issues/457))
 
 Enhancements/Updates
 ====================
@@ -28,6 +30,10 @@ Enhancements/Updates
 - Improved scheduler response to Mesos status updates; also the database now stores all Mesos task status updates ([Issue 412](https://github.com/ngageoint/scale/issues/412))
 - Added file name filtering on the ingests page ([Issue 60](https://github.com/ngageoint/scale/issues/60))
 - Added additional task/execution information to the job detail page ([Issue 430](https://github.com/ngageoint/scale/issues/430))
+- Errors with a results manifest now result in the job being tagged with algorithm errors instead of system errors ([Issue 129](https://github.com/ngageoint/scale/issues/129))
+- The Scale scheduler and jobs now reconnect to logstash if it goes down and comes back up ([Issue 478](https://github.com/ngageoint/scale/issues/478))
+- The Scale web server and logstash now reconnect to ElasticSearch if one or more executors go down ([Issue 442](https://github.com/ngageoint/scale/issues/442))
+- On Scale scheduler restart, the Scale logstash container is also restarted automatically ([Issue 441](https://github.com/ngageoint/scale/issues/441))
 
 Bug Fixes
 =========
@@ -39,6 +45,11 @@ Bug Fixes
 - Fixed various issues with nodes REST API ([Issue 418](https://github.com/ngageoint/scale/issues/418))
 - Fixed issue where finished tasks were not getting exit codes set to 0 ([Issue 359](https://github.com/ngageoint/scale/issues/359))
 - Fixed bug where unset CONFIG_URI environment variables caused the scheduler to fail ([Issue 456](https://github.com/ngageoint/scale/issues/456))
+- Fixed error display on the log page ([Issue 473](https://github.com/ngageoint/scale/issues/473))
+- Fixed bug preventing the saving of data types in recipe triggers ([Issue 474](https://github.com/ngageoint/scale/issues/474))
+- Fixed bug where incorrect use of the HTTP IF_MODIFIED_SINCE header was causing only partial logs to be visible within Scale ([Issue 434](https://github.com/ngageoint/scale/issues/434))
+- Fixed bug where not all nodes would appear on the nodes page ([Issue 466](https://github.com/ngageoint/scale/issues/466))
+- Fixed bug with creating a new Strike on the Strike page ([Issue 460](https://github.com/ngageoint/scale/issues/460))
 
 JSON Schema Changes
 ===================
