@@ -34,6 +34,12 @@ Enhancements/Updates
 - The Scale scheduler and jobs now reconnect to logstash if it goes down and comes back up ([Issue 478](https://github.com/ngageoint/scale/issues/478))
 - The Scale web server and logstash now reconnect to ElasticSearch if one or more executors go down ([Issue 442](https://github.com/ngageoint/scale/issues/442))
 - On Scale scheduler restart, the Scale logstash container is also restarted automatically ([Issue 441](https://github.com/ngageoint/scale/issues/441))
+- Scale UI displays information on superseded recipes ([Issue 345](https://github.com/ngageoint/scale/issues/345))
+- Scale IO displays information on superseded jobs ([Issue 344](https://github.com/ngageoint/scale/issues/344))
+- Updated job REST API to allow filter control for superseded jobs ([Issue 497](https://github.com/ngageoint/scale/issues/497))
+- Updated recipe REST API to allow filter control for superseded recipes ([Issue 495](https://github.com/ngageoint/scale/issues/495))
+- Updated sources REST API to include superseded fields ([Issue 483](https://github.com/ngageoint/scale/issues/483))
+- Scale now also recognizes the ".nitf" extension for NITF files ([Issue 479](https://github.com/ngageoint/scale/issues/479))
 
 Bug Fixes
 =========
@@ -50,6 +56,7 @@ Bug Fixes
 - Fixed bug where incorrect use of the HTTP IF_MODIFIED_SINCE header was causing only partial logs to be visible within Scale ([Issue 434](https://github.com/ngageoint/scale/issues/434))
 - Fixed bug where not all nodes would appear on the nodes page ([Issue 466](https://github.com/ngageoint/scale/issues/466))
 - Fixed bug with creating a new Strike on the Strike page ([Issue 460](https://github.com/ngageoint/scale/issues/460))
+- Fixed bug where HTTP 500 was returned when queuing a new job via the REST API ([Issue 508](https://github.com/ngageoint/scale/issues/508))
 
 JSON Schema Changes
 ===================
