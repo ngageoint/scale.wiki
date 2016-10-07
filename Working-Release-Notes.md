@@ -35,7 +35,7 @@ Enhancements/Updates
 - The Scale web server and logstash now reconnect to ElasticSearch if one or more executors go down ([Issue 442](https://github.com/ngageoint/scale/issues/442))
 - On Scale scheduler restart, the Scale logstash container is also restarted automatically ([Issue 441](https://github.com/ngageoint/scale/issues/441))
 - Scale UI displays information on superseded recipes ([Issue 345](https://github.com/ngageoint/scale/issues/345))
-- Scale IO displays information on superseded jobs ([Issue 344](https://github.com/ngageoint/scale/issues/344))
+- Scale UI displays information on superseded jobs ([Issue 344](https://github.com/ngageoint/scale/issues/344))
 - Updated job REST API to allow filter control for superseded jobs ([Issue 497](https://github.com/ngageoint/scale/issues/497))
 - Updated recipe REST API to allow filter control for superseded recipes ([Issue 495](https://github.com/ngageoint/scale/issues/495))
 - Updated sources REST API to include superseded fields ([Issue 483](https://github.com/ngageoint/scale/issues/483))
