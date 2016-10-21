@@ -1,11 +1,11 @@
 Breaking Changes
 ================
-- New environment variables are required to connect Scale to logstash (env SCALE_LOGGING_ADDRESS) and ElasticSearch (env SCALE_ELASTICSEARCH_URL) for the new logging capability. Alternatively in a DC/OS environment you can set DEPLOY_LOGGING to 'true', which will automatically deploy logstash in DC/OS for you. See the docs for more info.
+- The new logging system requires Scale to have access to a logstash Docker image and access to an ElasticSearch cluster. New environment variables are required to connect Scale to logstash (env SCALE_LOGGING_ADDRESS) and ElasticSearch (env SCALE_ELASTICSEARCH_URL). See the documentation for more info.
+- Use of the REST API without a version in the URL is now removed. All REST API calls now require an explicit version specified in the URL (ex. http://host.domain/api/v3/status/). Right now both v3 and v4 versions are supported. See the REST API documentation for more details.
 
 Deprecated
 ==========
-- Use of the REST API without the version in the URL is deprecated. Please add the v3 version to your REST API calls. See the REST API documentation for more details.
-- The old REST API endpoint for retrieving job execution logs is deprecated in favor of a new, more powerful, log API. See the REST API documentation for details.
+- The v3 version of the REST API is now deprecated. We recommend that you migrate all use of the Scale REST API to use the new v4 REST API. There are only a few changes between v3 and v4 (see REST documentation), so migration should not be too difficult.
 
 Known Issues
 ============
@@ -13,11 +13,13 @@ Known Issues
 
 New Features
 ============
-- New logging capability utilizing logstash and ElasticSearch ([Issue 15](https://github.com/ngageoint/scale/issues/15))
+- New logging capability utilizing logstash and ElasticSearch ([Issue 15](https://github.com/ngageoint/scale/issues/15), also many other issues)
 - New env var CONFIG_URI allows Scale to pass a Docker credentials file to Mesos for running Docker tasks ([Issue 370](https://github.com/ngageoint/scale/issues/370))
 - New UI page for creating and managing Strikes ([Issue 287](https://github.com/ngageoint/scale/issues/287))
 - New S3 mounting feature to improve performance for jobs that read only a small part of a large file from an S3 bucket ([Issue 389](https://github.com/ngageoint/scale/issues/389))
 - New REST API allowing the user to re-process a recipe ([Issue 457](https://github.com/ngageoint/scale/issues/457))
+- New capability to create "batches" that re-process a large collection of recipes through the REST API ([Issue 54](https://github.com/ngageoint/scale/issues/54), [Issue 63](https://github.com/ngageoint/scale/issues/63), [Issue 64](https://github.com/ngageoint/scale/issues/64), [Issue 65](https://github.com/ngageoint/scale/issues/65))
+- v3 REST API is deprecated in favor of the new v4 REST API; also the deprecated ability to omit a version in the URL (which defaulted to v3) has been removed ([Issue 536](https://github.com/ngageoint/scale/issues/536))
 
 Enhancements/Updates
 ====================
@@ -40,6 +42,8 @@ Enhancements/Updates
 - Updated recipe REST API to allow filter control for superseded recipes ([Issue 495](https://github.com/ngageoint/scale/issues/495))
 - Updated sources REST API to include superseded fields ([Issue 483](https://github.com/ngageoint/scale/issues/483))
 - Scale now also recognizes the ".nitf" extension for NITF files ([Issue 479](https://github.com/ngageoint/scale/issues/479))
+- Scale UI now tails job logs using the new logging system ([Issue 472](https://github.com/ngageoint/scale/issues/472))
+- Improvements to the Scale DC/OS package ([Issue 507](https://github.com/ngageoint/scale/issues/507), [Issue 546](https://github.com/ngageoint/scale/issues/546), [Issue 547](https://github.com/ngageoint/scale/issues/547), [Issue 557](https://github.com/ngageoint/scale/issues/557))
 
 Bug Fixes
 =========
@@ -57,6 +61,13 @@ Bug Fixes
 - Fixed bug where not all nodes would appear on the nodes page ([Issue 466](https://github.com/ngageoint/scale/issues/466))
 - Fixed bug with creating a new Strike on the Strike page ([Issue 460](https://github.com/ngageoint/scale/issues/460))
 - Fixed bug where HTTP 500 was returned when queuing a new job via the REST API ([Issue 508](https://github.com/ngageoint/scale/issues/508))
+- Improved performance for post-task database query ([Issue 44](https://github.com/ngageoint/scale/issues/44))
+- Fixed bug where database integer overflows caused failures in the Scale daily metrics generation ([Issue 525](https://github.com/ngageoint/scale/issues/525))
+- Bug fix for the Re-queue Job REST API ([Issue 532](https://github.com/ngageoint/scale/issues/532))
+- Fixed bug causing job failures for optional inputs ([Issue 485](https://github.com/ngageoint/scale/issues/485))
+- Bug fix so that invalid geometries in results manifests result in an "Invalid Results Manifest" error ([Issue 509](https://github.com/ngageoint/scale/issues/509))
+- Removed unnecessary stderr logging from pre and post tasks ([Issue 446](https://github.com/ngageoint/scale/issues/446))
+- Bug fix allowing the UI recipe editor to accept not filling in a media type ([Issue 511](https://github.com/ngageoint/scale/issues/511))
 
 JSON Schema Changes
 ===================
@@ -66,3 +77,5 @@ Database Migrations
 ===================
 - The job_exe current_stdout_url and current_stderr_url fields are removed as part of the new logging capability.
 - A new table named task_update is created to hold all task status updates from Mesos.
+- New tables are created for the new batch feature.
+- Some metrics table fields have been converted from Integer to BigInteger to handle large metric values.
