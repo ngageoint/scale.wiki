@@ -16,7 +16,7 @@ Known Issues
 
 New Features
 ============
-- New logging capability utilizing logstash and ElasticSearch ([Issue 15](https://github.com/ngageoint/scale/issues/15), also many other issues)
+- New logging capability utilizing logstash and ElasticSearch ([Issue 15](https://github.com/ngageoint/scale/issues/15), also many other issues). The new logging capability greatly improves scheduler performance as the scheduler no longer has to collect logs after a job completes. Also the logging display in the Scale UI now joins messages from stdout and stderr into a single stream that highlights the stderr messages in red. With log messages stored in ElasticSearch, users now have the option of using additional tools on top of ElasticSearch (such as Kibana) for searching/analyzing Scale logs.
 - New env var CONFIG_URI allows Scale to pass a Docker credentials file to Mesos for running Docker tasks ([Issue 370](https://github.com/ngageoint/scale/issues/370))
 - New UI page for creating and managing Strikes ([Issue 287](https://github.com/ngageoint/scale/issues/287))
 - New S3 mounting feature to improve performance for jobs that read only a small part of a large file from an S3 bucket ([Issue 389](https://github.com/ngageoint/scale/issues/389))
