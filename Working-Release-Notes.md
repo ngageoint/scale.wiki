@@ -19,11 +19,11 @@ New Features
 
 Enhancements/Updates
 ====================
-- N/A
+- Batches can now be run on recipes based on input file data time ([Issue 580](https://github.com/ngageoint/scale/issues/580))
 
 Bug Fixes
 =========
-- N/A
+- Fixed DC/OS health check for the Scale webserver ([Issue 568](https://github.com/ngageoint/scale/issues/568))
 
 JSON Schema Changes
 ===================
