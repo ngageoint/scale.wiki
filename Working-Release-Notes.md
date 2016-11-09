@@ -32,4 +32,4 @@ JSON Schema Changes
 
 Database Migrations
 ===================
-- N/A
+- A new table called recipe_file is created to support [Issue 580](https://github.com/ngageoint/scale/issues/580). It will be populated with the input files for each existing recipe, possibly taking a while to complete based upon how large your recipe table is.
