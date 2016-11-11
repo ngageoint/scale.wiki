@@ -20,7 +20,6 @@ New Features
 Enhancements/Updates
 ====================
 - Batches can now be run on recipes based on input file data time ([Issue 580](https://github.com/ngageoint/scale/issues/580))
-- Overview page can now filter out R&D algorithms ([Issue 539](https://github.com/ngageoint/scale/issues/539))
 
 Bug Fixes
 =========
