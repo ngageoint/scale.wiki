@@ -26,6 +26,8 @@ Enhancements/Updates
 - Inactive jobs can now be filtered out of the REST API ([Issue 604](https://github.com/ngageoint/scale/issues/604))
 - The ingest table can now be filtered by Strike ([Issue 323](https://github.com/ngageoint/scale/issues/323))
 - Added link to job details on Strike detail page ([Issue 571](https://github.com/ngageoint/scale/issues/571))
+- Added meta-data labels to the Scale Docker image ([Issue 630](https://github.com/ngageoint/scale/issues/630))
+- Improved Scale's handling of lost Mesos tasks and ability to reconcile long-running tasks ([Issue 629](https://github.com/ngageoint/scale/issues/629))
 
 Bug Fixes
 =========
@@ -33,6 +35,10 @@ Bug Fixes
 - Fixed REST API to work within the context of the DC/OS /service URL ([Issue 569](https://github.com/ngageoint/scale/issues/569))
 - Fixed S3 Strike monitor to periodically reload configuration ([Issue 617](https://github.com/ngageoint/scale/issues/617))
 - Fixed issue in batch creator job ([Issue 603](https://github.com/ngageoint/scale/issues/603))
+- Fixed job type filter on failure rates page ([Issue 566](https://github.com/ngageoint/scale/issues/566))
+- Fixed bug with querying ElasticSearch for job execution logs ([Issue 633](https://github.com/ngageoint/scale/issues/633))
+- Fixed bug in handling empty S3 credential fields ([Issue 615](https://github.com/ngageoint/scale/issues/615))
+- Fixed deployment bug where sometimes the Scale webserver or logstash apps would not destroy/re-create correctly ([Issue 594](https://github.com/ngageoint/scale/issues/594))
 
 JSON Schema Changes
 ===================
