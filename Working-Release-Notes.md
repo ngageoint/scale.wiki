@@ -21,6 +21,7 @@ New Features
 Enhancements/Updates
 ====================
 - Update to detect errors where a Docker container terminates unexpectedly ([Issue 625](https://github.com/ngageoint/scale/issues/625))
+- Update to Scale container cleanup to improve efficiency and possibly eliminate a failure condition ([Issue 678](https://github.com/ngageoint/scale/issues/678))
 
 Bug Fixes
 =========
@@ -28,6 +29,7 @@ Bug Fixes
 - Fixed UI bug where log polling did not stop after closing the window ([Issue 658](https://github.com/ngageoint/scale/issues/658))
 - Fixed the query for unpublishing products to be much more efficient ([Issue 653](https://github.com/ngageoint/scale/issues/653))
 - Improved efficiency for the ingest status REST API to prevent timeouts on the data feed page ([Issue 637](https://github.com/ngageoint/scale/issues/637), [Issue 663](https://github.com/ngageoint/scale/issues/663))
+- Property inputs now affect created product UUIDs ([Issue 685](https://github.com/ngageoint/scale/issues/685))
 
 JSON Schema Changes
 ===================
