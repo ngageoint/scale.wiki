@@ -15,15 +15,18 @@ Known Issues
 
 New Features
 ============
-- N/A
+- Scale will now submit tasks to pull the Scale Docker image on each node after the node has completed initial cleanup. This ensures that the Docker pull occurs within a task, allowing for more control and prevents initial pre-tasks and system jobs from failing due to Docker pull issues. ([Issue 614](https://github.com/ngageoint/scale/issues/614))
+- The timeout system has been modified so that the job type timeout applies specifically to the main algorithm task, not the entire job execution. In addition, appropriate timeouts and reconciliation is performed for each task's staging and running duration. This will improve Scale's resiliency, as well as convey the actual problem when a timeout occurs. ([Issue 596](https://github.com/ngageoint/scale/issues/596))
 
 Enhancements/Updates
 ====================
-- N/A
+- System job timeouts are now system errors instead of algorithm errors ([Issue 632](https://github.com/ngageoint/scale/issues/632))
+- Improved build system to optionally install/not install epel-release ([Issue 676](https://github.com/ngageoint/scale/issues/676))
 
 Bug Fixes
 =========
-- N/A
+- Fixed bug with extra inputs in a job's data JSON that are not defined within the job type interface ([Issue 666](https://github.com/ngageoint/scale/issues/666))
+- Fixed bug with S3 bucket validation ([Issue 667](https://github.com/ngageoint/scale/issues/667))
 
 JSON Schema Changes
 ===================
