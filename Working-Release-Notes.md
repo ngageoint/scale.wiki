@@ -27,6 +27,7 @@ Bug Fixes
 =========
 - Fixed bug with extra inputs in a job's data JSON that are not defined within the job type interface ([Issue 666](https://github.com/ngageoint/scale/issues/666))
 - Fixed bug with S3 bucket validation ([Issue 667](https://github.com/ngageoint/scale/issues/667))
+- Fixed bug where timed out job executions were failing to be cleaned up ([Issue 704](https://github.com/ngageoint/scale/issues/704))
 
 JSON Schema Changes
 ===================
