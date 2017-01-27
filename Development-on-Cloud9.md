@@ -1,5 +1,3 @@
-# Development on Cloud9
-
 Cloud 9 comes with built in support for PostGres / PostGIS databases, making development of Scale quite straight forward. If you wish to get up and running quickly the following commands can be used:
 
 ```bash
