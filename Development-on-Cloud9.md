@@ -28,5 +28,5 @@ DATABASES = {
     },
 }
 EOF
-export DJANGO_SETTINGS_MODULE=scale.local_settings_dev.py
+export DJANGO_SETTINGS_MODULE=scale.local_settings_dev
 ```
