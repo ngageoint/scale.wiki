@@ -2,14 +2,16 @@ I need to throw together a workspace real quick to test list_files capability. I
 
 ```python
 from storage.test.utils import create_workspace
+from datetime import datetime
 json_config = {'version':'1.0','broker':{'type':'host','host_path':'/home/ubuntu/test'}}
-workspace = create_workspace(name='test-dir', json_config=json_config)
+workspace = create_workspace(name=datetime.utcnow().isoformat(), json_config=json_config)
 ```
 
 ```python
 from storage.test.utils import create_workspace
-json_config = {'version':'1.0','broker':{'type':'host','host_path':'/home/workspace/scale'}}
-workspace = create_workspace(name='scale-code', json_config=json_config)
+from datetime import datetime
+json_config = {'version':'1.0','broker':{'type':'host','host_path':'/home/ubuntu/workspace/scale'}}
+workspace = create_workspace(name=datetime.utcnow().isoformat(), json_config=json_config)
 ```
 
 ```python
