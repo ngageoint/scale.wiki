@@ -1,18 +1,25 @@
-Cloud 9 comes with built in support for PostGres / PostGIS databases, making development of Scale quite straight forward. If you wish to get up and running quickly with a hosted Cloud 9 environment, run the following commands can be used:
+Cloud 9 comes with built in support for PostGres / PostGIS databases, making development of Scale quite straight forward. If you wish to get up and running quickly with a hosted Cloud 9 environment, the following commands can be used with `scale` as your CWD:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y postgresql postgresql-contrib postgis postgresql-9.3-postgis-2.1
+sudo apt-get install -y postgresql postgresql-contrib postgis
+# This will work on Ubuntu 16+
+sudo systemctl enable postgresql
+sudo systemctl start postgresql
+# This will work on Ubuntu 14.04
+sudo service postgresql start
+
 sudo pip install -r pip/build_linux.txt
 
 cat << EOF > database-commands.sql
 CREATE USER scale PASSWORD 'scale' SUPERUSER;
 CREATE DATABASE scale OWNER=scale;
 EOF
-psql -f database-commands.sql
-psql scale -c 'CREATE EXTENSION postgis'
+sudo su - postgres -c "psql -f database-commands.sql"
+sudo su - postgres -c "psql scale -c 'CREATE EXTENSION postgis'"
 
-cat << EOF >> scale/local_settings_dev.py
+cp scale/local_settings_dev.py scale/local_settings.py
+cat << EOF >> scale/local_settings.py
 POSTGIS_TEMPLATE = 'template_postgis'
 
 # Example settings for using PostgreSQL database with PostGIS.
@@ -28,32 +35,4 @@ DATABASES = {
     },
 }
 EOF
-export DJANGO_SETTINGS_MODULE=scale.local_settings_dev
 ```
-
-If you opt to run a self-hosted Cloud 9 SSH environment you will need to take note of the following changes: 
-
- - This command ties directly to the Ubuntu version (14.04 in this case):
-   
-   ```
-   sudo apt-get install -y postgresql postgresql-contrib postgis postgresql-9.3-postgis-2.1
-   ```
-   - For Ubuntu 16.04, your will likely need to use this line instead: 
-      
-      ```
-      sudo apt-get install -y postgresql postgresql-contrib postgis postgresql-9.5-postgis-2.1
-      ```
-
-- These two lines assume your user account is a postgres superuser: 
-   
-   ```
-   psql -f database-commands.sql
-   psql scale -c 'CREATE EXTENSION postgis'
-   ```
-   - This is most likely not the case on a self-hosted setup, so to run the ```.sql``` file do the following:
-      
-      ```
-      sudo su - postgres
-      /path/to/database-commands.sql
-      exit
-      ```
