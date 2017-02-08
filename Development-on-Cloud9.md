@@ -35,4 +35,8 @@ DATABASES = {
     },
 }
 EOF
+
+# Load up database with schema migrations to date and fixtures
+python manage.py migrate
+python manage.py load_all_data
 ```
