@@ -204,5 +204,5 @@ from datetime import datetime
 from ingest.models import Scan
 
 json_config = {"version": "1.0","workspace":"s3-direct","scanner":{"type":"s3"},"recursive":True,"files_to_ingest":[{"filename_regex":".*","data_types":["all_my_mounted_files"]}]}
-Scan.objects.create_scan(name='scan-%s' % datetime.utcnow().isoformat(), configuration=json_config)
+Scan.objects.create_scan('scan-%s' % datetime.utcnow().isoformat(),'scan-test','no-frigging-way',json_config)
 ```
