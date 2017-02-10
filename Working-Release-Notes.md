@@ -22,6 +22,8 @@ Enhancements/Updates
 ====================
 - System job timeouts are now system errors instead of algorithm errors ([Issue 632](https://github.com/ngageoint/scale/issues/632))
 - Improved build system to optionally install/not install epel-release ([Issue 676](https://github.com/ngageoint/scale/issues/676))
+- Created system errors for missing and deleted job input files, as well as added new field to indicate which errors should be automatically retried ([Issue 700](https://github.com/ngageoint/scale/issues/700))
+- The scale_file, product_file and source_file tables were refactored to improve database performance when querying for files ([Issue 708](https://github.com/ngageoint/scale/issues/708))
 
 Bug Fixes
 =========
@@ -35,4 +37,5 @@ JSON Schema Changes
 
 Database Migrations
 ===================
-- N/A
+- A new field, should_be_retried, is added to the error table to indicate which errors should be automatically retried.
+- There are significant database changes as a result of the scale_file refactor. The ingest and file_ancestry_link tables have their source_file and product_file foreign keys changed to be based on scale_file.id. The fields in source_file and product_file are added to the scale_file table. Temporary copies of the source_file and product_file tables are made, those two tables are dropped, and the copied source and product data is merged into the scale_file table. In addition, the scale_file table has a new field called file_type that indicates if a file is a 'SOURCE' or 'PRODUCT'. New indexes are set up for the new scale_file fields. **This migration is very expensive and can take a considerable amount of time depending on the size of the scale_file table. As one reference point, the migration took approximately 3 hours to perform with a scale_file table containing approximately 4 million rows.**
