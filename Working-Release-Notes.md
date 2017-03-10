@@ -37,4 +37,4 @@ JSON Schema Changes
 
 Database Migrations
 ===================
-- For the new scan capability, a new table called scan is created. Also a new nullable field called scan has been added to the ingest table, as well as making the ingest.strike field nullable as well.
+- For the new scan capability, a new table called scan is created. Also a new nullable field called scan has been added to the ingest table, as well as making the ingest.strike field nullable.
