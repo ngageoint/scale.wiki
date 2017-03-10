@@ -15,15 +15,21 @@ Known Issues
 
 New Features
 ============
-- N/A
+- New capability for a batch to create recipes from source files using an existing recipe trigger rule or a custom rule ([Issue 585](https://github.com/ngageoint/scale/issues/585))
+- New REST API to retrieve the jobs associated with a source file ([Issue 740](https://github.com/ngageoint/scale/issues/740))
+- New capability to scan a workspace to ingest existing files ([Issue 589](https://github.com/ngageoint/scale/issues/589))
+- New page for creating and managing batches ([Issue 739](https://github.com/ngageoint/scale/issues/739))
 
 Enhancements/Updates
 ====================
-- N/A
+- Improved performance of the various product REST APIs ([Issue 754](https://github.com/ngageoint/scale/issues/754))
+- Scale web UI now allows access to navigation links while a page is loading ([Issue 746](https://github.com/ngageoint/scale/issues/746))
 
 Bug Fixes
 =========
-- N/A
+- Fixed issue where the logstash and low disk space health check failures would cause a node to permanently remain in a degraded state ([Issue 749](https://github.com/ngageoint/scale/issues/749))
+- Fixed rare issue that would cause a scheduler crash ([Issue 748](https://github.com/ngageoint/scale/issues/748))
+- Fixed incorrect workspace URL on an ingest page ([Issue 730](https://github.com/ngageoint/scale/issues/730))
 
 JSON Schema Changes
 ===================
