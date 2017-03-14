@@ -2,7 +2,7 @@ Cloud 9 comes with built in support for PostGres / PostGIS databases, making dev
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y postgresql postgresql-contrib postgis
+sudo apt-get install -y postgresql postgresql-contrib postgresql-9.3-postgis-2.1
 # This will work on Ubuntu 16+
 sudo systemctl enable postgresql
 sudo systemctl start postgresql
