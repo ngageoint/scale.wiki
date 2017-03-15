@@ -1,7 +1,7 @@
 Cloud 9 comes with built in support for PostGres / PostGIS databases, making development of Scale quite straight forward. If you wish to get up and running quickly with a hosted Cloud 9 environment, the following commands can be used with `scale` as your CWD:
 
 ```bash
-# Clean up 
+# Clean up old Postgres and install 9.4 version
 sudo service postgresql stop
 sudo apt-get --purge remove -y postgresql\*
 sudo su -c 'echo "deb http://apt.postgresql.org/pub/repos/apt/ trusty-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
