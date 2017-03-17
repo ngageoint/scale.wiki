@@ -16,6 +16,9 @@ sudo systemctl start postgresql
 # This will work on Ubuntu 14.04
 sudo service postgresql start
 
+# Install all python dependencies (gotta pin setuptools due to errors during pycparser install)
+sudo pip install -U pip
+sudo pip install setuptools==33.1.1
 sudo pip install -r pip/build_linux.txt
 
 cat << EOF > database-commands.sql
