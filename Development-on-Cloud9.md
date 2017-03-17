@@ -17,6 +17,7 @@ sudo systemctl start postgresql
 sudo service postgresql start
 
 # Install all python dependencies (gotta pin setuptools due to errors during pycparser install)
+sudo apt-get install build-essential libssl-dev libffi-dev python-dev
 sudo pip install -U pip
 sudo pip install setuptools==33.1.1
 sudo pip install -r pip/build_linux.txt
