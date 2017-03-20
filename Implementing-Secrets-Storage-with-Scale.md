@@ -5,15 +5,21 @@ Starting with version `4.4`, Scale supports the use of an external secrets stora
 > Secrets usage in Scale is currently compatible with **Vault by Hashicorp** and the **DC/OS Secrets Store**.
 
 ## Vault by Hashicorp
-_A standalone secrets management service_
+_A standalone secrets management service._ [_Reference Documentation_](https://www.vaultproject.io/docs/index.html)
 
-[Reference Documentation](https://www.vaultproject.io/docs/index.html)
+If you already have an instance of Vault running, you can skip to [deploying Scale](#deploying-scale-with-vault).
 
 ### Running Vault standalone
 
 Hashicorp has good documentation on installing Vault standalone [here](https://www.vaultproject.io/intro/getting-started/install.html).
 
-### Deploying Scale
+### Running Vault in DC/OS
+[See this Github project for the needed files and a walkthrough.](https://github.com/brndnmtthws/vault-dcos)
+
+### Generate Token 
+[See this documentation on generating a new token for Scale.](https://www.vaultproject.io/docs/auth/token.html#auth-token-create) At this time Scale will need a token with root access. 
+
+### Deploying Scale with Vault
 Assuming you already have a working Scale service running in DC/OS, the only thing you will need to do is provide two additional _Environment Variables_ to Scale to start using secrets.  These can be added by modifying the Scale service configuration in DC/OS.
 -   `SECRETS_URL` is the URL to the API entry point for the Vault service.
     -   Example:
@@ -28,9 +34,7 @@ Assuming you already have a working Scale service running in DC/OS, the only thi
         ```
 
 ## DC/OS Secrets Store
-_A secrets management solution included in DC/OS Enterprise Edition_
-
-[Reference Documentation](https://docs.mesosphere.com/1.8/administration/secrets/)
+_A secrets management solution included in DC/OS Enterprise Edition._ [_Reference Documentation_](https://docs.mesosphere.com/1.8/administration/secrets/)
 
 
 ### Setting up a service account
@@ -52,7 +56,6 @@ _A secrets management solution included in DC/OS Enterprise Edition_
         -   Browse to `System` > `Organization` > `Groups` > `superusers` > `Service Accounts` and **Add Service Account** from **Step 4**.
 
 ### Deploying Scale
-
 Assuming you already have a working Scale service running in DC/OS, the only thing you will need to do is provide three additional _Environment Variables_ to Scale to start using secrets.  These can be added by modifying the Scale service configuration in DC/OS.
 -   `SECRETS_URL` is the URL address of the DC/OS cluster.
     -   Example:
