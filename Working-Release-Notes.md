@@ -27,7 +27,7 @@ Enhancements/Updates
 - Scale web UI now allows access to navigation links while a page is loading ([Issue 746](https://github.com/ngageoint/scale/issues/746))
 - Updated Scale documentation ([Issue 223](https://github.com/ngageoint/scale/issues/223), [Issue 338](https://github.com/ngageoint/scale/issues/338), [Issue 620](https://github.com/ngageoint/scale/issues/620))
 - Added pan and zoom capabilities to ingest details UI page ([Issue 763](https://github.com/ngageoint/scale/issues/763))
-- Scheduler now uses LIFO (last-in, first-out) instead of FIFO (first-in, first-out) as a secondary field for ordering; the priority field is still the primary field ([Issue 758](https://github.com/ngageoint/scale/issues/758)
+- Scheduler now uses LIFO (last-in, first-out) instead of FIFO (first-in, first-out) as a secondary field for ordering; the priority field is still the primary field ([Issue 758](https://github.com/ngageoint/scale/issues/758))
 
 Bug Fixes
 =========
