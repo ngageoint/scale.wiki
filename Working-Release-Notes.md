@@ -2,6 +2,9 @@ Dependencies
 ============
 - DC/OS 1.8+
 - Docker 1.10
+- ElasticSearch 2.4
+- PostgreSQL 9.3+, PostGIS 2.0+
+- Vault 0.6.2+ (only if not using DC/OS Enterprise for secrets storage)
 
 Breaking Changes
 ================
