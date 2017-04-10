@@ -1,3 +1,8 @@
+Dependencies
+============
+DC/OS 1.8+
+Docker 1.10
+
 Breaking Changes
 ================
 - N/A
