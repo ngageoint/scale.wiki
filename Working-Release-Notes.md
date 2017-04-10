@@ -13,7 +13,7 @@ Deprecated
 
 Known Issues
 ============
-- N/A
+- Scale's logging does not work correctly with any Docker newer than 1.10. This is due to a breaking change made to Docker's command line arguments. We recommend that you use Docker 1.10 for this version of Scale.
 
 New Features
 ============
