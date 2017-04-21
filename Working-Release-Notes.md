@@ -3,7 +3,7 @@ Dependencies
 - DC/OS 1.8+
 - Docker 1.10
 - ElasticSearch 2.4
-- PostgreSQL 9.3+, PostGIS 2.0+
+- PostgreSQL 9.4+, PostGIS 2.0+
 - Vault 0.6.2+ (only if not using DC/OS Enterprise for secrets storage)
 
 Breaking Changes
@@ -29,11 +29,16 @@ New Features
 
 Enhancements/Updates
 ====================
-- N/A
+- Moved location of batch creation button on batch UI page ([Issue 818](https://github.com/ngageoint/scale/issues/818))
+- Strike UI page now allows reordering of ingest rules ([Issue 688](https://github.com/ngageoint/scale/issues/688))
+- Added display of shared memory field to job type UI page ([Issue 783](https://github.com/ngageoint/scale/issues/783))
+- Updated development documentation ([Issue 809](https://github.com/ngageoint/scale/issues/809))
+- Updated Scale to use Django 1.11 ([Issue 168](https://github.com/ngageoint/scale/issues/168))
 
 Bug Fixes
 =========
-- N/A
+- Fixed UI pagination bug ([Issue 808](https://github.com/ngageoint/scale/issues/808))
+- Fixed issues deploying Vault in Docker ([Issue 804](https://github.com/ngageoint/scale/issues/804))
 
 JSON Schema Changes
 ===================
@@ -41,4 +46,4 @@ JSON Schema Changes
 
 Database Migrations
 ===================
-- N/A
+- As part of the update to Django 1.11, all json fields in the PostGIS database will be rewritten as jsonb fields. **This is a very expensive migration since it will require multiple tables to be rewritten.**
