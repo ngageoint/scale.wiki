@@ -25,7 +25,7 @@ Known Issues
 
 New Features
 ============
-- N/A
+- New UI page for creating/handling workspace scans ([Issue 815](https://github.com/ngageoint/scale/issues/815))
 
 Enhancements/Updates
 ====================
