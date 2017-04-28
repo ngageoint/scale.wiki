@@ -2,6 +2,10 @@
 
 NVIDIA provides a shim to enable GPU accelerated CUDA applications to run within Docker. This consists of a NVIDIA volume plugin and a CLI wrapper around the standard Docker CLI. With this CLI and use of the Docker base images provided by NVIDIA, it is possible to run GPU accelerated algorithms within Scale.
 
+## Prerequisites
+
+- NVIDIA Kernel Driver for your GPU. This is GRID K520 for g2.2xlarge AWS instance.
+
 ## Installation
 
 The following steps assume a RHEL/CentOS environment, but further instructions can be found at NVIDIA CUDA repo for other distros. Please note that these steps must be performed on ALL Mesos Agents with GPUS within the cluster to ensure uniform support for GPU acceleration. All steps are run as root.
@@ -17,4 +21,10 @@ Once your node comes back online you can verify that the `nvidia-docker` will be
 
 ```bash
 ps -ef | grep mesos-docker-executor | grep nvidia-docker
+```
+
+You can verify the support is actually working within Docker using the following command:
+
+```bash
+nvidia-docker run -it nvidia/cuda:7.0-cudnn4-runtime-centos7 nvidia-smi
 ```
