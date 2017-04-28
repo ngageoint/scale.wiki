@@ -8,6 +8,7 @@ The following steps assume a RHEL/CentOS environment, but further instructions c
 
 ```bash
 yum install -y https://github.com/NVIDIA/nvidia-docker/releases/download/v1.0.1/nvidia-docker-1.0.1-1.x86_64.rpm
+systemctl enable nvidia-docker
 echo "MESOS_DOCKER=nvidia-docker" >> /opt/mesosphere/etc/mesos-slave-common
 reboot
 ```
