@@ -14,6 +14,10 @@ Deprecated
 ==========
 - The following v4 REST API calls are now deprecated:
   1. The /v4/sources/{id}/ API has been replaced by a v5 version. The new v5 version removes the "ingests" and "products" fields, which were expensive to include. To get the same information, users should now use /v4/sources/{id}/ingests/, /v4/sources/{id}/jobs/, and /v4/sources/{id}/products/. The new /v5/sources/{id}/ API also removes the ability to use the file name in the URL.
+  2. The /v4/status/ API has been replaced by a v5 version. The new v5 version is designed to be a near-real time look at the scheduler status and updates approximately every 5 seconds.
+  3. The /v4/nodes/ API has been replaced with a v5 version. The new v5 version removes the *port*, *slave_id*, *is_paused_errors*, and *last_offer* fields in the response.
+  4. The /v4/nodes/{id}/ API has been replaced with a v5 version. The new v5 version removes the *port*, *slave_id*, *is_paused_errors*, *last_offer*, *resources*, *disconnected*, and *job_exes_running* fields in the response.
+  5. The /v4/nodes/status/ API has been deprecated in favor of the new /v5/status/ API.
 - The v3 version of the REST API is now deprecated. We recommend that you migrate all use of the Scale REST API to use the new v4 REST API. There are only a few changes between the v3 and v4 versions:
   1. The old log API /job-executions/{id}/logs/ is NOT available in v4 (returns 404).
   2. For the job details API, v4 does not include the deprecated "input_files" and "products" fields while v3 still does.
@@ -26,6 +30,7 @@ Known Issues
 New Features
 ============
 - New UI page for creating/handling workspace scans ([Issue 815](https://github.com/ngageoint/scale/issues/815))
+- New v5 /status/ REST API for getting near-real time scheduler state regarding node status and execution metrics ([Issue 735](https://github.com/ngageoint/scale/issues/735), [Issue 833](https://github.com/ngageoint/scale/issues/833))
 
 Enhancements/Updates
 ====================
@@ -34,6 +39,9 @@ Enhancements/Updates
 - Added display of shared memory field to job type UI page ([Issue 783](https://github.com/ngageoint/scale/issues/783))
 - Updated development documentation ([Issue 809](https://github.com/ngageoint/scale/issues/809))
 - Updated Scale to use Django 1.11 ([Issue 168](https://github.com/ngageoint/scale/issues/168))
+- Created error for general health check failures ([Issue 825](https://github.com/ngageoint/scale/issues/825))
+- Improved health checks for Vault ([Issue 810](https://github.com/ngageoint/scale/issues/810))
+- Added env var to suppress Vault SSL warnings for DC/OS self-signed certificates if desired ([Issue 831](https://github.com/ngageoint/scale/issues/831))
 
 Bug Fixes
 =========
@@ -47,3 +55,6 @@ JSON Schema Changes
 Database Migrations
 ===================
 - As part of the update to Django 1.11, all json fields in the PostGIS database will be rewritten as jsonb fields. **This is a very expensive migration since it will require multiple tables to be rewritten.**
+- A new field called status is added to the scheduler table to hold the near-real time scheduler state in JSON form.
+- The shared_resource tables are removed.
+- A new index is added for the job_exe.ended field.
