@@ -1,3 +1,23 @@
-Welcome to the Scale wiki!
+![Scale, an open-source processing framework for containerized algorithms.](http://i.imgur.com/cOwq830.png) 
+[![Gitter](https://img.shields.io/gitter/room/ngageoint/scale.svg?style=flat-square)](https://gitter.im/ngageoint/scale) [![Travis branch](https://img.shields.io/travis/ngageoint/scale/master.svg?style=flat-square)](https://travis-ci.org/ngageoint/scale) [![GitHub release](https://img.shields.io/github/release/ngageoint/scale.svg?style=flat-square)](https://github.com/ngageoint/scale/releases/latest) [![GitHub issues](https://img.shields.io/github/issues/badges/shields.svg?style=flat-square)](https://github.com/ngageoint/scale/issues)
 
-[[Working Release Notes|Working-Release-Notes]]
+### Welcome to Scale, an open-source processing framework for containerized algorithms. 
+***
+
+## Quick Navigation
+
+| About Scale         | More Info & Support   | Setup Guide        | Technical Documentation    | 
+|---------------------|---------------------|--------------------|----------------------------|
+| | | | | 
+| [Detailed Overview](http://ngageoint.github.io/scale/index.html)| [Reach out to us on Gitter](https://gitter.im/ngageoint/scale)| - [Get Scale up and running](http://ngageoint.github.io/scale/quickstart.html) <br> - [Start developing on Scale](https://github.com/ngageoint/scale/tree/master/scale#scale-scheduler--services-api)| [Scale Technical Documentation](http://ngageoint.github.io/scale/docs/index.html)|
+
+## What's New
+ * [[Working Release Notes|Working-Release-Notes]]
+ * [Official Releases](https://github.com/ngageoint/scale/releases)
+
+## In-depth Topics
+* [[Enable Scale to run CUDA GPU optimized algorithms|Adding-NVIDIA-CUDA-support-to-your-Mesos-Docker-Containerizer]]
+* [[Enable Scale to store secrets securely|Implementing-Secrets-Storage-with-Scale]]
+* [[Use a cloud-based IDE to code on Scale|Development-on-Cloud9]]
+* [[Test Scale's scan capability on the fly|Scale-Scan-testing]]
+* [[Test Scale's workspace broker capability on the fly|Workspace---Broker-testing]]
