@@ -12,4 +12,5 @@ How to perform a performance test in the Scale team's Kiln environment:
 Previous Tests:
 
 05/16/2017 - Issue 841 (Test Jobs) - 1,618 jobs in 15 min - 1.8 jobs/second
+
 05/16/2017 - Issue 841 (Test Jobs) - 1,567 jobs in 15 min - 1.7 jobs/second
