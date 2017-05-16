@@ -20,4 +20,4 @@
 * [[Use a cloud-based IDE to code on Scale|Development-on-Cloud9]]
 * [[Test Scale's scan capability on the fly|Scale-Scan-testing]]
 * [[Test Scale's workspace broker capability on the fly|Workspace---Broker-testing]]
-* [[Scale Performance Testing|Scale-Performance-Testing]]
+* [[Scale Performance Metrics|Scale-Performance-Metrics]]
