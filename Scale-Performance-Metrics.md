@@ -16,3 +16,5 @@ Previous Tests:
 05/16/2017 - Issue 841 (Test Jobs) - 1,567 jobs in 15 min - 1.7 jobs/second
 
 05/17/2017 - Issue 841 (Test Jobs) - 1,932 jobs in 15 min - 2.1 jobs/second
+
+05/17/2017 - Issue 845 (Queue Improvement) - 1,790 jobs in 15 min - 2.0 jobs/second
