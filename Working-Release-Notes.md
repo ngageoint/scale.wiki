@@ -8,20 +8,16 @@ Dependencies
 
 Breaking Changes
 ================
-- N/A
+- The v3 version of the REST API has now been removed. All HTTP calls to the v3 REST API will result in a 404 status code. Please migrate all use of the Scale REST API to use the new v5 REST API
 
 Deprecated
 ==========
-- The following v4 REST API calls are now deprecated:
+- The v4 version of the REST API is now deprecated. We recommend that you migrate all use of the Scale REST API to use the new v5 REST API. The changes between the v4 and v5 versions are:
   1. The /v4/sources/{id}/ API has been replaced by a v5 version. The new v5 version removes the "ingests" and "products" fields, which were expensive to include. To get the same information, users should now use /v5/sources/{id}/ingests/, /v5/sources/{id}/jobs/, and /v5/sources/{id}/products/. The new /v5/sources/{id}/ API also removes the ability to use the file name in the URL.
   2. The /v4/status/ API has been replaced by a v5 version. The new v5 version is designed to be a near-real time look at the scheduler status and updates approximately every 5 seconds.
   3. The /v4/nodes/ API has been replaced with a v5 version. The new v5 version removes the *port*, *slave_id*, *is_paused_errors*, and *last_offer* fields in the response.
   4. The /v4/nodes/{id}/ API has been replaced with a v5 version. The new v5 version removes the *port*, *slave_id*, *is_paused_errors*, *last_offer*, *resources*, *disconnected*, and *job_exes_running* fields in the response.
   5. The /v4/nodes/status/ API has been deprecated in favor of the new /v5/status/ API.
-- The v3 version of the REST API is now deprecated. We recommend that you migrate all use of the Scale REST API to use the new v4 REST API. There are only a few changes between the v3 and v4 versions:
-  1. The old log API /job-executions/{id}/logs/ is NOT available in v4 (returns 404).
-  2. For the job details API, v4 does not include the deprecated "input_files" and "products" fields while v3 still does.
-  3. For the recipe details API, v4 does not include the deprecated "input_files" field while v3 still does.
 
 Known Issues
 ============
@@ -31,6 +27,8 @@ New Features
 ============
 - New UI page for creating/handling workspace scans ([Issue 815](https://github.com/ngageoint/scale/issues/815))
 - New v5 /status/ REST API for getting near-real time scheduler state regarding node status and execution metrics ([Issue 735](https://github.com/ngageoint/scale/issues/735), [Issue 833](https://github.com/ngageoint/scale/issues/833))
+- New REST API created to queue built-in diagnostic jobs that can be used for testing Scale ([Issue 841](https://github.com/ngageoint/scale/issues/841))
+- Removed the v3 REST API and moved to the v5 REST API as the new default ([Issue 847](https://github.com/ngageoint/scale/issues/847))
 
 Enhancements/Updates
 ====================
@@ -42,6 +40,9 @@ Enhancements/Updates
 - Created error for general health check failures ([Issue 825](https://github.com/ngageoint/scale/issues/825))
 - Improved health checks for Vault ([Issue 810](https://github.com/ngageoint/scale/issues/810))
 - Added env var to suppress Vault SSL warnings for DC/OS self-signed certificates if desired ([Issue 831](https://github.com/ngageoint/scale/issues/831))
+- Updated Scale to only cleans up Docker volumes with a "scale_" prefix ([Issue 836](https://github.com/ngageoint/scale/issues/836))
+- Improved scheduling performance when queue is very large ([Issue 845](https://github.com/ngageoint/scale/issues/845))
+- Improved job type metrics (counts over last 3 hours) performance on the job types UI page ([Issue 839](https://github.com/ngageoint/scale/issues/839))
 
 Bug Fixes
 =========
@@ -58,3 +59,4 @@ Database Migrations
 - A new field called status is added to the scheduler table to hold the near-real time scheduler state in JSON form.
 - The shared_resource tables are removed.
 - A new index is added for the job_exe.ended field.
+- A new index is added for the job.last_status_change field.
