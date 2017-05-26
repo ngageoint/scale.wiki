@@ -17,7 +17,6 @@
 ## In-depth Topics
 * [[Enable Scale to run CUDA GPU optimized algorithms|Adding-NVIDIA-CUDA-support-to-your-Mesos-Docker-Containerizer]]
 * [[Enable Scale to store secrets securely|Implementing-Secrets-Storage-with-Scale]]
-* [[Use a cloud-based IDE to code on Scale|Development-on-Cloud9]]
 * [[Test Scale's scan capability on the fly|Scale-Scan-testing]]
 * [[Test Scale's workspace broker capability on the fly|Workspace---Broker-testing]]
 * [[Scale Performance Metrics|Scale-Performance-Metrics]]
