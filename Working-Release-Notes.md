@@ -1,14 +1,15 @@
 Dependencies
 ============
-- DC/OS 1.8+
-- Docker 1.10
+- DC/OS 1.9+
+- Docker 1.11+
 - ElasticSearch 2.4
 - PostgreSQL 9.4+, PostGIS 2.0+
 - Vault 0.6.2+ (only if not using DC/OS Enterprise for secrets storage)
 
 Breaking Changes
 ================
-- The v3 version of the REST API has now been removed. All HTTP calls to the v3 REST API will result in a 404 status code. Please migrate all use of the Scale REST API to use the new v5 REST API
+- The v3 version of the REST API has now been removed. All HTTP calls to the v3 REST API will result in a 404 status code. Please migrate all use of the Scale REST API to use the new v5 REST API.
+- Support for Docker 1.10 and DC/OS 1.8 has been dropped. Please upgrade to Docker 1.11+ and DC/OS 1.9+.
 
 Deprecated
 ==========
@@ -21,14 +22,15 @@ Deprecated
 
 Known Issues
 ============
-- Scale's logging does not work correctly with any Docker newer than 1.10. This is due to a breaking change made to Docker's command line arguments. We recommend that you use Docker 1.10 for this version of Scale.
+- N/A
 
 New Features
 ============
 - New UI page for creating/handling workspace scans ([Issue 815](https://github.com/ngageoint/scale/issues/815))
-- New v5 /status/ REST API for getting near-real time scheduler state regarding node status and execution metrics ([Issue 735](https://github.com/ngageoint/scale/issues/735), [Issue 833](https://github.com/ngageoint/scale/issues/833))
+- New v5 /status/ REST API for getting near-real time scheduler state regarding node status and execution metrics. There are also new v5 versions of the node REST API calls. ([Issue 735](https://github.com/ngageoint/scale/issues/735), [Issue 833](https://github.com/ngageoint/scale/issues/833), [Issue 854](https://github.com/ngageoint/scale/issues/854))
 - New REST API created to queue built-in diagnostic jobs that can be used for testing Scale ([Issue 841](https://github.com/ngageoint/scale/issues/841))
 - Removed the v3 REST API and moved to the v5 REST API as the new default ([Issue 847](https://github.com/ngageoint/scale/issues/847))
+- The node UI pages are completely new and re-designed to work off of the new /v5/status/ REST API to provide near-real time node status ([Issue 823](https://github.com/ngageoint/scale/issues/823))
 
 Enhancements/Updates
 ====================
@@ -43,11 +45,16 @@ Enhancements/Updates
 - Updated Scale to only cleans up Docker volumes with a "scale_" prefix ([Issue 836](https://github.com/ngageoint/scale/issues/836))
 - Improved scheduling performance when queue is very large ([Issue 845](https://github.com/ngageoint/scale/issues/845))
 - Improved job type metrics (counts over last 3 hours) performance on the job types UI page ([Issue 839](https://github.com/ngageoint/scale/issues/839))
+- Update QuickStart documentation to discuss input/output workspaces ([Issue 855](https://github.com/ngageoint/scale/issues/855))
+- Relaxed Strike's SQS format requirements ([Issue 844](https://github.com/ngageoint/scale/issues/844))
+- Updated scan documentation to discuss recursive flag ([Issue 853](https://github.com/ngageoint/scale/issues/853))
+- Updated our logging system to work with Docker 1.11+, support for Docker 1.10 is dropped ([Issue 790](https://github.com/ngageoint/scale/issues/790))
 
 Bug Fixes
 =========
 - Fixed UI pagination bug ([Issue 808](https://github.com/ngageoint/scale/issues/808))
 - Fixed issues deploying Vault in Docker ([Issue 804](https://github.com/ngageoint/scale/issues/804))
+- Fixed scan bug in dealing with unmatched files ([Issue 848](https://github.com/ngageoint/scale/issues/848))
 
 JSON Schema Changes
 ===================
@@ -60,3 +67,4 @@ Database Migrations
 - The shared_resource tables are removed.
 - A new index is added for the job_exe.ended field.
 - A new index is added for the job.last_status_change field.
+- The node field archived is renamed to deprecated.
