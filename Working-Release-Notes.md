@@ -42,7 +42,7 @@ Enhancements/Updates
 - Created error for general health check failures ([Issue 825](https://github.com/ngageoint/scale/issues/825))
 - Improved health checks for Vault ([Issue 810](https://github.com/ngageoint/scale/issues/810))
 - Added env var to suppress Vault SSL warnings for DC/OS self-signed certificates if desired ([Issue 831](https://github.com/ngageoint/scale/issues/831))
-- Updated Scale to only cleans up Docker volumes with a "scale_" prefix ([Issue 836](https://github.com/ngageoint/scale/issues/836))
+- Updated Scale to only clean up Docker volumes with a "scale_" prefix ([Issue 836](https://github.com/ngageoint/scale/issues/836))
 - Improved scheduling performance when queue is very large ([Issue 845](https://github.com/ngageoint/scale/issues/845))
 - Improved job type metrics (counts over last 3 hours) performance on the job types UI page ([Issue 839](https://github.com/ngageoint/scale/issues/839))
 - Update QuickStart documentation to discuss input/output workspaces ([Issue 855](https://github.com/ngageoint/scale/issues/855))
