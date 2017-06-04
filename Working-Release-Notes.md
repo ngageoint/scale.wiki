@@ -4,12 +4,14 @@ Dependencies
 - Docker 1.11+
 - ElasticSearch 2.4
 - PostgreSQL 9.4+, PostGIS 2.0+
+- Message Broker (RabbitMQ 3.6 or Amazon Web Services SQS)
 - Vault 0.6.2+ (only if not using DC/OS Enterprise for secrets storage)
 
 Breaking Changes
 ================
 - The v3 version of the REST API has now been removed. All HTTP calls to the v3 REST API will result in a 404 status code. Please migrate all use of the Scale REST API to use the new v5 REST API.
 - Support for Docker 1.10 and DC/OS 1.8 has been dropped. Please upgrade to Docker 1.11+ and DC/OS 1.9+.
+- A new env var `SCALE_BROKER_URL` has been added for connecting Scale to a new required message broker component, either RabbitMQ (for on-premise environments) or AWS SQS (for AWS environments). If the env var is not specified, Scale will automatically deploy RabbitMQ.
 
 Deprecated
 ==========
@@ -31,6 +33,7 @@ New Features
 - New REST API created to queue built-in diagnostic jobs that can be used for testing Scale ([Issue 841](https://github.com/ngageoint/scale/issues/841))
 - Removed the v3 REST API and moved to the v5 REST API as the new default ([Issue 847](https://github.com/ngageoint/scale/issues/847))
 - The node UI pages are completely new and re-designed to work off of the new /v5/status/ REST API to provide near-real time node status ([Issue 823](https://github.com/ngageoint/scale/issues/823))
+- A message queuing backend is being added to Scale to allow asynchronous event processing for future scalability. A new env var `SCALE_BROKER_URL` has been added to connect Scale to the message broker. If none is specified, Scale automatically deploys RabbitMQ. ([Issue 865](https://github.com/ngageoint/scale/issues/865))
 
 Enhancements/Updates
 ====================
