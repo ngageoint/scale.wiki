@@ -30,11 +30,12 @@ New Features
 
 Enhancements/Updates
 ====================
-- N/A
+- Refactored scheduler to decrease resource fragmentation, block lower priority jobs from starving higher priority jobs, and improve handling of lost task ([Issue 852](https://github.com/ngageoint/scale/issues/852))
 
 Bug Fixes
 =========
-- N/A
+- Fixed bugs in the recipe detail UI page ([Issue 655](https://github.com/ngageoint/scale/issues/655))
+- Fixed bug in the node detail UI page ([Issue 867](https://github.com/ngageoint/scale/issues/867))
 
 JSON Schema Changes
 ===================
