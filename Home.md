@@ -1,5 +1,5 @@
-![Scale, an open-source processing framework for containerized algorithms.](http://i.imgur.com/cOwq830.png) 
-[![Gitter](https://img.shields.io/gitter/room/ngageoint/scale.svg?style=flat-square)](https://gitter.im/ngageoint/scale) [![Travis branch](https://img.shields.io/travis/ngageoint/scale/master.svg?style=flat-square)](https://travis-ci.org/ngageoint/scale) [![GitHub release](https://img.shields.io/github/release/ngageoint/scale.svg?style=flat-square)](https://github.com/ngageoint/scale/releases/latest) [![GitHub issues](https://img.shields.io/github/issues/badges/shields.svg?style=flat-square)](https://github.com/ngageoint/scale/issues)
+![Scale, an open-source processing framework for containerized algorithms.](https://user-images.githubusercontent.com/22593495/27546083-b5af41f2-5a5f-11e7-97f9-8c3260e8222c.png) 
+[![Gitter](https://img.shields.io/gitter/room/ngageoint/scale.svg?style=flat-square)](https://gitter.im/ngageoint/scale) [![Travis branch](https://img.shields.io/travis/ngageoint/scale/master.svg?style=flat-square)](https://travis-ci.org/ngageoint/scale) [![GitHub release](https://img.shields.io/github/release/ngageoint/scale.svg?style=flat-square)](https://github.com/ngageoint/scale/releases/latest) [![GitHub issues](https://img.shields.io/github/issues/ngageoint/scale.svg?style=flat-square)](https://github.com/ngageoint/scale/issues)
 
 ### Welcome to Scale, an open-source processing framework for containerized algorithms. 
 ***
