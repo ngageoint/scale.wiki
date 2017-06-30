@@ -40,6 +40,7 @@ Enhancements/Updates
 - Relaxed health checks for RabbitMQ ([Issue 870](https://github.com/ngageoint/scale/issues/870))
 - Added a Docker pull task to the start of every job execution. This prevents any issues where a long Docker pull would time out the Mesos task staging ([Issue 880](https://github.com/ngageoint/scale/issues/880))
 - Added additional filters to products REST API, including recipe and batch filters ([Issue 842](https://github.com/ngageoint/scale/issues/842))
+- Updated /v5/status/ REST API to include scheduler, resource, and metrics information ([Issue 887](https://github.com/ngageoint/scale/issues/887))
 
 Bug Fixes
 =========
