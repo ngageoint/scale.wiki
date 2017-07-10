@@ -44,8 +44,8 @@ Defines the broker that the workspace should use for retrieving and storing file
 
   Specifies the type of the broker to use. The other fields that configure the broker are based upon the `type` specified. The valid `broker types` are:
     * [**host**](#host-broker) - A `host` broker mounts a local directory from the host into the job’s container. Usually this local directory is a shared file system that has been mounted onto the host.
-    * **[nfs](nfs-broker-(experimental))** - An `nfs` broker utilizes an NFS (Network File System) for file storage.
-    * **[s3](#s3-broker-(experimental))** - An `s3` broker utilizes the Amazon Web Services (AWS) Simple Storage Service (S3) for file storage.
+    * **[nfs](nfs-broker-experimental)** - An `nfs` broker utilizes an NFS (Network File System) for file storage.
+    * **[s3](#s3-broker-experimental)** - An `s3` broker utilizes the Amazon Web Services (AWS) Simple Storage Service (S3) for file storage.
   
   Additional `broker` fields may be required depending on the `type` of broker selected. See below for more information on each broker type.
 
