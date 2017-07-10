@@ -1,5 +1,7 @@
 A workspace in the Scale system is a location where files are stored (source files, product files, etc). A workspace contains configuration specifying how files are stored into and retrieved from the workspace. Workspaces are configured to use various brokers, which know how to store/retrieve files in different storage systems (e.g. NFS).
 
+**Example workspace configuration:**
+
 ```javascript
 {
    "version": "1.0",
@@ -11,6 +13,7 @@ A workspace in the Scale system is a location where files are stored (source fil
 ```
 
 The *broker* value is a JSON object providing the configuration for this workspace’s broker. The *type* value indicates that the NFS (Network File System) broker should be used for this workspace. The *nfs\_path* field specifies the NFS host and path that should be mounted in order to access the files. To see all of the options for a workspace’s configuration, please refer to the Workspace Configuration Specification below.
+
 
 ## Workspace Configuration Specification Version 1.0
 
@@ -30,7 +33,6 @@ A valid workspace configuration is a JSON document with the following structure:
 |-------------|----------|
 
 Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your workspace configuration.
-
 
 ### `broker`
 | JSON object |
