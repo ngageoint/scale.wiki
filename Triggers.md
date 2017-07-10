@@ -230,6 +230,6 @@ Determines the trigger event associated with the rule. When the clock process ch
 
 | Notes| |
 |------|-|
-| **Limitation** | Note that the current Scale clock implementation does not support the optional days portion of the ISO-8601 period standard and the smallest time slice that it can execute is once every minute. |
+| **Limitation** | The current Scale clock implementation does not support the optional days portion of the ISO-8601 period standard and the smallest time slice that it can execute is once every minute. |
 
 Specifies how often the rule should be triggered. The value must follow the ISO-8601 period format, which takes the form of hours, minutes, and seconds to trigger an event. It is important to note that the scheduler interprets the period relative to the start of each day, rather than relative to its last triggered event. That way if a schedule is defined for every hour and one of the executions falls behind by a few minutes, the next event will still attempt to trigger as close to the hour as possible. For example, if we request execution every hour using `PT1H0M0S` and the last event actually runs at `11:07AM`, then the next execution will be attempted at `12:00PM` even though that is not a full hour later.
