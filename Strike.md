@@ -124,9 +124,15 @@ The directory watching monitor requires one additional field in its configuratio
 Defines a suffix that is used on the file names (by the system or process that is transferring files into the directory) to indicate that the files are still transferring and have not yet finished being copied into the monitored directory.
 
 
-## S3 Monitor
+## S3 Monitor *(experimental)*
 
 The S3 monitor polls an AWS SQS queue for object creation notifications that describe new source data files available in an AWS S3 bucket (so this monitor only works with an S3 workspace). After the monitor finds a new file in the S3 bucket, it applies the file against the configured Strike rules.
+
+| Notes | |
+|-------|-|
+| **Security** | A dedicated IAM account should be used rather than the root AWS account to limit the risk of damage if a leak were to occur and similarly the IAM account should be given the minimum possible permissions needed to work with the bucket. The access tokens should also be changed periodically to further protect against leaks. | 
+| **Security** | While this broker is in the experimental phase, the access keys are currently stored in plain text within the Scale database and exposed via the REST interface. A future version will maintain these values using a more appropriate encrypted store service. | 
+
 
 **Example S3 monitor configuration:**
 
