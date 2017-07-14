@@ -31,16 +31,21 @@ New Features
 - Created new top level data UI page that allows filtering a table of source files and viewing source file details. The details include tables for the jobs, products, and ingests associated with a particular source file. ([Issue 876](https://github.com/ngageoint/scale/issues/876))
 - Implemented backend message passing capability that utilizes RabbitMQ or SQS. This messaging backend will be used in the future to improve system scalability. ([Issue 838](https://github.com/ngageoint/scale/issues/838))
 - Implemented new capability to define custom scalar resources on nodes and then add those custom resource requirements to job types ([Issue 873](https://github.com/ngageoint/scale/issues/873))
+- Added capability for job's memory requirements to be based upon the job's input file size ([Issue 914](https://github.com/ngageoint/scale/issues/914))
 
 Enhancements/Updates
 ====================
-- Refactored scheduler to decrease resource fragmentation, block lower priority jobs from starving higher priority jobs, and improve handling of lost task ([Issue 852](https://github.com/ngageoint/scale/issues/852))
+- Refactored scheduler to decrease resource fragmentation, block lower priority jobs from starving higher priority jobs, and improve handling of lost task ([Issue 852](https://github.com/ngageoint/scale/issues/852), [Issue 923](https://github.com/ngageoint/scale/issues/923))
 - Deprecated the v5 product detail API to remove expensive fields and removed ability to use file name in the URL ([Issue 893](https://github.com/ngageoint/scale/issues/893))
 - Added load balance support to Scale's ElasticSearch ([Issue 869](https://github.com/ngageoint/scale/issues/869))
 - Relaxed health checks for RabbitMQ ([Issue 870](https://github.com/ngageoint/scale/issues/870))
 - Added a Docker pull task to the start of every job execution. This prevents any issues where a long Docker pull would time out the Mesos task staging ([Issue 880](https://github.com/ngageoint/scale/issues/880))
 - Added additional filters to products REST API, including recipe and batch filters ([Issue 842](https://github.com/ngageoint/scale/issues/842))
 - Updated /v5/status/ REST API to include scheduler, resource, and metrics information ([Issue 887](https://github.com/ngageoint/scale/issues/887))
+- Added UI About section text to the online docs so we can remove the About page later ([Issue 908](https://github.com/ngageoint/scale/issues/908))
+- Added scheduler status information to the /v5/status/ REST API ([Issue 911](https://github.com/ngageoint/scale/issues/911))
+- Job and recipe REST APIs can now be filtered by batch ([Issue 850](https://github.com/ngageoint/scale/issues/850))
+- Batches now track counts for completed jobs and recipes ([Issue 851](https://github.com/ngageoint/scale/issues/851))
 
 Bug Fixes
 =========
@@ -49,6 +54,8 @@ Bug Fixes
 - Fixed final bug in recipe detail UI page ([Issue 894](https://github.com/ngageoint/scale/issues/894))
 - Fixed broken job type pausing ([Issue 883](https://github.com/ngageoint/scale/issues/883))
 - Fixed bug where Docker login credentials were not correctly passed to Scale Docker pull tasks ([Issue 707](https://github.com/ngageoint/scale/issues/707))
+- Fixed bug with overflow on the documentation pages ([Issue 901](https://github.com/ngageoint/scale/issues/901))
+- Removed Apache example files from the Scale Docker build ([Issue 907](https://github.com/ngageoint/scale/issues/907))
 
 JSON Schema Changes
 ===================
@@ -62,3 +69,5 @@ Database Migrations
 - A new field *resources* is added to table *job_exe*.
 - A new field *custom_resources* is added to table *job_type*.
 - In the *queue* table, the *disk_in_required* field is renamed to *input_file_size*, a new *resources* field is added, and the *node_required*, *cpus_required*, *disk_out_required*, *disk_total_required*, and *mem_required* fields are removed.
+- Two new fields, *completed_job_count* and *completed_recipe_count*, are added to the *batch* table.
+- In the *job_type* table, *mem_required* is renamed to *mem_const_required* and a new field *mem_mult_required* is added.
