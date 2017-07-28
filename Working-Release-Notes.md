@@ -35,7 +35,7 @@ Enhancements/Updates
 
 Bug Fixes
 =========
-- N/A
+- Fixed bug where /v4/products/{file_name}/ was inadvertently removed (404) instead of deprecated ([Issue 932](https://github.com/ngageoint/scale/issues/932)) 
 
 JSON Schema Changes
 ===================
