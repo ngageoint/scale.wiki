@@ -31,11 +31,12 @@ New Features
 
 Enhancements/Updates
 ====================
-- N/A
+- Updated REST APIs for creating, importing, and editing job types to take secret setting values provided in the configuration JSON and store them in Vault for security ([Issue 816](https://github.com/ngageoint/scale/issues/816))
 
 Bug Fixes
 =========
-- Fixed bug where /v4/products/{file_name}/ was inadvertently removed (404) instead of deprecated ([Issue 932](https://github.com/ngageoint/scale/issues/932)) 
+- Fixed bug where /v4/products/{file_name}/ was inadvertently removed (404) instead of deprecated ([Issue 932](https://github.com/ngageoint/scale/issues/932))
+- Fixed bug where files detected by Strike or Scan that did not match any ingest rules were not marked as DEFERRED ([Issue 936](https://github.com/ngageoint/scale/issues/936))
 
 JSON Schema Changes
 ===================
