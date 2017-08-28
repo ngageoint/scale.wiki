@@ -32,11 +32,14 @@ New Features
 Enhancements/Updates
 ====================
 - Updated REST APIs for creating, importing, and editing job types to take secret setting values provided in the configuration JSON and store them in Vault for security ([Issue 816](https://github.com/ngageoint/scale/issues/816))
+- Updated trigger rules to allow matching on one tag within a list of data tags (match any) and allow a file to be excluded (not matched) with any tag within an exclusion list ([Issue 88](https://github.com/ngageoint/scale/issues/88))
 
 Bug Fixes
 =========
 - Fixed bug where /v4/products/{file_name}/ was inadvertently removed (404) instead of deprecated ([Issue 932](https://github.com/ngageoint/scale/issues/932))
 - Fixed bug where files detected by Strike or Scan that did not match any ingest rules were not marked as DEFERRED ([Issue 936](https://github.com/ngageoint/scale/issues/936))
+- Fixed a NodeJS dependency issue related to CentOS repositories ([Issue 943](https://github.com/ngageoint/scale/issues/943))
+- Fixed a bug in retrieving secret settings values from Vault ([Issue 938](https://github.com/ngageoint/scale/issues/938))
 
 JSON Schema Changes
 ===================
