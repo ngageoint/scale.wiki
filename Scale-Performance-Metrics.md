@@ -20,3 +20,5 @@ Previous Tests:
 05/17/2017 - Issue 845 (Queue Improvement) - 1,790 jobs in 15 min - 2.0 jobs/second
 
 06/12/2017 - Issue 852 (Refactor Scheduler) - 2,123 jobs in 15 min - 2.4 jobs/second
+
+09/06/2017 - Issue 928 (job_exe refactor) - 2,227 jobs in 15 min - 2.5 jobs/second
