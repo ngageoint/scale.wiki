@@ -40,6 +40,7 @@ Bug Fixes
 - Fixed bug where files detected by Strike or Scan that did not match any ingest rules were not marked as DEFERRED ([Issue 936](https://github.com/ngageoint/scale/issues/936))
 - Fixed a NodeJS dependency issue related to CentOS repositories ([Issue 943](https://github.com/ngageoint/scale/issues/943))
 - Fixed a bug in retrieving secret settings values from Vault ([Issue 938](https://github.com/ngageoint/scale/issues/938))
+- Fixed bug where Docker config was not working in pull tasks ([Issue 945](https://github.com/ngageoint/scale/issues/945))
 
 JSON Schema Changes
 ===================
