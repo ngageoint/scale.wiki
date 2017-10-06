@@ -36,11 +36,17 @@ Enhancements/Updates
 - Updated trigger rules to allow matching on one tag within a list of data tags (match any) and allow a file to be excluded (not matched) with any tag within an exclusion list ([Issue 88](https://github.com/ngageoint/scale/issues/88))
 - Completed a major database refactor that split the job_exe table into there separate tables for future scalability ([Issue 928](https://github.com/ngageoint/scale/issues/928))
 - Created the first backend message command that creates *job_exe_end* models for jobs canceled off of the queue ([Issue 962](https://github.com/ngageoint/scale/issues/962))
+- Moved update of jobs to RUNNING status to the new backend messaging system and added node field to job model ([Issue 965](https://github.com/ngageoint/scale/issues/965))
+- Moved creation of job_exe_end models to the new backend messaging system ([Issue 974](https://github.com/ngageoint/scale/issues/974))
+- Created an index for the *created* field in the *scale_file* model ([Issue 967](https://github.com/ngageoint/scale/issues/967))
+- Improved performance for the product updates REST API ([Issue 968](https://github.com/ngageoint/scale/issues/968))
+- Updated recipe comparisons to detect changed jobs that supersede one another when a recipe definition is updated ([Issue 656](https://github.com/ngageoint/scale/issues/656))
 
 Bug Fixes
 =========
 - Fixed a bug in retrieving secret settings values from Vault ([Issue 938](https://github.com/ngageoint/scale/issues/938))
 - Fixed a rare bug related to the scheduler database sync ([Issue 953](https://github.com/ngageoint/scale/issues/953))
+- Fixed bug where the job execution REST API encountered an error handling old configuration and resource JSON values in the database ([Issue 968](https://github.com/ngageoint/scale/issues/968))
 
 JSON Schema Changes
 ===================
@@ -54,6 +60,8 @@ These are relatively quick database changes applied using [Django migrations](ht
 - The *configuration* field in the *job* table is removed.
 - The *job_exe* table is effectively split into three total tables. To achieve this two new tables are created: *job_exe_end* and *job_exe_output*. Also new fields *job_type_id*, *exe_num* are added to *job_exe*, field *disk_in_scheduled* is renamed to *input_file_size*, many fields in *job_exe* have been made nullable (they will be removed in the future), and a new multi-column index on (*job_id*, *exe_num*) is added to *job_exe*. The new index may take a little while to create depending on the size of your *job_exe* table.
 - The *queue* table is deleted and re-created with a different column set. Then a custom migration runs to populate the new *queue* table will all currently queued jobs. The length of this migration will depend upon how many jobs are currently queued.
+- A new field *node_id* is added to the *job* table.
+- A new index is created on the *scale_file* *created* field.
 
 Database Updates
 ================
