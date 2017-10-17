@@ -11,6 +11,10 @@ Breaking Changes
 ================
 - N/A
 
+Future Deprecated (Do NOT include in release notes)
+===================================================
+- The /v5/products/{id}/ API has been replaced by a v6 version. The new v6 version removes the "sources", "ancestors", and "descendants" fields, which were expensive to include. The new /v6/products/{id}/ API also removes the ability to use the file name in the URL.
+
 Deprecated
 ==========
 - The /v5/products/{id}/ API has been replaced by a v6 version. The new v6 version removes the "sources", "ancestors", and "descendants" fields, which were expensive to include. The new /v6/products/{id}/ API also removes the ability to use the file name in the URL.
