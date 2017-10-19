@@ -42,3 +42,60 @@ Create a Seed job-type to perform basic input / output. I'm going to do this by 
 }
 }
 ```
+
+This job can be queued up to test with the following job queue API call:
+
+POST scale/api/v5/workspaces/
+```
+{"name":"host-etc","title":"Host etc dir","description":"/etc directory from slave hosts","json_config":{"broker":{"type":"host","nfs_path":"","host_path":"/etc/"}}}
+```
+
+Then Scan for files:
+
+POST scale/api/v5/scans/
+```
+{
+	"name": "scan-etc",
+	"title": "My Scan Process",
+	"description": "This is my Scan process for detecting my favorite files!",
+	"configuration": {
+		"version": "1.0",
+		"workspace": "host-etc",
+		"scanner": {
+			"type": "dir"
+		},
+		"recursive": true,
+		"files_to_ingest": [{
+			"filename_regex": "group"
+		}]
+	}
+}
+```
+
+Kick off scan:
+
+POST scale/api/v5/scans/1/process/?ingest=true
+
+Find file id to queue job:
+
+GET scale/api/v5/sources/
+
+Queue job:
+
+POST scale/api/v5/
+
+```
+{
+    "job_type_id": 10, 
+    "job_data": {
+        "version": "2.0",
+        "input_data": {
+"files":[
+            {
+                "name": "INPUT_FILE",
+                "file_ids": [1]
+            }]
+        }
+    }
+}
+```
