@@ -30,7 +30,7 @@ Known Issues
 
 New Features
 ============
-- N/A
+- Added new REST APIs for querying general Scale files, as well as the file inputs for jobs and recipes ([Issue 954](https://github.com/ngageoint/scale/issues/954))
 
 Enhancements/Updates
 ====================
