@@ -106,10 +106,12 @@ For super boss quick code changes:
 ```
 #!/bin/bash
 
+dcos marathon app stop /scale-webserver
 docker pull $1
 docker create --name scale-temp $1
 docker cp $2 scale-temp:/opt/$2
 docker commit -m "Shim image with code updates from $2" scale-temp $1
 docker rm scale-temp
 docker push $1
+dcos marathon app start /scale-webserver
 ```
