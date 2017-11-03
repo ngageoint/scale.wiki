@@ -38,7 +38,10 @@ Enhancements/Updates
 
 Bug Fixes
 =========
-- N/A
+- Fixed a bug related to batch job creation ([Issue 963](https://github.com/ngageoint/scale/issues/963))
+- Fixed a bug with trigger rules ([Issue 991](https://github.com/ngageoint/scale/issues/991))
+- Fixed some performance issues related to large numbers of file ancestry links ([Issue 994](https://github.com/ngageoint/scale/issues/994))
+- Fixed issue where Docker pull fails if dangling images cannot be cleaned up ([Issue 951](https://github.com/ngageoint/scale/issues/951))
 
 JSON Schema Changes
 ===================
