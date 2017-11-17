@@ -34,7 +34,8 @@ New Features
 
 Enhancements/Updates
 ====================
-- N/A
+- Update to how the Scale build works ([Issue 1006](https://github.com/ngageoint/scale/issues/1006))
+- Moved the job failure handling to the backend messaging system for improved scalability ([Issue 977](https://github.com/ngageoint/scale/issues/977))
 
 Bug Fixes
 =========
@@ -42,6 +43,9 @@ Bug Fixes
 - Fixed a bug with trigger rules ([Issue 991](https://github.com/ngageoint/scale/issues/991))
 - Fixed some performance issues related to large numbers of file ancestry links ([Issue 994](https://github.com/ngageoint/scale/issues/994))
 - Fixed issue where Docker pull fails if dangling images cannot be cleaned up ([Issue 951](https://github.com/ngageoint/scale/issues/951))
+- Fixed a bug with the queue migration introduced in Scale v5.2.0 ([Issue 1002](https://github.com/ngageoint/scale/issues/1002))
+- Fixed a bug where the Docker cleanup would fail on containers that never started ([Issue 952](https://github.com/ngageoint/scale/issues/952))
+- Fixed documentation regarding the *SCALE_BROKER_URL* env var ([Issue 997](https://github.com/ngageoint/scale/issues/997))
 
 JSON Schema Changes
 ===================
@@ -50,7 +54,7 @@ JSON Schema Changes
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
-- N/A
+- A new field *is_system* is added to the *recipe_type* table.
 
 Database Updates
 ================
