@@ -35,7 +35,7 @@ New Features
 Enhancements/Updates
 ====================
 - Update to how the Scale build works ([Issue 1006](https://github.com/ngageoint/scale/issues/1006))
-- Moved the job failure handling to the backend messaging system for improved scalability ([Issue 977](https://github.com/ngageoint/scale/issues/977))
+- Moved the job failure handling to the backend messaging system for improved scalability. **This also corrects the bug introduced in v5.2.0 where jobs would ignore their completion/failure and remain stuck in the RUNNING state.** ([Issue 977](https://github.com/ngageoint/scale/issues/977))
 
 Bug Fixes
 =========
