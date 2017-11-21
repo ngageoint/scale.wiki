@@ -30,22 +30,15 @@ Known Issues
 
 New Features
 ============
-- Added new REST APIs for querying general Scale files, as well as the file inputs for jobs and recipes ([Issue 954](https://github.com/ngageoint/scale/issues/954))
+- N/A
 
 Enhancements/Updates
 ====================
-- Update to how the Scale build works ([Issue 1006](https://github.com/ngageoint/scale/issues/1006))
-- Moved the job failure handling to the backend messaging system for improved scalability. **This also corrects the bug introduced in v5.2.0 where jobs would ignore their completion/failure and remain stuck in the RUNNING state.** ([Issue 977](https://github.com/ngageoint/scale/issues/977))
+- N/A
 
 Bug Fixes
 =========
-- Fixed a bug related to batch job creation ([Issue 963](https://github.com/ngageoint/scale/issues/963))
-- Fixed a bug with trigger rules ([Issue 991](https://github.com/ngageoint/scale/issues/991))
-- Fixed some performance issues related to large numbers of file ancestry links ([Issue 994](https://github.com/ngageoint/scale/issues/994))
-- Fixed issue where Docker pull fails if dangling images cannot be cleaned up ([Issue 951](https://github.com/ngageoint/scale/issues/951))
-- Fixed a bug with the queue migration introduced in Scale v5.2.0 ([Issue 1002](https://github.com/ngageoint/scale/issues/1002))
-- Fixed a bug where the Docker cleanup would fail on containers that never started ([Issue 952](https://github.com/ngageoint/scale/issues/952))
-- Fixed documentation regarding the *SCALE_BROKER_URL* env var ([Issue 997](https://github.com/ngageoint/scale/issues/997))
+- N/A
 
 JSON Schema Changes
 ===================
@@ -54,7 +47,7 @@ JSON Schema Changes
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
-- A new field *is_system* is added to the *recipe_type* table.
+- N/A
 
 Database Updates
 ================
