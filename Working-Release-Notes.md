@@ -34,7 +34,7 @@ New Features
 
 Enhancements/Updates
 ====================
-- N/A
+- The failing/re-queuing of running jobs after a scheduler restart has been moved to the messaging backend ([Issue 1009](https://github.com/ngageoint/scale/issues/1009))
 
 Bug Fixes
 =========
