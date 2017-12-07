@@ -1,0 +1,88 @@
+This is an overview of the various command messages:
+
+**Message Type:** blocked_jobs<br>
+**Inputs:** Up to 1000 job IDs, status change time<br>
+**Next Commands:** None<br>
+**Execute:**
+ - Select and lock applicable job models
+ - Update applicable jobs to BLOCKED status<br>
+
+**Message Type:** completed_jobs<br>
+**Inputs:** Up to 100 (job_id, exe_num) pairs, ended time<br>
+**Next Commands:** update_recipes (for jobs that are both COMPLETED and have output)<br>
+**Execute:**
+ - Select and lock applicable job models
+ - Ignore jobs for which this message is obsolete
+ - Update jobs to COMPLETED that are in valid state
+ - Set job output if execution output has been set
+ - Query all jobs that are both COMPLETED and have output and create update_recipes messages for them
+ - For each job, publish products and update batch completed job count
+
+**Message Type:** create_job_exe_end<br>
+**Inputs:** Up to 10 job_exe_end models<br>
+**Next Messages:** None<br>
+**Execute:**
+ - Retrieve job_exe_end models with the given IDs to filter out any models that already exist
+ - Bulk create the job_exe_end models that don't exist
+
+**Message Type:** failed_jobs<br>
+**Inputs:** Up to 100 (job_id, exe_num) pairs sorted by error_id, ended time<br>
+**Next Commands:** queued_jobs (for retried jobs), update_recipes (for failed jobs)<br>
+**Execute:**
+ - Select and lock applicable job models, then select for job related fields
+ - Ignore jobs for which this message is obsolete
+ - Jobs to retry are sent in queued_jobs messages
+ - Jobs that aren't retried are updated to FAILED status and sent in update_recipes messages
+
+**Message Type:** pending_jobs<br>
+**Inputs:** Up to 1000 job IDs, status change time<br>
+**Next Commands:** None<br>
+**Execute:**
+ - Select and lock applicable job models
+ - Update applicable jobs to PENDING status
+
+**Message Type:** process_job_input<br>
+**Inputs:** Up to 100 job IDs<br>
+**Next Commands:** queued_jobs<br>
+**Execute:**
+ - Select and lock applicable job models
+ - Query for all input files and populate job_input_file and file_ancestry_link tables
+ - Update each job to set its input_file_size
+ - Jobs that have never been queued are sent in queued_jobs message
+
+**Message Type:** queued_jobs<br>
+**Inputs:** Up to 100 (job_id, exe_num) pairs, optional priority<br>
+**Next Commands:** None<br>
+**Execute:**
+ - Select and lock applicable job models
+ - Ignore jobs for which this message is obsolete
+ - Update applicable jobs to QUEUED status
+ - Select QUEUED jobs  with related fields
+ - Select input files for QUEUED jobs
+ - Bulk create new queue models
+
+**Message Type:** restart_scheduler<br>
+**Inputs:** When timestamp<br>
+**Next Messages:** failed_jobs, create_job_exe_end<br>
+**Execute:**
+ - Select job_exe models that match QUEUED/RUNNING job models
+ - Create failed_jobs messages for (job ID and exe_num) pairs with scheduler-lost error
+ - Create create_job_exe_end messages for job_exe models containing failed job_exe_end models with scheduler-lost error
+
+**Message Type:** running_jobs<br>
+**Inputs:** Up to 100 (job_id, exe_num) pairs sorted by node_id, started time<br>
+**Next Commands:** None<br>
+**Execute:**
+ - Select and lock applicable job models
+ - Check job status and exe_num to determine whether each job model should have full update (includes status), partial update (just node), or no update (since exe_num has increased)
+ - Do a partial update per node to set node field
+ - Do a single update to set status to RUNNING for all jobs that need a full update
+
+**Message Type:** update_recipes<br>
+**Inputs:** Up to 100 recipe IDs<br>
+**Next Commands:** blocked_jobs, pending_jobs, process_job_input<br>
+**Execute:**
+ - Process recipe handlers in batches, ensuring that each batch does not exceed 1000 jobs (unless a single recipe exceeds that on its own)
+ - Create messages for recipe jobs that should be updated to BLOCKED/PENDING status
+ - For jobs ready for their input, set the job input from the recipe input and ancestor inputs
+ - Create process_job_input messages for jobs that are ready for first queue
