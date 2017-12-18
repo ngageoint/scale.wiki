@@ -1,0 +1,9 @@
+Breaking changes that need to be made before going to v6
+
+1. Deprecate (in v5) and remove (in v6) the ingest detail API by file name
+2. Do issues 588 and 621 to remove docker_params and is_privileged
+3. Remove resource fields (renaming one field) from job
+4. Remove mem_required from job type and port REST APIs
+5. New v6 requeue API (returns 202)
+6. New v6 job and recipe detail APIs
+7. New v6 queue job and queue recipe APIs should split data into input and configuration
