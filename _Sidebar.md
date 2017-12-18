@@ -11,3 +11,4 @@
   * [[Private docker repository configuration|Configuring-scale-to-use-a-private-docker-repository]]
 * **Developer Notes**
   * [[Command Messages|Command-Messages]]
+  * [[Future API Changes|Future-API-Changes]]
