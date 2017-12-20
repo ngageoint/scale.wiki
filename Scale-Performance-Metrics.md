@@ -22,3 +22,5 @@ Previous Tests:
 06/12/2017 - Issue 852 (Refactor Scheduler) - 2,123 jobs in 15 min - 2.4 jobs/second
 
 09/06/2017 - Issue 928 (job_exe refactor) - 2,227 jobs in 15 min - 2.5 jobs/second
+
+12/20/2017 - Issue 1013 (Job Completion Message) - 3,055 jobs in 15 min - 3.4 jobs/second
