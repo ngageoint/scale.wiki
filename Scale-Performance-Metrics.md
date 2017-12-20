@@ -1,4 +1,4 @@
-This page is for collecting Scale performance metrics.
+This page is for collecting Scale performance metrics. These metrics do not reflect Scale's total throughput, but rather the throughput through a small (2) number of nodes.
 
 How to perform a performance test in the Scale team's Kiln environment:
 
