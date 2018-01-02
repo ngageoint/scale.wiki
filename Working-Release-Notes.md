@@ -14,6 +14,7 @@ Breaking Changes
 Future Deprecated (Do NOT include in release notes)
 ===================================================
 - The /v5/products/{id}/ API has been replaced by a v6 version. The new v6 version removes the "sources", "ancestors", and "descendants" fields, which were expensive to include. The new /v6/products/{id}/ API also removes the ability to use the file name in the URL.
+- The /v5/jobs/executions/, /v5/job-executions/ and /v5/job-executions/{id}/ APIs are deprecated and have been replaced by /v6/jobs/{job-id}/executions/ and /v6/jobs/{job-id}/executions/{exe-num}/.
 
 Deprecated
 ==========
@@ -30,15 +31,21 @@ Known Issues
 
 New Features
 ============
-- N/A
+- Added new v6 REST APIs for accessing information on a job's executions ([Issue 983](https://github.com/ngageoint/scale/issues/983))
 
 Enhancements/Updates
 ====================
 - The failing/re-queuing of running jobs after a scheduler restart has been moved to the messaging backend ([Issue 1009](https://github.com/ngageoint/scale/issues/1009))
+- The job type ID has been added to the meta-data for each captured job log message in ElasticSearch ([Issue 948](https://github.com/ngageoint/scale/issues/948))
+- The completion of running jobs has been moved to the messaging backend ([Issue 1013](https://github.com/ngageoint/scale/issues/1013))
 
 Bug Fixes
 =========
-- N/A
+- Fixed bug where a command message exception would kill the entire message handler ([Issue 1054](https://github.com/ngageoint/scale/issues/1054))
+- Fixed the create_job_exe_ends command message to handle duplicate models ([Issue 1056](https://github.com/ngageoint/scale/issues/1056))
+- Fixed bug where a PostgreSQL database restart/crash would cause the scheduler to hold onto old connections and fail to recover. Now the scheduler will exit and restart appropriately ([Issue 1031](https://github.com/ngageoint/scale/issues/1031)).
+- Fixed a bug that occurs when legacy job types use existing builtin system errors ([Issue 1052](https://github.com/ngageoint/scale/issues/1052))
+- Fixed bug where extra whitespace was left in command arguments when optional inputs were omitted ([Issue 1016](https://github.com/ngageoint/scale/issues/1016))
 
 JSON Schema Changes
 ===================
