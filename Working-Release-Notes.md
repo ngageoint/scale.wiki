@@ -52,6 +52,7 @@ Bug Fixes
 - Fixed bug with hidden filter criteria for tables on data UI page ([Issue 1075](https://github.com/ngageoint/scale/issues/1075))
 - Fixed critical bug in the recipe update message that prevented child jobs from being queued ([Issue 1079](https://github.com/ngageoint/scale/issues/1079))
 - Fixed bug where the scheduler background threads could be created multiple times and insert duplicate job executions ([Issue 1074](https://github.com/ngageoint/scale/issues/1074))
+- The Scale system database update now finds duplicate job executions caused by the bug that was fixed in [Issue 1074](https://github.com/ngageoint/scale/issues/1074) and deletes them ([Issue 1077](https://github.com/ngageoint/scale/issues/1077))
 
 JSON Schema Changes
 ===================
@@ -66,4 +67,4 @@ These are relatively quick database changes applied using [Django migrations](ht
 Database Updates
 ================
 These are long running database changes related to actual data row updates that run in the background in a Scale system task. These updates are performed while Scale is running so they don't increase down time when deploying a new Scale version.
-- N/A
+- The database update now finds duplicate job executions caused by the bug that was fixed in [Issue 1074](https://github.com/ngageoint/scale/issues/1074) and deletes them
