@@ -32,12 +32,15 @@ Known Issues
 New Features
 ============
 - Added new v6 REST APIs for accessing information on a job's executions ([Issue 983](https://github.com/ngageoint/scale/issues/983))
+- Implemented a configurable system logging level (set through the scheduler REST API) that controls the logging output of Scale system components ([Issue 394](https://github.com/ngageoint/scale/issues/394))
 
 Enhancements/Updates
 ====================
 - The failing/re-queuing of running jobs after a scheduler restart has been moved to the messaging backend ([Issue 1009](https://github.com/ngageoint/scale/issues/1009))
 - The job type ID has been added to the meta-data for each captured job log message in ElasticSearch ([Issue 948](https://github.com/ngageoint/scale/issues/948))
 - The completion of running jobs has been moved to the messaging backend ([Issue 1013](https://github.com/ngageoint/scale/issues/1013))
+- The time range filter on the source file UI page is now disabled when filtering on file name ([Issue 1076](https://github.com/ngageoint/scale/issues/1076))
+- The usage of the file_ancestry_link model has been refactored to improve performance. Eventually we anticipate removing this model entirely. ([Issue 1019](https://github.com/ngageoint/scale/issues/1019))
 
 Bug Fixes
 =========
@@ -46,6 +49,9 @@ Bug Fixes
 - Fixed bug where a PostgreSQL database restart/crash would cause the scheduler to hold onto old connections and fail to recover. Now the scheduler will exit and restart appropriately ([Issue 1031](https://github.com/ngageoint/scale/issues/1031)).
 - Fixed a bug that occurs when legacy job types use existing builtin system errors ([Issue 1052](https://github.com/ngageoint/scale/issues/1052))
 - Fixed bug where extra whitespace was left in command arguments when optional inputs were omitted ([Issue 1016](https://github.com/ngageoint/scale/issues/1016))
+- Fixed bug with hidden filter criteria for tables on data UI page ([Issue 1075](https://github.com/ngageoint/scale/issues/1075))
+- Fixed critical bug in the recipe update message that prevented child jobs from being queued ([Issue 1079](https://github.com/ngageoint/scale/issues/1079))
+- Fixed bug where the scheduler background threads could be created multiple times and insert duplicate job executions ([Issue 1074](https://github.com/ngageoint/scale/issues/1074))
 
 JSON Schema Changes
 ===================
@@ -54,7 +60,8 @@ JSON Schema Changes
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
-- N/A
+- A new field `system_logging_level` is added to the `scheduler` table
+- New fields `source_started` and `source_ended` are added to the `job` table
 
 Database Updates
 ================
