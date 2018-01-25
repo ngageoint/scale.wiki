@@ -50,6 +50,13 @@ This is an overview of the various command messages:
  - Update each job to set its input_file_size
  - Jobs that have never been queued are sent in queued_jobs message
 
+**Message Type:** publish_job<br>
+**Inputs:** Job ID<br>
+**Next Commands:** None<br>
+**Execute:**
+ - Select job model with latest job_exe model
+ - Publish the job's products<br>
+
 **Message Type:** queued_jobs<br>
 **Inputs:** Up to 100 (job_id, exe_num) pairs, optional priority<br>
 **Next Commands:** None<br>
