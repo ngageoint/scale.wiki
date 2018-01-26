@@ -20,7 +20,7 @@ This is an overview of the various command messages:
 
 **Message Type:** create_job_exe_end<br>
 **Inputs:** Up to 10 job_exe_end models<br>
-**Next Messages:** None<br>
+**Next Commands:** None<br>
 **Execute:**
  - Retrieve job_exe_end models with the given IDs to filter out any models that already exist
  - Bulk create the job_exe_end models that don't exist
@@ -68,9 +68,17 @@ This is an overview of the various command messages:
  - Select input files for QUEUED jobs
  - Bulk create new queue models
 
+**Message Type:** requeue_jobs<br>
+**Inputs:** Up to 100 (job_id, exe_num) pairs, optional priority<br>
+**Next Commands:** queued_jobs<br>
+**Execute:**
+ - Select job models and collect jobs that are valid for re-queue
+ - Increase max_tries field for jobs that will be re-queued
+ - Send queued_jobs message to queue the jobs
+
 **Message Type:** restart_scheduler<br>
 **Inputs:** When timestamp<br>
-**Next Messages:** failed_jobs, create_job_exe_end<br>
+**Next Commands:** failed_jobs, create_job_exe_end<br>
 **Execute:**
  - Select job_exe models that match QUEUED/RUNNING job models
  - Create failed_jobs messages for (job ID and exe_num) pairs with scheduler-lost error
