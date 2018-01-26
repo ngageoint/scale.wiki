@@ -53,7 +53,7 @@ Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
 - Added the new fields *batch_id*, *recipe_id*, and *root_recipe_id* to the *job* table. Foreign key indexes are also created for these fields.
-- Added the new fields *batch_id* and *recipe_id* to the *job_exe* table. Foreign key indexes are also created for these fields. **NOTE**: The index creation could potentially take a long time depending on the size of your job_exe table.
+- Added the new fields *batch_id* and *recipe_id* to the *job_exe* table. Foreign key indexes are also created for these fields. **NOTE: The index creation could potentially take a long time depending on the size of your job_exe table.**
 - Added the new fields *batch_id* and *recipe_id* to the *queue* table. Foreign key indexes are also created for these fields.
 - Added the new field *batch_id* to the *recipe* table. A foreign key index is also created for this field.
 - The *data* field in the *recipe* table has been renamed to *input*.
