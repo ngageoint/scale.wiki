@@ -15,6 +15,8 @@ Future Deprecated (Do NOT include in release notes)
 ===================================================
 - The /v5/products/{id}/ API has been replaced by a v6 version. The new v6 version removes the "sources", "ancestors", and "descendants" fields, which were expensive to include. The new /v6/products/{id}/ API also removes the ability to use the file name in the URL.
 - The /v5/jobs/executions/, /v5/job-executions/ and /v5/job-executions/{id}/ APIs are deprecated and have been replaced by /v6/jobs/{job-id}/executions/ and /v6/jobs/{job-id}/executions/{exe-num}/.
+- The /v5/recipes/{id}/ API has been replaced by a v6 version. The new v6 version has a different response: the "inputs" section is removed, the "data" section is renamed to "input", and the "recipe_type" section will only contain "id", "name", "version", "title", and "description". The /v5/queue/new-recipe/ and /v5/recipes/{id}/reprocess/ APIs are also replaced with new v6 versions with the same changes in the response.
+- The /v5/jobs/, /v5/jobs/{id}/, /v5/queue/new-job/, and /v5/queue/requeue-jobs/ APIs have been replaced with new v6 versions. See the REST API documentation for more information.
 
 Deprecated
 ==========
@@ -31,11 +33,13 @@ Known Issues
 
 New Features
 ============
-- N/A
+- Created new v6 version of the recipe detail API ([Issue 985](https://github.com/ngageoint/scale/issues/985))
+- Created new v6 version of the job detail API ([Issue 984](https://github.com/ngageoint/scale/issues/984))
 
 Enhancements/Updates
 ====================
-- N/A
+- Moved job/product publishing to its own backend message ([Issue 1023](https://github.com/ngageoint/scale/issues/1023))
+- Added Scale job ID, recipe ID, and batch ID as env vars for all jobs ([Issue 1073](https://github.com/ngageoint/scale/issues/1073))
 
 Bug Fixes
 =========
@@ -48,9 +52,14 @@ JSON Schema Changes
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
-- N/A
+- Added the new fields *batch_id*, *recipe_id*, and *root_recipe_id* to the *job* table. Foreign key indexes are also created for these fields.
+- Added the new fields *batch_id* and *recipe_id* to the *job_exe* table. Foreign key indexes are also created for these fields. **NOTE**: The index creation could potentially take a long time depending on the size of your job_exe table.
+- Added the new fields *batch_id* and *recipe_id* to the *queue* table. Foreign key indexes are also created for these fields.
+- Added the new field *batch_id* to the *recipe* table. A foreign key index is also created for this field.
+- The *data* field in the *recipe* table has been renamed to *input*.
+- In the *job* table, the *data* field is renamed to *input*, *results* is renamed to *output*, *disk_in_required* is renamed to *input_file_size*, and the *cpus_required*, *mem_required*, and *disk_out_required* fields are removed.
 
 Database Updates
 ================
 These are long running database changes related to actual data row updates that run in the background in a Scale system task. These updates are performed while Scale is running so they don't increase down time when deploying a new Scale version.
-- N/A
+- The new *batch_id*, *recipe_id*, and *root_recipe_id* fields on the *job* and *recipe* tables are populated.
