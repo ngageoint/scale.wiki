@@ -7,3 +7,4 @@ Breaking changes that need to be made before going to v6
 5. New v6 requeue API (returns 202)
 6. New v6 job and recipe detail APIs
 7. New v6 queue job and queue recipe APIs should split data into input and configuration
+8. Deprecate import/export APIs
