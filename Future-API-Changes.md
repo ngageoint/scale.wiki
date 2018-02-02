@@ -11,3 +11,4 @@ Breaking changes that need to be made before going to v6
 9. New v6 create batch API should put configuration (i.e. priority) into configuration field
 10. Rework v6 jobs API for Seed and make same query param changes as new v6 requeue API
 11. Make sure v6 job edit only lets you change appropriate fields (nothing in/from Seed manifest)
+12. Remove v4
