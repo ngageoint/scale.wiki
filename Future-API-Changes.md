@@ -9,3 +9,4 @@ Breaking changes that need to be made before going to v6
 7. New v6 queue job and queue recipe APIs should split data into input and configuration
 8. Deprecate import/export APIs
 9. New v6 create batch API should put configuration (i.e. priority) into configuration field
+10. Rework v6 jobs API for Seed and make same query param changes as new v6 requeue API
