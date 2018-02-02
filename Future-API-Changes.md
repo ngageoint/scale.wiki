@@ -5,7 +5,7 @@ Breaking changes that need to be made before going to v6
 3. Remove resource fields (renaming one field) from job
 4. Remove mem_required from job type and port REST APIs
 5. New v6 requeue API (returns 202)
-6. New v6 job and recipe detail APIs
+6. New v6 job and recipe detail APIs (update for Seed and recipe improvements)
 7. New v6 queue job and queue recipe APIs should split data into input and configuration
 8. Deprecate import/export APIs
 9. New v6 create batch API should put configuration (i.e. priority) into configuration field
