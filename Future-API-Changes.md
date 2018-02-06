@@ -12,3 +12,4 @@ Breaking changes that need to be made before going to v6
 10. Rework v6 jobs API for Seed and make same query param changes as new v6 requeue API, also re-work is_superseded param
 11. Create new v6 job type create, get, and edit APIs for Seed (make sure it only lets you change appropriate fields, nothing in/from Seed manifest)
 12. Remove v4
+13. Rework error APIs for Seed
