@@ -1,10 +1,10 @@
-#Automated Snapshots for Elasticsearch
-Elasticsearch provides the ability to take compressed snapshots of your indices. This allows you to make an off-site backup of your elasticsearch indices, and it also allows you to remove older indices from your cluster knowing they can be restored if needed. Additional details on snapshots can be found [here.](https://www.elastic.co/guide/en/elasticsearch/reference/2.4/modules-snapshots.html)
+# Automated Snapshots for Elasticsearch
+Elasticsearch provides the ability to take compressed snapshots of your indices. This allows you to make an off-site backup of your Elasticsearch indices, and it also allows you to remove older indices from your cluster knowing they can be restored if needed. Additional details on snapshots can be found [here.](https://www.elastic.co/guide/en/elasticsearch/reference/2.4/modules-snapshots.html)
 
-For scale we have tested shared file system and AWS Cloud Plugin with elasticsearch 2.4. 
+For Scale, we have tested shared file system and AWS Cloud Plugin with Elasticsearch 2.4. 
 
-## prerequisites
-* An elasticsearch cluster up and running
+## Prerequisites
+* An Elasticsearch cluster up and running
 * A shared storage solution accessible by your nodes. One of the following is needed 
   * shared file system
   * AWS Cloud Plugin for S3 repositories
@@ -12,93 +12,112 @@ For scale we have tested shared file system and AWS Cloud Plugin with elasticsea
   * Azure Cloud Plugin for Azure storage repositories
 
 ## Shared File System
-In order to use a shared file system, the location must be mounted on all elasticsearch nodes. This location must then be set in the path.repo setting on all nodes.
+In order to use a shared file system, the location must be mounted on all Elasticsearch nodes. This location must then be set in the `path.repo` setting on all nodes.
 Assuming that the shared filesystem is mounted to /mount/backups/my_backup, the following setting should be added to elasticsearch.yml file:
 
-    path.repo: ["/mount/backups", "/mount/longterm_backups"]
-## AWS s3 Bucket
+```
+path.repo: ["/mount/backups", "/mount/longterm_backups"]
+```
+
+## AWS S3 Bucket
 Using an S3 bucket requires the AWS plugin to be installed. 
 
 This plugin can be installed using the plugin manager:
 
-    sudo bin/plugin install cloud-aws
+```
+sudo bin/plugin install cloud-aws
+```
+
 The plugin must be installed on every node in the cluster, and each node must be restarted after installation.
 
-The plugin will default to using IAM Role credentials for authentication. These can be overridden by, in increasing order of precedence, system properties aws.accessKeyId and aws.secretKey, environment variables AWS_ACCESS_KEY_ID and AWS_SECRET_KEY, or the elasticsearch config using cloud.aws.access_key and cloud.aws.secret_key:
+The plugin will default to using IAM Role credentials for authentication. These can be overridden by the following methods (ordered from lowest to highest order of precedence):
+* Java system properties `aws.accessKeyId` and `aws.secretKey`
+* Environment variables `AWS_ACCESS_KEY_ID` and `AWS_SECRET_KEY`
+* The `elasticsearch.yml` config using `cloud.aws.access_key` and `cloud.aws.secret_key`:
 
-    cloud.aws.access_key: XXXXXXXXXX
-    cloud.aws.secret_key: XXXXXXXXXXXXXXXXXX
+```
+cloud.aws.access_key: XXXXXXXXXX
+cloud.aws.secret_key: XXXXXXXXXXXXXXXXXX
+```
+
 ## Creating a Repository
-two repositories should be created. one for backup of current indices, and one for long term storage of older indices. 
+Two repositories should be created. One for backup of current indices, and one for long term storage of older indices. 
 
-for an S3 repository:
+For an S3 repository:
      
-    curl -XPUT http://<elasticurl>:9200/_snapshot/<repository_name> -d '{ "type": "s3", "settings": { "bucket": "<bucket_name>", "endpoint": "aws_endpoint", "base_path" : "folder/subfolder" }}'
+```
+curl -XPUT http://<elasticurl>:9200/_snapshot/<repository_name> -d '{ "type": "s3", "settings": { "bucket": "<bucket_name>", "endpoint": "aws_endpoint", "base_path" : "folder/subfolder" }}'
+```
 
-for a shared file system repository:
+For a shared file system repository:
 
-    curl -XPUT http://<elasticurl>:9200/_snapshot/<repository_name> -d '{ "type": "fs", "settings": { "location": "/folder/subfolder", "compress": true}}'
+```
+curl -XPUT http://<elasticurl>:9200/_snapshot/<repository_name> -d '{ "type": "fs", "settings": { "location": "/folder/subfolder", "compress": true}}'
+```
 
 ## Script Setup
 
-the following script can be used to do a full backup, and then backup and delete any old indices separately. it can be run as a job in DC/OS on a set schedule.
-    #!/bin/bash
+The following script can be used to do a full backup, and then backup and delete any old indices separately. it can be run as a job in DC/OS on a set schedule.
 
-    ADDRESS=<elasticsearchurl>:9200
-    #TWOYEARMARK=$(($(date -v-24S +'%s * 1000 + %-N / 1000000'))) # gets tick value for this time two years ago. OSX compatible command
-    TWOYEARMARK=$(date -d "2 years ago" +"%s%3N") # gets tick value for this time two years ago. standard GNU command
-    echo "two year mark set at $TWOYEARMARK"
-    BUCKETNAME="s3 bucket name"
-    AWSENDPOINT="aws endpoint"
-    AWSBASEPATH="folder/subfolder"
-    ARCHIVESNAPSHOTNAME="archive"
-    MAINBACKUP="main-backup"
+```
+#!/bin/bash
 
-    echo "backing up current indices"
-    curl -XPUT -s http://$ADDRESS/_snapshot/$MAINBACKUP/$CURRENTDATE?wait_for_completion=true -d '{ "ignore_unavailable": true, "include_global_state": false }'
-    echo "backup complete."
+ADDRESS=<elasticsearchurl>:9200
+#TWOYEARMARK=$(($(date -v-24S +'%s * 1000 + %-N / 1000000'))) # gets tick value for this time two years ago. OSX compatible command
+TWOYEARMARK=$(date -d "2 years ago" +"%s%3N") # gets tick value for this time two years ago. standard GNU command
+echo "two year mark set at $TWOYEARMARK"
+BUCKETNAME="s3 bucket name"
+AWSENDPOINT="aws endpoint"
+AWSBASEPATH="folder/subfolder"
+ARCHIVESNAPSHOTNAME="archive"
+MAINBACKUP="main-backup"
 
-    echo "retrieving list of current indicies"
+echo "backing up current indices"
+curl -XPUT -s http://$ADDRESS/_snapshot/$MAINBACKUP/$CURRENTDATE?wait_for_completion=true -d '{ "ignore_unavailable": true, "include_global_state": false }'
+echo "backup complete."
 
-    echo http://$ADDRESS/_cat/indices?h=i,cd
-    indices=$(curl -s http://$ADDRESS/_cat/indices?h=i,cd)
+echo "retrieving list of current indicies"
 
-    echo "retrieved the following indices"
-    echo "$indices"
+echo http://$ADDRESS/_cat/indices?h=i,cd
+indices=$(curl -s http://$ADDRESS/_cat/indices?h=i,cd)
 
-    echo "retrival complete. entering archival loop"
+echo "retrieved the following indices"
+echo "$indices"
 
-    while read -r OUTPUT 
-    do
-        stringarray=($OUTPUT)
-    
-        indexname=${stringarray[0]}
-        indexdate=${stringarray[1]}
-        echo "indexname: $indexname, indexdate: $indexdate"
-        if [ $indexdate -lt $TWOYEARMARK ]
-        then        
-            deleteindices=false
-            echo ""
-            echo "Index $indexname older than 2 years. Archiving....."
-            echo ""
-            curl -XPUT -s http://$ADDRESS/_snapshot/$ARCHIVESNAPSHOTNAME/$indexname?wait_for_completion=true -d '{ "indices": "'"$indexname"'", "ignore_unavailable": true, "include_global_state": false}'
-            echo ""
+echo "retrival complete. entering archival loop"
 
-            currentBackup=$(curl -s http://$ADDRESS/_snapshot/$ARCHIVESNAPSHOTNAME/$indexname)
-            if [[ $currentBackup =~ .*"error".* ]]
-            then
-                echo "broken!"
-            else 
-                deleteindices=true
-                echo "OK"
-            fi
-            make backup
+while read -r OUTPUT 
+do
+    stringarray=($OUTPUT)
 
-            if [ "$deleteindices" = true ]           
-            then
-                echo "$indexname has been archived. deleting..."
-                curl -XDELETE http://$ADDRESS/$indexname
-                deleteindices=false
-            fi
+    indexname=${stringarray[0]}
+    indexdate=${stringarray[1]}
+    echo "indexname: $indexname, indexdate: $indexdate"
+    if [ $indexdate -lt $TWOYEARMARK ]
+    then        
+        deleteindices=false
+        echo ""
+        echo "Index $indexname older than 2 years. Archiving....."
+        echo ""
+        curl -XPUT -s http://$ADDRESS/_snapshot/$ARCHIVESNAPSHOTNAME/$indexname?wait_for_completion=true -d '{ "indices": "'"$indexname"'", "ignore_unavailable": true, "include_global_state": false}'
+        echo ""
+
+        currentBackup=$(curl -s http://$ADDRESS/_snapshot/$ARCHIVESNAPSHOTNAME/$indexname)
+        if [[ $currentBackup =~ .*"error".* ]]
+        then
+            echo "broken!"
+        else 
+            deleteindices=true
+            echo "OK"
         fi
-    done <<< "$indices"
+        make backup
+
+        if [ "$deleteindices" = true ]           
+        then
+            echo "$indexname has been archived. deleting..."
+            curl -XDELETE http://$ADDRESS/$indexname
+            deleteindices=false
+        fi
+    fi
+done <<< "$indices"
+```
