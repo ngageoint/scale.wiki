@@ -13,3 +13,4 @@ Breaking changes that need to be made before going to v6
 11. Create new v6 job type create, get, and edit APIs for Seed (make sure it only lets you change appropriate fields, nothing in/from Seed manifest)
 12. Remove v4
 13. Rework error APIs for Seed
+14. Rework reprocess recipe API to use messaging backend
