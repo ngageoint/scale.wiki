@@ -9,6 +9,7 @@
   * [[Test Scale's workspace broker capability on the fly|Workspace---Broker-testing]]
   * [[Scale Performance Metrics|Scale-Performance-Metrics]]
   * [[Private docker repository configuration|Configuring-scale-to-use-a-private-docker-repository]]
+  * [[Setting up Automated Snapshots for Elasticsearch|Setting-up-Automated-Snapshots-for-Elasticsearch]]
 * **Developer Notes**
   * [[Command Messages|Command-Messages]]
   * [[Future API Changes|Future-API-Changes]]
