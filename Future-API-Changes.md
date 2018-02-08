@@ -14,3 +14,4 @@ Breaking changes that need to be made before going to v6
 12. Remove v4
 13. Rework error APIs for Seed
 14. Rework reprocess recipe API to use messaging backend
+15. Clear out the stuff from the database update and make users do the db update with the last version of Scale 5 and transition all algorithms to Seed before moving to Scale 6
