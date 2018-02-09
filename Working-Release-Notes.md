@@ -35,6 +35,7 @@ New Features
 ============
 - Created new v6 version of the recipe detail API ([Issue 985](https://github.com/ngageoint/scale/issues/985))
 - Created new v6 version of the job detail API ([Issue 984](https://github.com/ngageoint/scale/issues/984))
+- Created a new v6 version of the re-queue jobs API that utilizes the messaging system ([Issue 183](https://github.com/ngageoint/scale/issues/183))
 
 Enhancements/Updates
 ====================
@@ -43,7 +44,8 @@ Enhancements/Updates
 
 Bug Fixes
 =========
-- N/A
+- Fixed bug with job details UI page ([Issue 1108](https://github.com/ngageoint/scale/issues/1108))
+- Fixed issues with REST API serializers that broke some APIs ([Issue 1104](https://github.com/ngageoint/scale/issues/1104))
 
 JSON Schema Changes
 ===================
