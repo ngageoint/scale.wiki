@@ -9,7 +9,7 @@ Breaking changes that need to be made before going to v6
 7. New v6 queue job and queue recipe APIs should split data into input and configuration
 8. Deprecate import/export APIs
 9. New v6 create batch API should put configuration (i.e. priority) into configuration field
-10. Rework v6 jobs API for Seed and make same query param changes as new v6 requeue API, also re-work is_superseded param
+10. Rework v6 jobs API for Seed and make same query param changes as new v6 requeue API, also re-work include_superseded param so all are returned by default, also add batch and recipe info to return and allow filtering
 11. Create new v6 job type create, get, and edit APIs for Seed (make sure it only lets you change appropriate fields, nothing in/from Seed manifest)
 12. Remove v4
 13. Rework error APIs for Seed
