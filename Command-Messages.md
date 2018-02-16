@@ -93,11 +93,19 @@ This is an overview of the various command messages:
  - Do a partial update per node to set node field
  - Do a single update to set status to RUNNING for all jobs that need a full update
 
+**Message Type:** unpublish_jobs<br>
+**Inputs:** Up to 100 job IDs, unpublish time<br>
+**Next Commands:** None<br>
+**Execute:**
+ - Mark all products produced by the given job IDs as unpublished
+
 **Message Type:** update_recipes<br>
 **Inputs:** Up to 100 recipe IDs<br>
 **Next Commands:** blocked_jobs, pending_jobs, process_job_input<br>
 **Execute:**
+ - Lock applicable recipe models
  - Process recipe handlers in batches, ensuring that each batch does not exceed 1000 jobs (unless a single recipe exceeds that on its own)
+ - Bulk create job and recipe_job models for recipe jobs that are ready to be created
  - Create messages for recipe jobs that should be updated to BLOCKED/PENDING status
  - For jobs ready for their input, set the job input from the recipe input and ancestor inputs
  - Create process_job_input messages for jobs that are ready for first queue
