@@ -5,7 +5,16 @@ This is an overview of the various command messages:
 **Next Commands:** None<br>
 **Execute:**
  - Select and lock applicable job models
- - Update applicable jobs to BLOCKED status<br>
+ - Update applicable jobs to BLOCKED status
+
+**Message Type:** cancel_jobs<br>
+**Inputs:** Up to 100 job IDs, cancel time<br>
+**Next Commands:** update_recipes<br>
+**Execute:**
+ - Select and lock applicable job models
+ - Update applicable jobs to CANCELED status
+ - Mark applicable queue models as canceled
+ - Send update_recipes messages to update dependent jobs that should now be BLOCKED
 
 **Message Type:** completed_jobs<br>
 **Inputs:** Up to 100 (job_id, exe_num) pairs, ended time<br>
