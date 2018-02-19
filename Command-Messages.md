@@ -56,8 +56,17 @@ This is an overview of the various command messages:
 **Execute:**
  - Select and lock applicable job models
  - Query for all input files and populate job_input_file and file_ancestry_link tables
- - Update each job to set its input_file_size
+ - Update each job to set its input_file_size and source fields
  - Jobs that have never been queued are sent in queued_jobs message
+
+**Message Type:** process_recipe_input<br>
+**Inputs:** Up to 100 recipe IDs<br>
+**Next Commands:** update_recipes<br>
+**Execute:**
+ - Select and lock applicable recipe models
+ - Query for all input files and populate recipe_input_file models
+ - Update each recipe to set its input_file_size and source fields
+ - Recipe IDs are sent in update_recipes message
 
 **Message Type:** publish_job<br>
 **Inputs:** Job ID<br>
