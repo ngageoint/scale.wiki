@@ -103,20 +103,16 @@ do
         echo ""
 
         currentBackup=$(curl -s http://$ADDRESS/_snapshot/$ARCHIVESNAPSHOTNAME/$indexname)
-        if [[ $currentBackup =~ .*"error".* ]]
+        if [[ $currentBackup = *'"state":"SUCCESS"'* ]]
         then
-            echo "broken!"
-        else 
-            deleteindices=true
-            echo "OK"
+            DELETEINDCIES=true
         fi
-        make backup
 
         if [ "$deleteindices" = true ]           
         then
             echo "$indexname has been archived. deleting..."
-            curl -XDELETE http://$ADDRESS/$indexname
             deleteindices=false
+            curl -XDELETE http://$ADDRESS/$indexname
         fi
     fi
 done <<< "$indices"
