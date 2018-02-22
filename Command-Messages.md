@@ -86,6 +86,21 @@ This is an overview of the various command messages:
  - Select input files for QUEUED jobs
  - Bulk create new queue models
 
+**Message Type:** reprocess_recipes<br>
+**Inputs:** Up to 100 root recipe IDs, new recipe type revision ID, event ID, all_jobs boolean, job names, optional batch ID<br>
+**Next Commands:** process_recipe_input, cancel_jobs, unpublish_jobs<br>
+**Execute:**
+ - Select and lock latest (non-superseded) recipe models for the given root recipe IDs
+ - Select recipe type model and all needed recipe type revision models
+ - Bulk create new recipe models
+ - Supersede old recipe models
+ - Select recipe_job models for all jobs in superseded recipes
+ - Bulk create recipe_job models for jobs that are being copied into new recipes
+ - Supersede old job models
+ - Send cancel_jobs messages for all superseded jobs
+ - Send unpublish_jobs messages for all jobs "deleted" from the superseded recipes
+ - Send process_recipe_input messages for all new recipes
+
 **Message Type:** requeue_jobs<br>
 **Inputs:** Up to 100 (job_id, exe_num) pairs, optional priority<br>
 **Next Commands:** queued_jobs<br>
