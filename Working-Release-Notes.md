@@ -41,11 +41,13 @@ Enhancements/Updates
 ====================
 - Moved job/product publishing to its own backend message ([Issue 1023](https://github.com/ngageoint/scale/issues/1023))
 - Added Scale job ID, recipe ID, and batch ID as env vars for all jobs ([Issue 1073](https://github.com/ngageoint/scale/issues/1073))
+- Moved recipe reprocessing to the backend messaging system ([Issue 1029](https://github.com/ngageoint/scale/issues/1029))
 
 Bug Fixes
 =========
 - Fixed bug with job details UI page ([Issue 1108](https://github.com/ngageoint/scale/issues/1108))
 - Fixed issues with REST API serializers that broke some APIs ([Issue 1104](https://github.com/ngageoint/scale/issues/1104))
+- Fixed bug with detecting file size when a transferring file became lost ([Issue 1112](https://github.com/ngageoint/scale/issues/1112))
 
 JSON Schema Changes
 ===================
@@ -57,7 +59,7 @@ These are relatively quick database changes applied using [Django migrations](ht
 - Added the new fields *batch_id*, *recipe_id*, and *root_recipe_id* to the *job* table. Foreign key indexes are also created for these fields.
 - Added the new fields *batch_id* and *recipe_id* to the *job_exe* table. Foreign key indexes are also created for these fields. **NOTE: The index creation could potentially take a long time depending on the size of your job_exe table.**
 - Added the new fields *batch_id* and *recipe_id* to the *queue* table. Foreign key indexes are also created for these fields.
-- Added the new field *batch_id* to the *recipe* table. A foreign key index is also created for this field.
+- Added the new field *batch_id* to the *recipe* table with a foreign key index. Also the new fields *input_file_size*, *source_ended* and *source_started* are added to *recipe*.
 - The *data* field in the *recipe* table has been renamed to *input*.
 - In the *job* table, the *data* field is renamed to *input*, *results* is renamed to *output*, *disk_in_required* is renamed to *input_file_size*, and the *cpus_required*, *mem_required*, and *disk_out_required* fields are removed.
 
