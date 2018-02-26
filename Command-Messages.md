@@ -112,11 +112,13 @@ This is an overview of the various command messages:
 
 **Message Type:** requeue_jobs<br>
 **Inputs:** Up to 100 (job_id, exe_num) pairs, optional priority<br>
-**Next Commands:** queued_jobs<br>
+**Next Commands:** queued_jobs, uncancel_jobs<br>
 **Execute:**
  - Select job models and collect jobs that are valid for re-queue
+ - Collect jobs that are valid for being uncanceled
  - Increase max_tries field for jobs that will be re-queued
- - Send queued_jobs message to queue the jobs
+ - Send queued_jobs messages to queue the jobs that will be re-queued
+ - Send uncancel_jobs messages to uncancel jobs
 
 **Message Type:** requeue_jobs_bulk<br>
 **Inputs:** Filter fields for started time, ended time, error categories, error IDs, job IDs, job type IDs, and status, current job ID field to track progress filtering across all jobs, priority<br>
