@@ -17,8 +17,7 @@ This is an overview of the various command messages:
  - Send update_recipes messages to update dependent jobs that should now be BLOCKED
 
 **Message Type:** cancel_jobs_bulk<br>
-**Inputs:** Filter fields for started time, ended time, error categories, error IDs, job IDs, job type IDs, and status,
- also a current job ID field to track progress filtering across all jobs<br>
+**Inputs:** Filter fields for started time, ended time, error categories, error IDs, job IDs, job type IDs, and status, current job ID field to track progress filtering across all jobs<br>
 **Next Commands:** cancel_jobs_bulk, cancel_jobs<br>
 **Execute:**
  - Select up to a max batch size of job models that fit the filter criteria
@@ -120,8 +119,7 @@ This is an overview of the various command messages:
  - Send queued_jobs message to queue the jobs
 
 **Message Type:** requeue_jobs_bulk<br>
-**Inputs:** Filter fields for started time, ended time, error categories, error IDs, job IDs, job type IDs, and status,
- also a current job ID field to track progress filtering across all jobs, also a priority field<br>
+**Inputs:** Filter fields for started time, ended time, error categories, error IDs, job IDs, job type IDs, and status, current job ID field to track progress filtering across all jobs, priority<br>
 **Next Commands:** requeue_jobs_bulk, requeue_jobs<br>
 **Execute:**
  - Select up to a max batch size of job models that fit the filter criteria
