@@ -144,6 +144,14 @@ This is an overview of the various command messages:
  - Do a partial update per node to set node field
  - Do a single update to set status to RUNNING for all jobs that need a full update
 
+**Message Type:** uncancel_jobs<br>
+**Inputs:** Up to 1000 job IDs, uncancel time<br>
+**Next Commands:** update_recipes<br>
+**Execute:**
+ - Select and lock applicable job models
+ - Update applicable jobs to PENDING status
+ - Send update_recipes messages for all job IDs
+
 **Message Type:** unpublish_jobs<br>
 **Inputs:** Up to 100 job IDs, unpublish time<br>
 **Next Commands:** None<br>
