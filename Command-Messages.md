@@ -16,6 +16,16 @@ This is an overview of the various command messages:
  - Mark applicable queue models as canceled
  - Send update_recipes messages to update dependent jobs that should now be BLOCKED
 
+**Message Type:** cancel_jobs_bulk<br>
+**Inputs:** Filter fields for started time, ended time, error categories, error IDs, job IDs, job type IDs, and status,
+ also a current job ID field to track progress filtering across all jobs<br>
+**Next Commands:** cancel_jobs_bulk, cancel_jobs<br>
+**Execute:**
+ - Select up to a max batch size of job models that fit the filter criteria
+ - Compile list of job models that can be canceled
+ - Send new cancel_jobs_bulk message with current job ID set to lowest job retrieved so progress is made through the jobs table
+ - Send cancel_jobs messages for filtered jobs that can be canceled
+
 **Message Type:** completed_jobs<br>
 **Inputs:** Up to 100 (job_id, exe_num) pairs, ended time<br>
 **Next Commands:** update_recipes (for jobs that are both COMPLETED and have output)<br>
@@ -108,6 +118,16 @@ This is an overview of the various command messages:
  - Select job models and collect jobs that are valid for re-queue
  - Increase max_tries field for jobs that will be re-queued
  - Send queued_jobs message to queue the jobs
+
+**Message Type:** requeue_jobs_bulk<br>
+**Inputs:** Filter fields for started time, ended time, error categories, error IDs, job IDs, job type IDs, and status,
+ also a current job ID field to track progress filtering across all jobs, also a priority field<br>
+**Next Commands:** requeue_jobs_bulk, requeue_jobs<br>
+**Execute:**
+ - Select up to a max batch size of job models that fit the filter criteria
+ - Compile list of job models that can be re-queued
+ - Send new requeue_jobs_bulk message with current job ID set to lowest job retrieved so progress is made through the jobs table
+ - Send requeue_jobs messages for filtered jobs that can be re-queued
 
 **Message Type:** restart_scheduler<br>
 **Inputs:** When timestamp<br>
