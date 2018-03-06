@@ -156,4 +156,87 @@ systemctl enable collectd
 systemctl start collectd
 ```
 
-this assumes the script file and collectd.conf are in the same directory.
+This assumes the script file and collectd.conf are in the same directory.
+
+Simply run this script on any node you wish to monitor and it will start reporting data to graphite right away!
+
+You can confirm data is coming in by going back to <ip address>:80/dashboard. if the collectd. prefix shows up then you know it is working. 
+
+## Step 3: Grafana
+
+Grafana docker image info here https://hub.docker.com/r/grafana/grafana/
+
+You'll want to expose port 3000 for web access.
+
+For DCOS here is an example configuration:
+
+```
+{
+    "id": "/grafana",
+    "backoffFactor": 1.15,
+    "backoffSeconds": 1,
+    "container": {
+        "portMappings": [
+            {
+                "containerPort": 3000,
+                "hostPort": 3000,
+                "labels": {
+                    "VIP_0": "/grafana:3000"
+                },
+                "protocol": "tcp",
+                "servicePort": 10153
+            }
+        ],
+        "type": "DOCKER",
+        "volumes": [
+            {
+                "containerPath": "/var/lib/grafana",
+                "hostPath": "hostpath",
+                "mode": "RW"
+            }
+        ],
+        "docker": {
+            "image": "grafana/grafana",
+            "forcePullImage": false,
+            "privileged": false,
+            "parameters": []
+        }
+    },
+    "cpus": 2,
+    "disk": 0,
+    "instances": 1,
+    "maxLaunchDelaySeconds": 3600,
+    "mem": 512,
+    "gpus": 0,
+    "networks": [
+        {
+            "mode": "container/bridge"
+        }
+    ],
+    "requirePorts": false,
+    "upgradeStrategy": {
+        "maximumOverCapacity": 1,
+        "minimumHealthCapacity": 1
+    },
+    "killSelection": "YOUNGEST_FIRST",
+    "unreachableStrategy": {
+        "inactiveAfterSeconds": 0,
+        "expungeAfterSeconds": 0
+    },
+    "healthChecks": [],
+    "fetch": [],
+    "constraints": []
+}
+```
+Once it's up and running you can access the web ui via ip:3000 and use admin/admin to log in.
+
+Next we need to set up a data source. under configuration-> datasources create a new data source. 
+Name it whatever you want, but set the type to graphite. For URL give it the load balanced URL from DCOS. Keep access as proxy. 
+
+Hit save & test and if everything works OK you will see a green data source is working box. 
+
+From here you should create a new dashboard. Click on the + symbol on the left and select dashboard. 
+click graph, and a new empty graph will appear. Click "panel title" and select edit. Set the datasource to the graphite datasource we just set up.
+
+Now you can start drilling down into which metric you want displayed. For example, to show all disk write ops of a node, you would use collectd.*.disk-*.disk_ops.write, and then add a sum function to add all the data points together. 
+
