@@ -160,6 +160,12 @@ This is an overview of the various command messages:
 **Execute:**
  - Mark all products produced by the given job IDs as unpublished
 
+**Message Type:** update_recipe_metrics<br>
+**Inputs:** Up to 100 recipe IDs<br>
+**Next Commands:** None<br>
+**Execute:**
+ - Update the job count metrics in the given recipe models
+
 **Message Type:** update_recipes<br>
 **Inputs:** Up to 100 recipe IDs<br>
 **Next Commands:** blocked_jobs, pending_jobs, process_job_input<br>
