@@ -184,3 +184,4 @@ This is an overview of the various command messages:
  - Create messages for recipe jobs that should be updated to BLOCKED/PENDING status
  - For jobs ready for their input, set the job input from the recipe input and ancestor inputs
  - Create process_job_input messages for jobs that are ready for first queue
+ - Set is_completed for newly completed recipes (also increment batch counts for completed recipes)
