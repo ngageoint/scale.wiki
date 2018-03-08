@@ -18,3 +18,4 @@ Breaking changes that need to be made before going to v6
 16. Need to standardize all JSON on the same latest version as the REST API. REST API serializers need to use the Python classes to perform conversion to latest version and then strip out version info. Deprecated REST API serializers need to use Python class that matches their version to perform conversion and then strip out version info.
 17. Create new v6 versions of every JSON schema. The new JSON for data (job_data, recipe_data, etc) should be designed to work with the Seed interface.
 18. Get rid of is_active for job types and recipe types
+19. New v6 recipes API, will have new fields for job counts and is_completed
