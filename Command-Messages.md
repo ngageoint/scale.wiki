@@ -2,18 +2,20 @@ This is an overview of the various command messages:
 
 **Message Type:** blocked_jobs<br>
 **Inputs:** Up to 1000 job IDs, status change time<br>
-**Next Commands:** None<br>
+**Next Commands:** update_recipe_metrics<br>
 **Execute:**
  - Select and lock applicable job models
  - Update applicable jobs to BLOCKED status
+ - Send update_recipe_metrics messages for affected recipes
 
 **Message Type:** cancel_jobs<br>
 **Inputs:** Up to 100 job IDs, cancel time<br>
-**Next Commands:** update_recipes<br>
+**Next Commands:** update_recipe_metrics, update_recipes<br>
 **Execute:**
  - Select and lock applicable job models
  - Update applicable jobs to CANCELED status
  - Mark applicable queue models as canceled
+ - Send update_recipe_metrics messages for affected recipes
  - Send update_recipes messages to update dependent jobs that should now be BLOCKED
 
 **Message Type:** cancel_jobs_bulk<br>
@@ -27,7 +29,7 @@ This is an overview of the various command messages:
 
 **Message Type:** completed_jobs<br>
 **Inputs:** Up to 100 (job_id, exe_num) pairs, ended time<br>
-**Next Commands:** update_recipes (for jobs that are both COMPLETED and have output)<br>
+**Next Commands:** update_recipe_metrics, update_recipes (for jobs that are both COMPLETED and have output)<br>
 **Execute:**
  - Select and lock applicable job models
  - Ignore jobs for which this message is obsolete
@@ -35,6 +37,7 @@ This is an overview of the various command messages:
  - Set job output if execution output has been set
  - Query all jobs that are both COMPLETED and have output and create update_recipes messages for them
  - For each job, publish products and update batch completed job count
+ - Send update_recipe_metrics messages for affected recipes
 
 **Message Type:** create_job_exe_end<br>
 **Inputs:** Up to 10 job_exe_end models<br>
@@ -45,19 +48,21 @@ This is an overview of the various command messages:
 
 **Message Type:** failed_jobs<br>
 **Inputs:** Up to 100 (job_id, exe_num) pairs sorted by error_id, ended time<br>
-**Next Commands:** queued_jobs (for retried jobs), update_recipes (for failed jobs)<br>
+**Next Commands:** queued_jobs (for retried jobs), update_recipe_metrics, update_recipes (for failed jobs)<br>
 **Execute:**
  - Select and lock applicable job models, then select for job related fields
  - Ignore jobs for which this message is obsolete
  - Jobs to retry are sent in queued_jobs messages
  - Jobs that aren't retried are updated to FAILED status and sent in update_recipes messages
+ - Send update_recipe_metrics messages for affected recipes
 
 **Message Type:** pending_jobs<br>
 **Inputs:** Up to 1000 job IDs, status change time<br>
-**Next Commands:** None<br>
+**Next Commands:** update_recipe_metrics<br>
 **Execute:**
  - Select and lock applicable job models
  - Update applicable jobs to PENDING status
+ - Send update_recipe_metrics messages for affected recipes
 
 **Message Type:** process_job_input<br>
 **Inputs:** Up to 100 job IDs<br>
@@ -86,7 +91,7 @@ This is an overview of the various command messages:
 
 **Message Type:** queued_jobs<br>
 **Inputs:** Up to 100 (job_id, exe_num) pairs, optional priority<br>
-**Next Commands:** None<br>
+**Next Commands:** update_recipe_metrics<br>
 **Execute:**
  - Select and lock applicable job models
  - Ignore jobs for which this message is obsolete
@@ -94,6 +99,7 @@ This is an overview of the various command messages:
  - Select QUEUED jobs  with related fields
  - Select input files for QUEUED jobs
  - Bulk create new queue models
+ - Send update_recipe_metrics messages for affected recipes
 
 **Message Type:** reprocess_recipes<br>
 **Inputs:** Up to 100 root recipe IDs, new recipe type revision ID, event ID, all_jobs boolean, job names, optional batch ID<br>
@@ -139,20 +145,22 @@ This is an overview of the various command messages:
 
 **Message Type:** running_jobs<br>
 **Inputs:** Up to 100 (job_id, exe_num) pairs sorted by node_id, started time<br>
-**Next Commands:** None<br>
+**Next Commands:** update_recipe_metrics<br>
 **Execute:**
  - Select and lock applicable job models
  - Check job status and exe_num to determine whether each job model should have full update (includes status), partial update (just node), or no update (since exe_num has increased)
  - Do a partial update per node to set node field
  - Do a single update to set status to RUNNING for all jobs that need a full update
+ - Send update_recipe_metrics messages for affected recipes
 
 **Message Type:** uncancel_jobs<br>
 **Inputs:** Up to 1000 job IDs, uncancel time<br>
-**Next Commands:** update_recipes<br>
+**Next Commands:** update_recipe_metrics, update_recipes<br>
 **Execute:**
  - Select and lock applicable job models
  - Update applicable jobs to PENDING status
  - Send update_recipes messages for all job IDs
+ - Send update_recipe_metrics messages for affected recipes
 
 **Message Type:** unpublish_jobs<br>
 **Inputs:** Up to 100 job IDs, unpublish time<br>
