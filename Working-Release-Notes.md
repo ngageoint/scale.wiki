@@ -36,12 +36,14 @@ New Features
 - Created new v6 version of the recipe detail API ([Issue 985](https://github.com/ngageoint/scale/issues/985))
 - Created new v6 version of the job detail API ([Issue 984](https://github.com/ngageoint/scale/issues/984))
 - Created a new v6 version of the re-queue jobs API that utilizes the messaging system ([Issue 183](https://github.com/ngageoint/scale/issues/183))
+- Created a new API for canceling jobs that works similarly to the v6 re-queue jobs API ([Issue 1020](https://github.com/ngageoint/scale/issues/1020))
 
 Enhancements/Updates
 ====================
 - Moved job/product publishing to its own backend message ([Issue 1023](https://github.com/ngageoint/scale/issues/1023))
 - Added Scale job ID, recipe ID, and batch ID as env vars for all jobs ([Issue 1073](https://github.com/ngageoint/scale/issues/1073))
 - Moved recipe reprocessing to the backend messaging system ([Issue 1029](https://github.com/ngageoint/scale/issues/1029))
+- Add job count metrics to recipes ([Issue 1035](https://github.com/ngageoint/scale/issues/1035))
 
 Bug Fixes
 =========
@@ -59,7 +61,7 @@ These are relatively quick database changes applied using [Django migrations](ht
 - Added the new fields *batch_id*, *recipe_id*, and *root_recipe_id* to the *job* table. Foreign key indexes are also created for these fields.
 - Added the new fields *batch_id* and *recipe_id* to the *job_exe* table. Foreign key indexes are also created for these fields. **NOTE: The index creation could potentially take a long time depending on the size of your job_exe table.**
 - Added the new fields *batch_id* and *recipe_id* to the *queue* table. Foreign key indexes are also created for these fields.
-- Added the new field *batch_id* to the *recipe* table with a foreign key index. Also the new fields *input_file_size*, *source_ended* and *source_started* are added to *recipe*.
+- Added the new field *batch_id* to the *recipe* table with a foreign key index. Also the new fields *input_file_size*, *source_ended*, *source_started*, *jobs_total*, *jobs_pending*, *jobs_blocked*, *jobs_queued*, *jobs_running*, *jobs_failed*, *jobs_completed*, *jobs_canceled*, and *is_completed* are added to *recipe*.
 - The *data* field in the *recipe* table has been renamed to *input*.
 - In the *job* table, the *data* field is renamed to *input*, *results* is renamed to *output*, *disk_in_required* is renamed to *input_file_size*, and the *cpus_required*, *mem_required*, and *disk_out_required* fields are removed.
 
@@ -67,3 +69,4 @@ Database Updates
 ================
 These are long running database changes related to actual data row updates that run in the background in a Scale system task. These updates are performed while Scale is running so they don't increase down time when deploying a new Scale version.
 - The new *batch_id*, *recipe_id*, and *root_recipe_id* fields on the *job* and *recipe* tables are populated.
+- The new *is_completed* field on the *recipe* table is set to true for each recipe that has a populated (non-null) *completed* field.
