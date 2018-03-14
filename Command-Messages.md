@@ -168,6 +168,14 @@ This is an overview of the various command messages:
 **Execute:**
  - Mark all products produced by the given job IDs as unpublished
 
+**Message Type:** update_batch_metrics<br>
+**Inputs:** Up to 100 batch IDs<br>
+**Next Commands:** None<br>
+**Execute:**
+ - Execute query to generate recipe metrics for the batch
+ - Execute query to generate job metrics for the batch
+ - Execute query to generate job metrics per job name for the batch
+
 **Message Type:** update_recipe_metrics<br>
 **Inputs:** Up to 100 recipe IDs<br>
 **Next Commands:** update_batch_metrics<br>
