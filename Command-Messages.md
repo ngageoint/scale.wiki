@@ -29,14 +29,13 @@ This is an overview of the various command messages:
 
 **Message Type:** completed_jobs<br>
 **Inputs:** Up to 100 (job_id, exe_num) pairs, ended time<br>
-**Next Commands:** update_recipe_metrics, update_recipes (for jobs that are both COMPLETED and have output)<br>
+**Next Commands:** publish_job, update_recipe_metrics, update_recipes<br>
 **Execute:**
  - Select and lock applicable job models
  - Ignore jobs for which this message is obsolete
  - Update jobs to COMPLETED that are in valid state
  - Set job output if execution output has been set
- - Query all jobs that are both COMPLETED and have output and create update_recipes messages for them
- - For each job, publish products and update batch completed job count
+ - Query all jobs that are both COMPLETED and have output and create update_recipes and publish_job messages for them
  - Send update_recipe_metrics messages for affected recipes
 
 **Message Type:** create_job_exe_end<br>
@@ -194,4 +193,4 @@ This is an overview of the various command messages:
  - Create messages for recipe jobs that should be updated to BLOCKED/PENDING status
  - For jobs ready for their input, set the job input from the recipe input and ancestor inputs
  - Create process_job_input messages for jobs that are ready for first queue
- - Set is_completed for newly completed recipes (also increment batch counts for completed recipes)
+ - Set is_completed for newly completed recipes
