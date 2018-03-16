@@ -12,5 +12,6 @@
   * [[Setting up Automated Snapshots for Elasticsearch|Setting-up-Automated-Snapshots-for-Elasticsearch]]
   * [[Setting up Cluster Monitoring|Setting-up-Cluster-Monitoring]]
 * **Developer Notes**
+  * [[Priority List|Priority-List]]
   * [[Command Messages|Command-Messages]]
   * [[Future API Changes|Future-API-Changes]]
