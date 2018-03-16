@@ -1,24 +1,24 @@
 ### Priority 1
-Seed integration (includes creating v6 API)
-Purging file data and meta-data
-Message-based product publish
+Seed integration (includes creating v6 API)<br>
+Purging file data and meta-data<br>
+Message-based product publish<br>
 
 ### Priority 2
-Custom Executor
-Scale PKI Authentication with GEOAxIS
-1st class support for ingest triggers, parsing, and recipe/job initiation
-Scaling up to 1000 nodes
-Logging 3.0
-Mesos universal containerizer (first-class GPU support)
-Auto-scaling nodes
+Custom Executor<br>
+Scale PKI Authentication with GEOAxIS<br>
+1st class support for ingest triggers, parsing, and recipe/job initiation<br>
+Scaling up to 1000 nodes<br>
+Logging 3.0<br>
+Mesos universal containerizer (first-class GPU support)<br>
+Auto-scaling nodes<br>
 
 ### Priority 3
-Recipe branching/forking
-Data Affinity (cache data on nodes and schedule jobs to limit downloads)
-Asynchronous aggregation
-Recipe level metrics
+Recipe branching/forking<br>
+Data Affinity (cache data on nodes and schedule jobs to limit downloads)<br>
+Asynchronous aggregation<br>
+Recipe level metrics<br>
 
 ### Priority 4
-Integration to push Scale products into ODS
-Integration to process data from ODS
-Multi-tenancy utilization reports
+Integration to push Scale products into ODS<br>
+Integration to process data from ODS<br>
+Multi-tenancy utilization reports<br>
