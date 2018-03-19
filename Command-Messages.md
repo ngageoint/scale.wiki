@@ -89,13 +89,13 @@ This is an overview of the various command messages:
  - Publish the job's products<br>
 
 **Message Type:** queued_jobs<br>
-**Inputs:** Up to 100 (job_id, exe_num) pairs, optional priority<br>
+**Inputs:** Up to 100 (job_id, exe_num) pairs, requeue flag, optional priority<br>
 **Next Commands:** update_recipe_metrics<br>
 **Execute:**
  - Select and lock applicable job models
- - Ignore jobs for which this message is obsolete
+ - Ignore jobs for which this message is obsolete (also only accept jobs for first queue or re-queue depending on requeue flag)
  - Update applicable jobs to QUEUED status
- - Select QUEUED jobs  with related fields
+ - Select QUEUED jobs with related fields
  - Select input files for QUEUED jobs
  - Bulk create new queue models
  - Send update_recipe_metrics messages for affected recipes
