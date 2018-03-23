@@ -44,12 +44,14 @@ Enhancements/Updates
 - Added Scale job ID, recipe ID, and batch ID as env vars for all jobs ([Issue 1073](https://github.com/ngageoint/scale/issues/1073))
 - Moved recipe reprocessing to the backend messaging system ([Issue 1029](https://github.com/ngageoint/scale/issues/1029))
 - Add job count metrics to recipes ([Issue 1035](https://github.com/ngageoint/scale/issues/1035))
+- Implemented calculation of job and recipe metrics for batches ([Issue 1037](https://github.com/ngageoint/scale/issues/1037))
 
 Bug Fixes
 =========
 - Fixed bug with job details UI page ([Issue 1108](https://github.com/ngageoint/scale/issues/1108))
 - Fixed issues with REST API serializers that broke some APIs ([Issue 1104](https://github.com/ngageoint/scale/issues/1104))
 - Fixed bug with detecting file size when a transferring file became lost ([Issue 1112](https://github.com/ngageoint/scale/issues/1112))
+- Fixed bug where canceled jobs were getting queued after their parent jobs completed ([Issue 1128](https://github.com/ngageoint/scale/issues/1128))
 
 JSON Schema Changes
 ===================
@@ -59,14 +61,17 @@ Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
 - Added the new fields *batch_id*, *recipe_id*, and *root_recipe_id* to the *job* table. Foreign key indexes are also created for these fields.
-- Added the new fields *batch_id* and *recipe_id* to the *job_exe* table. Foreign key indexes are also created for these fields. **NOTE: The index creation could potentially take a long time depending on the size of your job_exe table.**
+- Added the new fields *batch_id*, *recipe_id*, *seed_started*, and *seed_ended* to the *job_exe* table. Foreign key indexes are also created for *batch_id* and *recipe_id*. **NOTE: The index creation could potentially take a long time depending on the size of your job_exe table.**
 - Added the new fields *batch_id* and *recipe_id* to the *queue* table. Foreign key indexes are also created for these fields.
 - Added the new field *batch_id* to the *recipe* table with a foreign key index. Also the new fields *input_file_size*, *source_ended*, *source_started*, *jobs_total*, *jobs_pending*, *jobs_blocked*, *jobs_queued*, *jobs_running*, *jobs_failed*, *jobs_completed*, *jobs_canceled*, and *is_completed* are added to *recipe*.
 - The *data* field in the *recipe* table has been renamed to *input*.
 - In the *job* table, the *data* field is renamed to *input*, *results* is renamed to *output*, *disk_in_required* is renamed to *input_file_size*, and the *cpus_required*, *mem_required*, and *disk_out_required* fields are removed.
+- Added the fields *jobs_total*, *jobs_pending*, *jobs_blocked*, *jobs_queued*, *jobs_running*, *jobs_failed*, *jobs_completed*, *jobs_canceled*, *recipes_completed*, and *recipes_total* to the *batch* table.
+- Created a new table called *batch_metrics*.
 
 Database Updates
 ================
 These are long running database changes related to actual data row updates that run in the background in a Scale system task. These updates are performed while Scale is running so they don't increase down time when deploying a new Scale version.
 - The new *batch_id*, *recipe_id*, and *root_recipe_id* fields on the *job* and *recipe* tables are populated.
+- The new *seed_started* and *seed_ended* fields on the *job_exe_end* table are populated.
 - The new *is_completed* field on the *recipe* table is set to true for each recipe that has a populated (non-null) *completed* field.
