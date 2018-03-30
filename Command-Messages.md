@@ -38,6 +38,15 @@ This is an overview of the various command messages:
  - Query all jobs that are both COMPLETED and have output and create update_recipes and publish_job messages for them
  - Send update_recipe_metrics messages for affected recipes
 
+**Message Type:** create_batch_recipes<br>
+**Inputs:** Batch ID, flag to indicate if previous batch recipes are done, current recipe ID field to track progress re-processing previous batch recipes<br>
+**Next Commands:** create_batch_recipes, reprocess_recipes<br>
+**Execute:**
+ - Retrieve batch
+ - If this batch is re-processing a previous batch, select up to a max size of recipes from the previous batch (recipes < the current recipe ID tracker)
+ - Send new reprocess_recipes messages for the previous batch recipes
+ - If not finished with previous batch, send new create_batch_recipes message with current recipe ID set to lowest recipe retrieved so progress is made through the previous batch recipes
+
 **Message Type:** create_job_exe_end<br>
 **Inputs:** Up to 10 job_exe_end models<br>
 **Next Commands:** None<br>
