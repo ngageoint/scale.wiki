@@ -21,6 +21,7 @@ Future Deprecated (Do NOT include in release notes)
 - The /v5/jobs/executions/, /v5/job-executions/ and /v5/job-executions/{id}/ APIs are deprecated and have been replaced by /v6/jobs/{job-id}/executions/ and /v6/jobs/{job-id}/executions/{exe-num}/.
 - The /v5/recipes/{id}/ API has been replaced by a v6 version. The new v6 version has a different response: the "inputs" section is removed, the "data" section is renamed to "input", and the "recipe_type" section will only contain "id", "name", "version", "title", and "description". The /v5/queue/new-recipe/ and /v5/recipes/{id}/reprocess/ APIs are also replaced with new v6 versions with the same changes in the response.
 - The /v5/jobs/, /v5/jobs/{id}/, /v5/queue/new-job/, and /v5/queue/requeue-jobs/ APIs have been replaced with new v6 versions. See the REST API documentation for more information.
+- The v5 batch REST APIs have been replaced by a new v6 version. See the REST API documentation for more information.
 
 Deprecated
 ==========
@@ -41,6 +42,7 @@ New Features
 - Created new v6 version of the job detail API ([Issue 984](https://github.com/ngageoint/scale/issues/984))
 - Created a new v6 version of the re-queue jobs API that utilizes the messaging system ([Issue 183](https://github.com/ngageoint/scale/issues/183))
 - Created a new API for canceling jobs that works similarly to the v6 re-queue jobs API ([Issue 1020](https://github.com/ngageoint/scale/issues/1020))
+- Created new v6 version of the batch REST APIs ([Issue 670](https://github.com/ngageoint/scale/issues/670))
 
 Enhancements/Updates
 ====================
@@ -70,7 +72,7 @@ These are relatively quick database changes applied using [Django migrations](ht
 - Added the new field *batch_id* to the *recipe* table with a foreign key index. Also the new fields *input_file_size*, *source_ended*, *source_started*, *jobs_total*, *jobs_pending*, *jobs_blocked*, *jobs_queued*, *jobs_running*, *jobs_failed*, *jobs_completed*, *jobs_canceled*, and *is_completed* are added to *recipe*.
 - The *data* field in the *recipe* table has been renamed to *input*.
 - In the *job* table, the *data* field is renamed to *input*, *results* is renamed to *output*, *disk_in_required* is renamed to *input_file_size*, and the *cpus_required*, *mem_required*, and *disk_out_required* fields are removed.
-- Added the fields *jobs_total*, *jobs_pending*, *jobs_blocked*, *jobs_queued*, *jobs_running*, *jobs_failed*, *jobs_completed*, *jobs_canceled*, *recipes_completed*, and *recipes_total* to the *batch* table.
+- Added the fields *jobs_total*, *jobs_pending*, *jobs_blocked*, *jobs_queued*, *jobs_running*, *jobs_failed*, *jobs_completed*, *jobs_canceled*, *recipes_completed*, *recipes_total*, *recipe_type_rev_id*, *configuration*, *is_creation_done*, *is_superseded*, *recipes_estimated*, *root_batch_id*, *superseded_batch_id*, and *superseded* to the *batch* table.
 - Created a new table called *batch_metrics*.
 
 Database Updates
@@ -79,3 +81,4 @@ These are long running database changes related to actual data row updates that 
 - The new *batch_id*, *recipe_id*, and *root_recipe_id* fields on the *job* and *recipe* tables are populated.
 - The new *seed_started* and *seed_ended* fields on the *job_exe_end* table are populated.
 - The new *is_completed* field on the *recipe* table is set to true for each recipe that has a populated (non-null) *completed* field.
+- The new *is_creation_done*, *recipes_estimated*, *recipe_type_rev_id*, and *configuration* fields on the *batch* table are populated with their correct values.
