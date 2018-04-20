@@ -1,10 +1,8 @@
 Breaking changes that need to be made before going to v6:
 
 1. Do issues 588 and 621 to remove docker_params and is_privileged
-2. Remove resource fields (renaming one field) from job
-3. Remove mem_required from job type and port REST APIs
-4. Remove v4 REST API
-5. Clear out the stuff from the database update and make users do the db update with the last version of Scale 5 and transition all algorithms to Seed before moving to Scale 6. This means the job_exe index (job_id, exe_num) and removal of batch_job and batch_recipe models will occur with the release of Scale 6.
+2. Remove v4 REST API
+3. Clear out the stuff from the database update and make users do the db update with the last version of Scale 5 and transition all algorithms to Seed before moving to Scale 6. This means the job_exe index (job_id, exe_num) and removal of batch_job and batch_recipe models will occur with the release of Scale 6.
 
 Changes to job type, job, and job execution REST APIs:
 1. Create new v6 versions of every JSON schema. The new JSON for data (job_data, recipe_data, etc) should be designed to work with the Seed interface.
@@ -14,6 +12,7 @@ Changes to job type, job, and job execution REST APIs:
 5. New POST /jobs/requeue/ API has already been added
 6. Create new v6 job type create, get, and edit APIs for Seed (make sure it only lets you change appropriate fields, nothing in/from Seed manifest)
 7. APIs returning JSON must be returning correct schema version with version info stripped out
+8. Remove mem_required from job type
 
 Changes to recipe type and recipe REST APIs:
 1. Get rid of is_active for recipe types
