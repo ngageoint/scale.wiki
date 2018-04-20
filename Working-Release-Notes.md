@@ -1,3 +1,7 @@
+NOTE!!!!!!!
+============
+The next release that contains Seed image support needs to talk about (in big bold at the top) that legacy job types are deprecated and users will need to transition to Seed images before moving to Scale v6.0.0.
+
 Dependencies
 ============
 - DC/OS 1.9+
