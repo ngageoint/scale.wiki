@@ -1,8 +1,3 @@
-Breaking changes that need to be made before going to v6:
-
-1. Remove v4 REST API
-2. Clear out the stuff from the database update and make users do the db update with the last version of Scale 5 and transition all algorithms to Seed before moving to Scale 6. This means the job_exe index (job_id, exe_num) and removal of batch_job and batch_recipe models will occur with the release of Scale 6.
-
 Changes to job type, job, and job execution REST APIs:
 1. Create new v6 versions of every JSON schema. The new JSON for data (job_data, recipe_data, etc) should be designed to work with the Seed interface.
 2. Get rid of is_active for job types
