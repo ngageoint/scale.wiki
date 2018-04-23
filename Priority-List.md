@@ -4,15 +4,15 @@ Purging file data and meta-data<br>
 Message-based product publish<br>
 
 ### Priority 2
-Custom Executor<br>
-Scale PKI Authentication with GEOAxIS<br>
 1st class support for ingest triggers, parsing, and recipe/job initiation<br>
+Custom Executor<br>
 Scaling up to 1000 nodes<br>
 Logging 3.0<br>
 Mesos universal containerizer (first-class GPU support)<br>
 Auto-scaling nodes<br>
 
 ### Priority 3
+Scale PKI Authentication with external IdAM<br>
 Recipe branching/forking<br>
 Data Affinity (cache data on nodes and schedule jobs to limit downloads)<br>
 Asynchronous aggregation<br>
