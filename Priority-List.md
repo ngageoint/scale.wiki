@@ -4,7 +4,7 @@ Purging file data and meta-data<br>
 Message-based product publish<br>
 
 ### Priority 2
-1st class support for ingest triggers, parsing, and recipe/job initiation<br>
+Data Organization (1st class support for ingest triggers, parsing, and recipe/job initiation)<br>
 Custom Executor<br>
 Scaling up to 1000 nodes<br>
 Logging 3.0<br>
