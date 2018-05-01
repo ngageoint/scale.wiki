@@ -203,3 +203,10 @@ This is an overview of the various command messages:
  - For jobs ready for their input, set the job input from the recipe input and ancestor inputs
  - Create process_job_input messages for jobs that are ready for first queue
  - Set is_completed for newly completed recipes
+
+**Message Type:** delete_files<br>
+**Inputs:** Up to 100 ScaleFile IDs, purge flag<br>
+**Next Commands:** None<br>
+**Execute:**
+ - If purge flag is `true`: Execute query to delete given ScaleFile entries
+ - If purge flag is `false`: Execute query to mark given ScaleFile entries as deleted and unpublished
