@@ -9,6 +9,7 @@ Custom Executor<br>
 Scaling up to 1000 nodes<br>
 Logging 3.0<br>
 Mesos universal containerizer (first-class GPU support)<br>
+Preemptive scheduling (allow critical jobs to preempt low priority running jobs for needed resources)<br>
 Auto-scaling nodes<br>
 
 ### Priority 3
