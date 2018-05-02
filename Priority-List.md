@@ -13,7 +13,7 @@ Auto-scaling nodes<br>
 
 ### Priority 3
 Scale PKI Authentication with external IdAM<br>
-Recipe branching/forking<br>
+Recipe forking (creating N children based upon number of outputs)<br>
 Data Affinity (cache data on nodes and schedule jobs to limit downloads)<br>
 Asynchronous aggregation<br>
 Recipe level metrics<br>
