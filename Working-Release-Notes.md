@@ -43,6 +43,8 @@ New Features
 - Created a new v6 version of the re-queue jobs API that utilizes the messaging system ([Issue 183](https://github.com/ngageoint/scale/issues/183))
 - Created a new API for canceling jobs that works similarly to the v6 re-queue jobs API ([Issue 1020](https://github.com/ngageoint/scale/issues/1020))
 - Created new v6 version of the batch REST APIs ([Issue 670](https://github.com/ngageoint/scale/issues/670))
+- Created new v6 version of the system REST APIs ([Issue 1145](https://github.com/ngageoint/scale/issues/1145))
+- Created new system job to delete workspace files ([Issue 1117](https://github.com/ngageoint/scale/issues/1117))
 
 Enhancements/Updates
 ====================
@@ -51,6 +53,7 @@ Enhancements/Updates
 - Moved recipe reprocessing to the backend messaging system ([Issue 1029](https://github.com/ngageoint/scale/issues/1029))
 - Add job count metrics to recipes ([Issue 1035](https://github.com/ngageoint/scale/issues/1035))
 - Implemented calculation of job and recipe metrics for batches ([Issue 1037](https://github.com/ngageoint/scale/issues/1037))
+- Added capability to turn superseded filtering on/off for the jobs table in the web UI ([Issue 1100](https://github.com/ngageoint/scale/issues/1100))
 
 Bug Fixes
 =========
