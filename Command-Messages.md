@@ -54,6 +54,13 @@ This is an overview of the various command messages:
  - Retrieve job_exe_end models with the given IDs to filter out any models that already exist
  - Bulk create the job_exe_end models that don't exist
 
+**Message Type:** delete_files<br>
+**Inputs:** Up to 100 ScaleFile IDs, purge flag<br>
+**Next Commands:** None<br>
+**Execute:**
+ - If purge flag is `true`: Execute query to delete given ScaleFile entries
+ - If purge flag is `false`: Execute query to mark given ScaleFile entries as deleted and unpublished
+
 **Message Type:** failed_jobs<br>
 **Inputs:** Up to 100 (job_id, exe_num) pairs sorted by error_id, ended time<br>
 **Next Commands:** queued_jobs (for retried jobs), update_recipe_metrics, update_recipes (for failed jobs)<br>
@@ -203,10 +210,3 @@ This is an overview of the various command messages:
  - For jobs ready for their input, set the job input from the recipe input and ancestor inputs
  - Create process_job_input messages for jobs that are ready for first queue
  - Set is_completed for newly completed recipes
-
-**Message Type:** delete_files<br>
-**Inputs:** Up to 100 ScaleFile IDs, purge flag<br>
-**Next Commands:** None<br>
-**Execute:**
- - If purge flag is `true`: Execute query to delete given ScaleFile entries
- - If purge flag is `false`: Execute query to mark given ScaleFile entries as deleted and unpublished
