@@ -1,6 +1,6 @@
 NOTE!!!!!!!
 ============
-The next release that contains Seed image support needs to talk about (in big bold at the top) that legacy job types are deprecated and users will need to transition to Seed images before moving to Scale v6.0.0.
+The next release that contains Seed image support needs to talk about (in big bold at the top) that legacy job types are deprecated and users will need to transition to Seed images before moving to Scale v6.0.0. Also need to tell users to transition to use input file meta-data (replacing parse system) and using ingest recipes (replacing trigger system) when these replacement features are added.
 
 Dependencies
 ============
