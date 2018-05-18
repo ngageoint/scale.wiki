@@ -22,6 +22,8 @@ Future Deprecated (Do NOT include in release notes)
 - The /v5/recipes/{id}/ API has been replaced by a v6 version. The new v6 version has a different response: the "inputs" section is removed, the "data" section is renamed to "input", and the "recipe_type" section will only contain "id", "name", "version", "title", and "description". The /v5/queue/new-recipe/ and /v5/recipes/{id}/reprocess/ APIs are also replaced with new v6 versions with the same changes in the response.
 - The /v5/jobs/, /v5/jobs/{id}/, /v5/queue/new-job/, and /v5/queue/requeue-jobs/ APIs have been replaced with new v6 versions. See the REST API documentation for more information.
 - The v5 batch REST APIs have been replaced by a new v6 version. See the REST API documentation for more information.
+- The v5 scheduler REST APIs have been replaced by a new v6 version. See the REST API documentation for more information.
+- The v5 diagnostic REST APIs have been replaced by a new v6 version. See the REST API documentation for more information.
 
 Deprecated
 ==========
@@ -45,6 +47,8 @@ New Features
 - Created new v6 version of the batch REST APIs ([Issue 670](https://github.com/ngageoint/scale/issues/670))
 - Created new v6 version of the system REST APIs ([Issue 1145](https://github.com/ngageoint/scale/issues/1145))
 - Created new system job to delete workspace files ([Issue 1117](https://github.com/ngageoint/scale/issues/1117))
+- Created new v6 version of the scheduler REST APIs ([Issue 1144](https://github.com/ngageoint/scale/issues/1144))
+- Created new v6 version of the diagnostic REST APIs ([Issue 1133](https://github.com/ngageoint/scale/issues/1133))
 
 Enhancements/Updates
 ====================
@@ -61,6 +65,7 @@ Bug Fixes
 - Fixed issues with REST API serializers that broke some APIs ([Issue 1104](https://github.com/ngageoint/scale/issues/1104))
 - Fixed bug with detecting file size when a transferring file became lost ([Issue 1112](https://github.com/ngageoint/scale/issues/1112))
 - Fixed bug where canceled jobs were getting queued after their parent jobs completed ([Issue 1128](https://github.com/ngageoint/scale/issues/1128))
+- Upgraded some Python dependencies to fix security vulnerabilities ([Issue 1182](https://github.com/ngageoint/scale/issues/1182))
 
 JSON Schema Changes
 ===================
@@ -77,6 +82,7 @@ These are relatively quick database changes applied using [Django migrations](ht
 - In the *job* table, the *data* field is renamed to *input*, *results* is renamed to *output*, *disk_in_required* is renamed to *input_file_size*, and the *cpus_required*, *mem_required*, and *disk_out_required* fields are removed.
 - Added the fields *jobs_total*, *jobs_pending*, *jobs_blocked*, *jobs_queued*, *jobs_running*, *jobs_failed*, *jobs_completed*, *jobs_canceled*, *recipes_completed*, *recipes_total*, *recipe_type_rev_id*, *configuration*, *is_creation_done*, *is_superseded*, *recipes_estimated*, *root_batch_id*, *superseded_batch_id*, and *superseded* to the *batch* table.
 - Created a new table called *batch_metrics*.
+- Added a new field *resource_level* to the *scheduler* table.
 
 Database Updates
 ================
