@@ -24,6 +24,7 @@ Future Deprecated (Do NOT include in release notes)
 - The v5 batch REST APIs have been replaced by a new v6 version. See the REST API documentation for more information.
 - The v5 scheduler REST APIs have been replaced by a new v6 version. See the REST API documentation for more information.
 - The v5 diagnostic REST APIs have been replaced by a new v6 version. See the REST API documentation for more information.
+- The v5 metrics REST APIs have been replaced by a new v6 version. See the REST API documentation for more information.
 
 Deprecated
 ==========
@@ -49,6 +50,7 @@ New Features
 - Created new system job to delete workspace files ([Issue 1117](https://github.com/ngageoint/scale/issues/1117))
 - Created new v6 version of the scheduler REST APIs ([Issue 1144](https://github.com/ngageoint/scale/issues/1144))
 - Created new v6 version of the diagnostic REST APIs ([Issue 1133](https://github.com/ngageoint/scale/issues/1133))
+- Created new v6 version of the metrics REST APIs ([Issue 1135](https://github.com/ngageoint/scale/issues/1135))
 
 Enhancements/Updates
 ====================
