@@ -23,6 +23,7 @@ The v5 REST API has been deprecated and replaced by the v6 REST API. See the RES
 - The /v5/jobs/executions/, /v5/job-executions/ and /v5/job-executions/{id}/ APIs are deprecated and have been replaced by /v6/jobs/{job-id}/executions/ and /v6/jobs/{job-id}/executions/{exe-num}/.
 - The /v5/recipes/{id}/ API has been replaced by a v6 version. The new v6 version has a different response: the "inputs" section is removed, the "data" section is renamed to "input", and the "recipe_type" section will only contain "id", "name", "version", "title", and "description". The /v5/queue/new-recipe/ and /v5/recipes/{id}/reprocess/ APIs are also replaced with new v6 versions with the same changes in the response.
 - The /v5/jobs/, /v5/jobs/{id}/, /v5/queue/new-job/, and /v5/queue/requeue-jobs/ APIs have been replaced with new v6 versions.
+- The v5 sources and import/export REST APIs have been deprecated. There are no v6 versions of these APIs.
 
 Deprecated
 ==========
@@ -49,6 +50,8 @@ New Features
 - Created new v6 version of the scheduler REST APIs ([Issue 1144](https://github.com/ngageoint/scale/issues/1144))
 - Created new v6 version of the diagnostic REST APIs ([Issue 1133](https://github.com/ngageoint/scale/issues/1133))
 - Created new v6 version of the metrics REST APIs ([Issue 1135](https://github.com/ngageoint/scale/issues/1135))
+- Created new v6 version of the ingest REST APIs ([Issue 1044](https://github.com/ngageoint/scale/issues/1044))
+- Created new v6 version of the node REST APIs ([Issue 1136](https://github.com/ngageoint/scale/issues/1136))
 
 Enhancements/Updates
 ====================
@@ -58,6 +61,9 @@ Enhancements/Updates
 - Add job count metrics to recipes ([Issue 1035](https://github.com/ngageoint/scale/issues/1035))
 - Implemented calculation of job and recipe metrics for batches ([Issue 1037](https://github.com/ngageoint/scale/issues/1037))
 - Added capability to turn superseded filtering on/off for the jobs table in the web UI ([Issue 1100](https://github.com/ngageoint/scale/issues/1100))
+- The v5 sources REST APIs have been deprecated ([Issue 1139](https://github.com/ngageoint/scale/issues/1139))
+- The v5 import/export REST APIs have been deprecated ([Issue 1137](https://github.com/ngageoint/scale/issues/1137))
+- Added Scale UI control to set resource level ([Issue 1188](https://github.com/ngageoint/scale/issues/1188))
 
 Bug Fixes
 =========
@@ -83,6 +89,7 @@ These are relatively quick database changes applied using [Django migrations](ht
 - Added the fields *jobs_total*, *jobs_pending*, *jobs_blocked*, *jobs_queued*, *jobs_running*, *jobs_failed*, *jobs_completed*, *jobs_canceled*, *recipes_completed*, *recipes_total*, *recipe_type_rev_id*, *configuration*, *is_creation_done*, *is_superseded*, *recipes_estimated*, *root_batch_id*, *superseded_batch_id*, and *superseded* to the *batch* table.
 - Created a new table called *batch_metrics*.
 - Added a new field *resource_level* to the *scheduler* table.
+- Renamed the *recipe_job* table to *recipe_node*, renamed its *job_name* field to *node_name*, and added the new field *sub_recipe_id*.
 
 Database Updates
 ================
