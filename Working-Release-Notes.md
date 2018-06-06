@@ -40,38 +40,15 @@ Known Issues
 
 New Features
 ============
-- Created new v6 version of the recipe detail API ([Issue 985](https://github.com/ngageoint/scale/issues/985))
-- Created new v6 version of the job detail API ([Issue 984](https://github.com/ngageoint/scale/issues/984))
-- Created a new v6 version of the re-queue jobs API that utilizes the messaging system ([Issue 183](https://github.com/ngageoint/scale/issues/183))
-- Created a new API for canceling jobs that works similarly to the v6 re-queue jobs API ([Issue 1020](https://github.com/ngageoint/scale/issues/1020))
-- Created new v6 version of the batch REST APIs ([Issue 670](https://github.com/ngageoint/scale/issues/670))
-- Created new v6 version of the system REST APIs ([Issue 1145](https://github.com/ngageoint/scale/issues/1145))
-- Created new system job to delete workspace files ([Issue 1117](https://github.com/ngageoint/scale/issues/1117))
-- Created new v6 version of the scheduler REST APIs ([Issue 1144](https://github.com/ngageoint/scale/issues/1144))
-- Created new v6 version of the diagnostic REST APIs ([Issue 1133](https://github.com/ngageoint/scale/issues/1133))
-- Created new v6 version of the metrics REST APIs ([Issue 1135](https://github.com/ngageoint/scale/issues/1135))
-- Created new v6 version of the ingest REST APIs ([Issue 1044](https://github.com/ngageoint/scale/issues/1044))
-- Created new v6 version of the node REST APIs ([Issue 1136](https://github.com/ngageoint/scale/issues/1136))
+- N/A
 
 Enhancements/Updates
 ====================
-- Moved job/product publishing to its own backend message ([Issue 1023](https://github.com/ngageoint/scale/issues/1023))
-- Added Scale job ID, recipe ID, and batch ID as env vars for all jobs ([Issue 1073](https://github.com/ngageoint/scale/issues/1073))
-- Moved recipe reprocessing to the backend messaging system ([Issue 1029](https://github.com/ngageoint/scale/issues/1029))
-- Add job count metrics to recipes ([Issue 1035](https://github.com/ngageoint/scale/issues/1035))
-- Implemented calculation of job and recipe metrics for batches ([Issue 1037](https://github.com/ngageoint/scale/issues/1037))
-- Added capability to turn superseded filtering on/off for the jobs table in the web UI ([Issue 1100](https://github.com/ngageoint/scale/issues/1100))
-- The v5 sources REST APIs have been deprecated ([Issue 1139](https://github.com/ngageoint/scale/issues/1139))
-- The v5 import/export REST APIs have been deprecated ([Issue 1137](https://github.com/ngageoint/scale/issues/1137))
-- Added Scale UI control to set resource level ([Issue 1188](https://github.com/ngageoint/scale/issues/1188))
+- N/A
 
 Bug Fixes
 =========
-- Fixed bug with job details UI page ([Issue 1108](https://github.com/ngageoint/scale/issues/1108))
-- Fixed issues with REST API serializers that broke some APIs ([Issue 1104](https://github.com/ngageoint/scale/issues/1104))
-- Fixed bug with detecting file size when a transferring file became lost ([Issue 1112](https://github.com/ngageoint/scale/issues/1112))
-- Fixed bug where canceled jobs were getting queued after their parent jobs completed ([Issue 1128](https://github.com/ngageoint/scale/issues/1128))
-- Upgraded some Python dependencies to fix security vulnerabilities ([Issue 1182](https://github.com/ngageoint/scale/issues/1182))
+- N/A
 
 JSON Schema Changes
 ===================
@@ -80,21 +57,9 @@ JSON Schema Changes
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
-- Added the new fields *batch_id*, *recipe_id*, and *root_recipe_id* to the *job* table. Foreign key indexes are also created for these fields.
-- Added the new fields *batch_id*, *recipe_id*, *seed_started*, and *seed_ended* to the *job_exe* table. Foreign key indexes are also created for *batch_id* and *recipe_id*. **NOTE: The index creation could potentially take a long time depending on the size of your job_exe table.**
-- Added the new fields *batch_id* and *recipe_id* to the *queue* table. Foreign key indexes are also created for these fields.
-- Added the new field *batch_id* to the *recipe* table with a foreign key index. Also the new fields *input_file_size*, *source_ended*, *source_started*, *jobs_total*, *jobs_pending*, *jobs_blocked*, *jobs_queued*, *jobs_running*, *jobs_failed*, *jobs_completed*, *jobs_canceled*, and *is_completed* are added to *recipe*.
-- The *data* field in the *recipe* table has been renamed to *input*.
-- In the *job* table, the *data* field is renamed to *input*, *results* is renamed to *output*, *disk_in_required* is renamed to *input_file_size*, and the *cpus_required*, *mem_required*, and *disk_out_required* fields are removed.
-- Added the fields *jobs_total*, *jobs_pending*, *jobs_blocked*, *jobs_queued*, *jobs_running*, *jobs_failed*, *jobs_completed*, *jobs_canceled*, *recipes_completed*, *recipes_total*, *recipe_type_rev_id*, *configuration*, *is_creation_done*, *is_superseded*, *recipes_estimated*, *root_batch_id*, *superseded_batch_id*, and *superseded* to the *batch* table.
-- Created a new table called *batch_metrics*.
-- Added a new field *resource_level* to the *scheduler* table.
-- Renamed the *recipe_job* table to *recipe_node*, renamed its *job_name* field to *node_name*, and added the new field *sub_recipe_id*.
+- N/A
 
 Database Updates
 ================
 These are long running database changes related to actual data row updates that run in the background in a Scale system task. These updates are performed while Scale is running so they don't increase down time when deploying a new Scale version.
-- The new *batch_id*, *recipe_id*, and *root_recipe_id* fields on the *job* and *recipe* tables are populated.
-- The new *seed_started* and *seed_ended* fields on the *job_exe_end* table are populated.
-- The new *is_completed* field on the *recipe* table is set to true for each recipe that has a populated (non-null) *completed* field.
-- The new *is_creation_done*, *recipes_estimated*, *recipe_type_rev_id*, and *configuration* fields on the *batch* table are populated with their correct values.
+- N/A
