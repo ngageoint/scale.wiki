@@ -193,11 +193,11 @@ This is an overview of the various command messages:
 
 **Message Type:** update_recipe_metrics<br>
 **Inputs:** Up to 100 recipe IDs<br>
-**Next Commands:** update_batch_metrics<br>
+**Next Commands:** update_recipe_metrics, update_batch_metrics<br>
 **Execute:**
- - Update the job count metrics in the given recipe models
- - Retrieve the batch IDs for the given recipe models
- - Send update_batch_metrics messages for affected batches
+ - Update the job and sub-recipe count metrics in the given recipe models
+ - Send update_recipe_metrics messages for recipes that contain this message's recipes
+ - Send update_batch_metrics messages for batches associated with any top-level (not a sub-recipe) recipe updated by this message
 
 **Message Type:** update_recipes<br>
 **Inputs:** Up to 100 recipe IDs<br>
