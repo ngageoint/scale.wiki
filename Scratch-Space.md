@@ -6,6 +6,7 @@ Implement JobConfiguration validation against a Seed manifest<br>
 Rename job_config (2.0) and have it transition to new v6 configuration<br>
 Have job_config be able to transition JobConfiguration to v2.0 JSON<br>
 Use JobConfiguration to set priority and output workspaces in configurators (allow v1 job data to still set output workspaces)<br>
+Transition remaining logic (pre/post tasks) that use output workspace in data<br>
 Update job_models to save job configurations in correct JSON versions<br>
 Update queue migration 15<br>
 Move JobExecution stuff to job/execution/configuration<br>
