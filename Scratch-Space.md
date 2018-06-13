@@ -13,3 +13,4 @@ Update job_models to save job configurations in correct JSON versions<br>
 Update queue migration 15<br>
 Move JobExecution stuff to job/execution/configuration<br>
 Have v2.0 job data/results use the new v6 data JSON for saving into the database<br>
+Consider how to handle errors<br>
