@@ -3,7 +3,7 @@ This is a scratch space for random things, such as a temporary TODO list! :)
 Updates needed in Seed branch:<br>
 Make InvalidJobConfiguration a ValidationException<br>
 Implement JobConfiguration validation against a Seed manifest<br>
-Rename job_config (2.0) and have it transition to new v6 configuration<br>
+Rename job_config (2.0), add do_validate, and have it transition to new v6 configuration<br>
 Have job_config be able to transition JobConfiguration to v2.0 JSON<br>
 Use JobConfiguration to set priority and output workspaces in configurators (allow v1 job data to still set output workspaces)<br>
 Transition remaining logic (pre/post tasks) that use output workspace in data<br>
