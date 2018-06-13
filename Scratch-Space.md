@@ -1,7 +1,7 @@
 This is a scratch space for random things, such as a temporary TODO list! :)
 
 Updates needed in Seed branch:<br>
-Make InvalidJobConfiguration a ValidationException<br>
+Make InvalidJobConfiguration a ValidationException (and update v6 JSON unit test)<br>
 Implement JobConfiguration validation against a Seed manifest<br>
 Rename job_config (2.0), add do_validate, and have it transition to new v6 configuration<br>
 Have job_config be able to transition JobConfiguration to v2.0 JSON<br>
