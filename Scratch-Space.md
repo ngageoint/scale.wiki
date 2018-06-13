@@ -1,6 +1,7 @@
 This is a scratch space for random things, such as a temporary TODO list! :)
 
 Updates needed in Seed branch:<br>
+Make Data work with old results<br>
 Do v6 job configuration REST API docs<br>
 Make InvalidJobConfiguration a ValidationException (and update v6 JSON unit test)<br>
 Implement JobConfiguration validation against a Seed manifest<br>
@@ -11,5 +12,4 @@ Transition remaining logic (pre/post tasks) that use output workspace in data<br
 Update job_models to save job configurations in correct JSON versions<br>
 Update queue migration 15<br>
 Move JobExecution stuff to job/execution/configuration<br>
-Make Data work with old results<br>
 Have v2.0 job data/results use the new v6 data JSON for saving into the database<br>
