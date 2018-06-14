@@ -2,6 +2,7 @@ This is a scratch space for random things, such as a temporary TODO list! :)
 
 Updates needed in Seed branch:<br>
 Make Data work with old results<br>
+Need to disable saving of recipes until recipe redesign is done? We don't want to save recipe definition 2.0<br>
 Do v6 job configuration REST API docs<br>
 Make InvalidJobConfiguration a ValidationException (and update v6 JSON unit test)<br>
 Implement JobConfiguration validation against a Seed manifest<br>
