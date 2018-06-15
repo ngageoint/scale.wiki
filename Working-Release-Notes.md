@@ -19,11 +19,10 @@ Future Deprecated (Do NOT include in release notes)
 ===================================================
 The v5 REST API has been deprecated and replaced by the v6 REST API. See the REST API documentation for all of the details on the v6 REST API. The following list details some of the major changes from v5 to v6:
 
-- The /v5/products/{id}/ API has been replaced by a v6 version. The new v6 version removes the "sources", "ancestors", and "descendants" fields, which were expensive to include. The new /v6/products/{id}/ API also removes the ability to use the file name in the URL.
 - The /v5/jobs/executions/, /v5/job-executions/ and /v5/job-executions/{id}/ APIs are deprecated and have been replaced by /v6/jobs/{job-id}/executions/ and /v6/jobs/{job-id}/executions/{exe-num}/.
 - The /v5/recipes/{id}/ API has been replaced by a v6 version. The new v6 version has a different response: the "inputs" section is removed, the "data" section is renamed to "input", and the "recipe_type" section will only contain "id", "name", "version", "title", and "description". The /v5/queue/new-recipe/ and /v5/recipes/{id}/reprocess/ APIs are also replaced with new v6 versions with the same changes in the response.
 - The /v5/jobs/, /v5/jobs/{id}/, /v5/queue/new-job/, and /v5/queue/requeue-jobs/ APIs have been replaced with new v6 versions.
-- The v5 sources and import/export REST APIs have been deprecated. There are no v6 versions of these APIs.
+- The v5 sources, products, and import/export REST APIs have been deprecated. There are no v6 versions of these APIs.
 
 Deprecated
 ==========
@@ -40,11 +39,11 @@ Known Issues
 
 New Features
 ============
-- N/A
+- Created new v6 version of the file REST APIs ([Issue 1141](https://github.com/ngageoint/scale/issues/1141))
 
 Enhancements/Updates
 ====================
-- N/A
+- Improved recipe metrics to handle sub-recipes ([Issue 1165](https://github.com/ngageoint/scale/issues/1165))
 
 Bug Fixes
 =========
@@ -57,7 +56,7 @@ JSON Schema Changes
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
-- N/A
+- New fields *recipe_id*, *root_recipe_id*, *sub_recipes_total*, and *sub_recipes_completed* are added to the *recipe* table.
 
 Database Updates
 ================
