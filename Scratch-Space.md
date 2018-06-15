@@ -13,6 +13,6 @@ Transition remaining logic (pre/post tasks) that use output workspace in data<br
 Update job_models to save job configurations in correct JSON versions<br>
 Update queue migration 15<br>
 Move JobExecution stuff to job/execution/configuration<br>
-Have v2.0 job data/results use the new v6 data JSON for saving into the database<br>
+Have v2.0 job data/job results/recipe data use the new v6 data JSON for saving into the database<br>
 Need to add Docker image to job type revision and scheduling logic<br>
 Consider how to handle errors<br>
