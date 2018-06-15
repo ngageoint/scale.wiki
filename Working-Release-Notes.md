@@ -49,10 +49,6 @@ Bug Fixes
 =========
 - N/A
 
-JSON Schema Changes
-===================
-- N/A
-
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
