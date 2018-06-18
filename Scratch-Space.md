@@ -1,7 +1,6 @@
 This is a scratch space for random things, such as a temporary TODO list! :)
 
 Updates needed in Seed branch:<br>
-Have job_config be able to transition JobConfiguration to v2.0 JSON<br>
 Implement JobConfiguration validation against a Seed manifest<br>
 Update job/job_type models to save/retrieve job configurations in correct JSON versions<br>
 Update recipe type models to save/retrieve job definitions in correct JSON versions<br>
