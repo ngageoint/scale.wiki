@@ -1,7 +1,6 @@
 This is a scratch space for random things, such as a temporary TODO list! :)
 
 Updates needed in Seed branch:<br>
-Implement JobConfiguration validation against a Seed manifest<br>
 Update job/job_type models to save/retrieve job configurations in correct JSON versions<br>
 Update queue migration 15<br>
 Use JobConfiguration to set priority and output workspaces in configurators (allow v1 job data to still set output workspaces)<br>
