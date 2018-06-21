@@ -1,6 +1,5 @@
 This is a scratch space for random things, such as a temporary TODO list! :)
 
 Updates needed in Seed branch:<br>
-Have v2.0 job data/job results/recipe data use the new v6 data JSON for saving into the database<br>
 Need to add Docker image to job type revision and scheduling logic<br>
 Consider how to handle errors<br>
