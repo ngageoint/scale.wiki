@@ -16,3 +16,6 @@ Traceback (most recent call last):
   File "/opt/scale/job/seed/results/job_results.py", line 80, in add_output_to_data
     output = self.files[output_name]
 KeyError: u'OUTPUT_FILE'
+
+The following file can be used to import my postman collection for testing:
+https://gist.github.com/gisjedi/c26761e24f2ae3144bd186c6242737d1
