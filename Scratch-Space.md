@@ -4,5 +4,6 @@ Updates needed in Seed branch:<br>
 Remove update_or_create_seed_error()<br>
 Add unit tests for JobErrorMapping<br>
 Remove ErrorInterface<br>
+Re-order deprecated JobType fields<br>
 Update v6 error REST API issue<br>
 Need to add Docker image to job type revision and scheduling logic<br>
