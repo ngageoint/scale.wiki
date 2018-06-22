@@ -1,7 +1,6 @@
 This is a scratch space for random things, such as a temporary TODO list! :)
 
 Updates needed in Seed branch:<br>
-Add unit tests for JobErrorMapping<br>
 Remove ErrorInterface<br>
 Re-order deprecated JobType fields<br>
 Update v6 error REST API issue<br>
