@@ -1,6 +1,6 @@
 NOTE!!!!!!!
 ============
-The next release that contains Seed image support needs to talk about (in big bold at the top) that legacy job types are deprecated and users will need to transition to Seed images before moving to Scale v6.0.0. Also need to tell users to transition to use input file meta-data (replacing parse system) and using ingest recipes (replacing trigger system) when these replacement features are added.
+The next release that contains Seed image support needs to talk about (in big bold at the top) that legacy job types are deprecated and users will need to transition to Seed images before moving to Scale v6.0.0. Also need to tell users to transition to use input file meta-data (replacing parse system) and using ingest recipes (replacing trigger system) when these replacement features are added. Also the next release should comment on message changes so admins should pause Scale and flush jobs through before upgrading Scale.
 
 Dependencies
 ============
@@ -40,10 +40,13 @@ Known Issues
 New Features
 ============
 - Created new v6 version of the file REST APIs ([Issue 1141](https://github.com/ngageoint/scale/issues/1141))
+- Scale now has the capability to run Seed-compliant jobs. See [https://ngageoint.github.io/seed/](https://ngageoint.github.io/seed/) for more information on the Seed specification. ([Issue 971](https://github.com/ngageoint/scale/issues/971), [Issue 1225](https://github.com/ngageoint/scale/issues/1225))
 
 Enhancements/Updates
 ====================
 - Improved recipe metrics to handle sub-recipes ([Issue 1165](https://github.com/ngageoint/scale/issues/1165))
+- Improved batch metrics to handle sub-recipes ([Issue 1166](https://github.com/ngageoint/scale/issues/1166))
+- Updated message for processing job input to handle sub-recipes ([Issue 1167](https://github.com/ngageoint/scale/issues/1167))
 
 Bug Fixes
 =========
@@ -53,6 +56,9 @@ Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
 - New fields *recipe_id*, *root_recipe_id*, *sub_recipes_total*, and *sub_recipes_completed* are added to the *recipe* table.
+- The *error* table is updated to handle Seed errors: new field *job_type_name* is added and the unique index on *name* is changed to a unique multi-column index on (*job_type_name*, *name*).
+- The following *job_type* fields are deprecated and are now nullable: *cpus_required*, *custom_resources*, *disk_out_const_required*, *disk_out_mult_required*, *docker_params*, *docker_privileged*, *error_mapping*, *mem_const_required*, *mem_mult_required*, *shared_mem_required*, *timeout*, and *uses_docker*.
+- The following *job* fields are deprecated and are now nullable: *priority*, and *timeout*.
 
 Database Updates
 ================
