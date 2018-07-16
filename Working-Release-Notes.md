@@ -40,6 +40,7 @@ Known Issues
 New Features
 ============
 - Created new v6 version of the file REST APIs ([Issue 1141](https://github.com/ngageoint/scale/issues/1141))
+- Created new v6 version of the Strike REST APIs ([Issue 1143](https://github.com/ngageoint/scale/issues/1143))
 - Scale now has the capability to run Seed-compliant jobs. See [https://ngageoint.github.io/seed/](https://ngageoint.github.io/seed/) for more information on the Seed specification. ([Issue 971](https://github.com/ngageoint/scale/issues/971), [Issue 1225](https://github.com/ngageoint/scale/issues/1225))
 
 Enhancements/Updates
