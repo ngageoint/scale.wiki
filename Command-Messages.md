@@ -92,16 +92,21 @@ This is an overview of the various command messages:
    - Bulk create job input file models
    - Create file ancestry link models
    - Update job input meta-data fields (input_file_size, source_started, etc)
- - Jobs that have never been queued are sent in queued_jobs message
+ - If job has never been queued, send queued_jobs message
 
 **Message Type:** process_recipe_input<br>
-**Inputs:** Up to 100 recipe IDs<br>
+**Inputs:** Recipe ID<br>
 **Next Commands:** update_recipes<br>
 **Execute:**
- - Select and lock applicable recipe models
- - Query for all input files and populate recipe_input_file models
- - Update each recipe to set its input_file_size and source fields
- - Recipe IDs are sent in update_recipes message
+ - Query for recipe model with related recipe_type_rev, recipe and recipe__recipe_type_rev models
+ - If recipe is a sub-recipe and does not have input data yet:
+   - Query sub-recipe's recipe dependencies to get their output data
+   - Combine dependency outputs into sub-recipe's input data, and then validate and set input data on the sub-recipe model
+ - In a transaction:
+   - Lock recipe model
+   - Bulk create recipe input file models
+   - Update recipe input meta-data fields (input_file_size, source_started, etc)
+ - Send update_recipes message for recipe
 
 **Message Type:** publish_job<br>
 **Inputs:** Job ID<br>
