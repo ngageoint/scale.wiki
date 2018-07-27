@@ -41,17 +41,21 @@ New Features
 ============
 - Created new v6 version of the file REST APIs ([Issue 1141](https://github.com/ngageoint/scale/issues/1141))
 - Created new v6 version of the Strike REST APIs ([Issue 1143](https://github.com/ngageoint/scale/issues/1143))
-- Scale now has the capability to run Seed-compliant jobs. See [https://ngageoint.github.io/seed/](https://ngageoint.github.io/seed/) for more information on the Seed specification. ([Issue 971](https://github.com/ngageoint/scale/issues/971), [Issue 1225](https://github.com/ngageoint/scale/issues/1225))
+- Created new v6 version of the Job Type REST APIs ([Issue 1218](https://github.com/ngageoint/scale/issues/1218))
+- Scale now has the capability to run Seed-compliant jobs. See [https://ngageoint.github.io/seed/](https://ngageoint.github.io/seed/) for more information on the Seed specification. ([Issue 971](https://github.com/ngageoint/scale/issues/971), [Issue 1225](https://github.com/ngageoint/scale/issues/1225), [Issue 1232](https://github.com/ngageoint/scale/issues/1232), [Issue 1234](https://github.com/ngageoint/scale/issues/1234), [Issue 1236](https://github.com/ngageoint/scale/issues/1236), [Issue 1238](https://github.com/ngageoint/scale/issues/1238), [Issue 1240](https://github.com/ngageoint/scale/issues/1240), [Issue 1245](https://github.com/ngageoint/scale/issues/1245))
 
 Enhancements/Updates
 ====================
 - Improved recipe metrics to handle sub-recipes ([Issue 1165](https://github.com/ngageoint/scale/issues/1165))
 - Improved batch metrics to handle sub-recipes ([Issue 1166](https://github.com/ngageoint/scale/issues/1166))
 - Updated message for processing job input to handle sub-recipes ([Issue 1167](https://github.com/ngageoint/scale/issues/1167))
+- Updated message for processing recipe input to handle sub-recipes ([Issue 1168](https://github.com/ngageoint/scale/issues/1168))
 
 Bug Fixes
 =========
-- N/A
+- Fixed a bug where the bulk requeue did not correctly handle canceled jobs that had never been queued before ([Issue 1254](https://github.com/ngageoint/scale/issues/1254))
+- Fixed bugs relating to how Seed command variable expansion worked ([Issue 1248](https://github.com/ngageoint/scale/issues/1248), [Issue 1252](https://github.com/ngageoint/scale/issues/1252))
+- Fixed bug related to the v5 job details REST API ([Issue 1242](https://github.com/ngageoint/scale/issues/1242))
 
 Database Migrations
 ===================
@@ -59,7 +63,10 @@ These are relatively quick database changes applied using [Django migrations](ht
 - New fields *recipe_id*, *root_recipe_id*, *sub_recipes_total*, and *sub_recipes_completed* are added to the *recipe* table.
 - The *error* table is updated to handle Seed errors: new field *job_type_name* is added and the unique index on *name* is changed to a unique multi-column index on (*job_type_name*, *name*).
 - The following *job_type* fields are deprecated and are now nullable: *cpus_required*, *custom_resources*, *disk_out_const_required*, *disk_out_mult_required*, *docker_params*, *docker_privileged*, *error_mapping*, *mem_const_required*, *mem_mult_required*, *shared_mem_required*, *timeout*, and *uses_docker*.
+- The *job_type* field *archived* is renamed to *deprecated* and *interface* is renamed to *manifest*. Also in the *job_type_revision* table *interface* is renamed to *manifest*.
+- A new table named *job_type_tag* is created.
 - The following *job* fields are deprecated and are now nullable: *priority*, and *timeout*.
+- In the *recipe_input_file* table the *scale_file_id* field is renamed to *input_file_id*.
 
 Database Updates
 ================
