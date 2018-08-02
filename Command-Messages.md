@@ -54,6 +54,17 @@ This is an overview of the various command messages:
  - Retrieve job_exe_end models with the given IDs to filter out any models that already exist
  - Bulk create the job_exe_end models that don't exist
 
+**Message Type:** create_jobs<br>
+**Inputs:** count, job_type_name, job_type_version, job_type_rev_num, event_id (optional), input_data (optional), root_recipe_id (optional), superseded_recipe_id (optional), recipe_id (optional), recipe_node_name (optional), batch_id (optional), process_input (optional)<br>
+**Next Commands:** process_job_input<br>
+**Execute:**
+ - Retrieve job type and job type revision
+ - Query database to see if these jobs have already been created, if so jump to last step
+ - If job(s) to create belong to a recipe that is superseding another recipe, query to get the corresponding superseded jobs
+ - Bulk create the new job models in the database
+ - If the job(s) to create belong to a recipe, bulk create the recipe_node models in the database
+ - If the job(s) have their input data or if they are in a recipe and process_input is True, send a process_job_input message for each new job
+
 **Message Type:** delete_files<br>
 **Inputs:** Up to 100 ScaleFile IDs, purge flag<br>
 **Next Commands:** None<br>
