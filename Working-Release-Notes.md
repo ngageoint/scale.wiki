@@ -42,8 +42,11 @@ New Features
 ============
 - Created new v6 version of the file REST APIs ([Issue 1141](https://github.com/ngageoint/scale/issues/1141))
 - Created new v6 version of the Strike REST APIs ([Issue 1143](https://github.com/ngageoint/scale/issues/1143))
-- Created new v6 version of the Job Type REST APIs ([Issue 1218](https://github.com/ngageoint/scale/issues/1218))
+- Created new v6 version of the Scan REST APIs ([Issue 1142](https://github.com/ngageoint/scale/issues/1142))
+- Created new v6 version of the Job Type REST APIs ([Issue 1218](https://github.com/ngageoint/scale/issues/1218), [Issue 1219](https://github.com/ngageoint/scale/issues/1219))
+- Created new v6 version of the Error REST APIs ([Issue 1134](https://github.com/ngageoint/scale/issues/1134))
 - Scale now has the capability to run Seed-compliant jobs. See [https://ngageoint.github.io/seed/](https://ngageoint.github.io/seed/) for more information on the Seed specification. ([Issue 971](https://github.com/ngageoint/scale/issues/971), [Issue 1225](https://github.com/ngageoint/scale/issues/1225), [Issue 1232](https://github.com/ngageoint/scale/issues/1232), [Issue 1234](https://github.com/ngageoint/scale/issues/1234), [Issue 1236](https://github.com/ngageoint/scale/issues/1236), [Issue 1238](https://github.com/ngageoint/scale/issues/1238), [Issue 1240](https://github.com/ngageoint/scale/issues/1240), [Issue 1245](https://github.com/ngageoint/scale/issues/1245))
+- Created new message to handle creating jobs ([Issue 1169](https://github.com/ngageoint/scale/issues/1169))
 
 Enhancements/Updates
 ====================
@@ -57,6 +60,7 @@ Bug Fixes
 - Fixed a bug where the bulk requeue did not correctly handle canceled jobs that had never been queued before ([Issue 1254](https://github.com/ngageoint/scale/issues/1254))
 - Fixed bugs relating to how Seed command variable expansion worked ([Issue 1248](https://github.com/ngageoint/scale/issues/1248), [Issue 1252](https://github.com/ngageoint/scale/issues/1252))
 - Fixed bug related to the v5 job details REST API ([Issue 1242](https://github.com/ngageoint/scale/issues/1242))
+- Fixed vulnerability in the cryptography dependency ([Issue 1257](https://github.com/ngageoint/scale/issues/1257))
 
 Database Migrations
 ===================
