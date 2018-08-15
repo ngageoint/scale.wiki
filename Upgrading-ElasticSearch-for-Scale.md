@@ -10,7 +10,7 @@ This method requires the following:
 * Minimum of 3 servers to start the new 5.6 cluster. 
 * Snapshot of current elasticsearch cluster stored in a shared directory or s3 bucket. instructions on setting up snapshots are [here.](https://github.com/ngageoint/scale/wiki/Setting-up-Automated-Snapshots-for-Elasticsearch)
 
-## Lets Get Started
+## Let's Get Started
 
 Install elasticsearch 5.6 on each of your new clusters nodes. Official documentation for installation is [here.](https://www.elastic.co/guide/en/elasticsearch/reference/5.6/install-elasticsearch.html) You will of course want to set up [zen discovery](https://www.elastic.co/guide/en/elasticsearch/reference/5.6/important-settings.html#unicast.hosts) and [other important settings](https://www.elastic.co/guide/en/elasticsearch/reference/5.6/important-settings.html), but these can generally be copied from your 2.4 cluster nodes. 
 
