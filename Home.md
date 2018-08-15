@@ -23,6 +23,8 @@
 * [[Private docker repository configuration|Configuring-scale-to-use-a-private-docker-repository]]
 * [[Setting up Automated Snapshots for Elasticsearch|Setting-up-Automated-Snapshots-for-Elasticsearch]]
 * [[Setting up Cluster Monitoring|Setting-up-Cluster-Monitoring]]
+* [[Upgrading ElasticSearch for Scale|Upgrading-ElasticSearch-for-Scale]]
+
 
 ## Developer Notes
 * [[Priority List|Priority-List]]
