@@ -1,4 +1,4 @@
-# Upgrading the cluster
+# Upgrading the Cluster
 
 There are multiple ways elastic.co provides to upgrade your elasticsearch cluster. This guide explains how to set up a seperate cluster and transfer the data over. while this method requires additional hardware, it will aslo provide the least amount of downtime for Scale. 
 
