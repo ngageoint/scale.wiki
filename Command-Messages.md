@@ -138,6 +138,25 @@ This is an overview of the various command messages:
  - Bulk create new queue models
  - Send update_recipe_metrics messages for affected recipes
 
+**Message Type:** purge_jobs<br>
+**Inputs:** Up to 100 job IDs<br>
+**Next Commands:** None<br>
+**Execute:**
+ - In a transaction:
+   - Select JobExecution where job ID is in the list of given purge_job_ids
+   - Select and Delete the following models (in order) where job_exe was selected:
+     - TaskUpdate
+     - JobExecutionOutput
+     - JobExecutionEnd
+   - Delete selected job_exes
+   - Select and delete the following (in order) where job ID is in the list of given purge_job_ids:
+     - FileAncestryLink
+     - BatchJob
+     - RecipeNode
+     - JobInputFile
+     - Queue
+     - Job<br>
+
 **Message Type:** reprocess_recipes<br>
 **Inputs:** Up to 100 root recipe IDs, new recipe type revision ID, event ID, all_jobs boolean, job names, optional batch ID<br>
 **Next Commands:** process_recipe_input, cancel_jobs, unpublish_jobs<br>
