@@ -67,7 +67,7 @@ This is an overview of the various command messages:
 
 **Message Type:** delete_files<br>
 **Inputs:** Up to 100 ScaleFile IDs, purge flag<br>
-**Next Commands:** PurgeJob<br>
+**Next Commands:** purge_jobs<br>
 **Execute:**
  - If purge flag is `true`: Execute query to delete given ScaleFile entries
  - If purge flag is `false`: Execute query to mark given ScaleFile entries as deleted and unpublished
