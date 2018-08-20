@@ -267,3 +267,14 @@ _____
    3) Send update_batch_metrics messages for batches associated with any top-level (not a sub-recipe) recipe updated by this message
 
 ## `update_recipes`
+ - **Inputs:** Up to 100 recipe IDs
+ - **Next Commands:** [blocked_jobs](#blocked_jobs), [pending_jobs](#pending_jobs), [process_job_input](#process_job_input)
+ - **Execute:**
+   1) Lock applicable recipe models
+   2) Process recipe handlers in batches, ensuring that each batch does not exceed 1000 jobs (unless a single recipe exceeds that on its own)
+   3) Bulk create job and recipe_job models for recipe jobs that are ready to be created
+   4) Create messages for recipe jobs that should be updated to BLOCKED/PENDING status
+   5) For jobs ready for their input, set the job input from the recipe input and ancestor inputs
+   6) Create process_job_input messages for jobs that are ready for first queue
+   7) Set is_completed for newly completed recipes
+
