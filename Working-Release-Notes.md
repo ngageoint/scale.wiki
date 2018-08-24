@@ -45,20 +45,24 @@ Known Issues
 
 New Features
 ============
-- N/A
+- Created a new v6 job detail REST API ([Issue 1116](https://github.com/ngageoint/scale/issues/1116))
+- Created a new v6 jobs list REST API ([Issue 1113](https://github.com/ngageoint/scale/issues/1113))
+- Added a new background message that can purge jobs from the database ([Issue 1207](https://github.com/ngageoint/scale/issues/1207))
 
 Enhancements/Updates
 ====================
-- N/A
+- The jobs UI page now allows separate filtering on job type name and version ([Issue 1187](https://github.com/ngageoint/scale/issues/1187))
+- Implemented the parsing and handling of Seed meta-data files for job output products ([Issue 1160](https://github.com/ngageoint/scale/issues/1160))
 
 Bug Fixes
 =========
-- N/A
+- Fixed a bug in the v6 job types REST API ([Issue 1291](https://github.com/ngageoint/scale/issues/1291))
+- Fixed a bug in the POST job type REST API that prevented a legacy job type from being updated to a Seed-compliant job type ([Issue 1285](https://github.com/ngageoint/scale/issues/1285))
 
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
-- N/A
+- New fields *source_collection*, *source_sensor*, *source_sensor_class*, and *source_task* are added to the *scale_file* table, along with indexes on those columns. The time to complete this will depend upon the size of your *scale_file* table.
 
 Database Updates
 ================
