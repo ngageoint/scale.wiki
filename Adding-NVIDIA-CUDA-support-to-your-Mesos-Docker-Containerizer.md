@@ -69,34 +69,34 @@ POST https://dcos/service/scale/api/v6/job-types/
 ```json
 {
     "docker_image": "geoint/scale-gpu-test:1.0.0",
-    "manifest": 
-    {
-	  "seedVersion": "1.0.0",
-	  "job": {
-	    "name": "gpu-test",
-	    "jobVersion": "1.0.0",
-	    "packageVersion": "1.0.0",
-	    "title": "GPU Test",
-	    "tags": [],
-	    "description": "Validates GPU accessibility by executing nvidia-smi",
-	    "maintainer": {
-	      "name": "Jonathan Meyer",
-	      "organization": "Applied Information Sciences",
-	      "email": "jon@gisjedi.com"
-	    },
-	    "timeout": 3600,
-	    "interface": {
-	      "command": "nvidia-smi"
-	    },
-	    "resources": 
-		    {
-		    	"scalar": [
-		    		{ "name": "gpus", "value": 1.0 }
-		    		]
-
-		    }
-	  }
-	}
+    "manifest": {
+        "job": {
+            "description": "Validates GPU accessibility by executing nvidia-smi",
+            "interface": {
+                "command": "nvidia-smi"
+            },
+            "jobVersion": "1.0.0",
+            "maintainer": {
+                "email": "jon@gisjedi.com",
+                "name": "Jonathan Meyer",
+                "organization": "Applied Information Sciences"
+            },
+            "name": "gpu-test",
+            "packageVersion": "1.0.0",
+            "resources": {
+                "scalar": [
+                    {
+                        "name": "gpus",
+                        "value": 1.0
+                    }
+                ]
+            },
+            "tags": [],
+            "timeout": 3600,
+            "title": "GPU Test"
+        },
+        "seedVersion": "1.0.0"
+    }
 }
 ```
 
