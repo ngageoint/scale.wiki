@@ -68,34 +68,32 @@ Finally, we can create a GPU enabled job type and test it in Scale with the foll
 POST https://dcos/service/scale/api/v6/job-types/
 ```json
 {
-    "docker_image": "geoint/scale-gpu-test:1.0.0",
-    "manifest": {
+    "docker_image": "nvidia/cuda:7.0-cudnn4-runtime",
+    "manifest":
+    {
+        "seedVersion": "1.0.0",
         "job": {
-            "description": "Validates GPU accessibility by executing nvidia-smi",
-            "interface": {
-                "command": "nvidia-smi"
-            },
-            "jobVersion": "1.0.0",
-            "maintainer": {
-                "email": "jon@gisjedi.com",
-                "name": "Jonathan Meyer",
-                "organization": "Applied Information Sciences"
-            },
             "name": "gpu-test",
-            "packageVersion": "1.0.0",
-            "resources": {
-                "scalar": [
-                    {
-                        "name": "gpus",
-                        "value": 1.0
-                    }
-                ]
+                "jobVersion": "1.0.0",
+                "packageVersion": "1.0.0",
+                "title": "GPU Test",
+                "description": "Validates GPU accessibility by executing nvidia-smi",
+                "maintainer": {
+                "name": "Jonathan Meyer",
+                    "organization": "Applied Information Sciences",
+                    "email": "jon@gisjedi.com"
             },
-            "tags": [],
             "timeout": 3600,
-            "title": "GPU Test"
-        },
-        "seedVersion": "1.0.0"
+                "interface": {
+                "command": "sh nvidia-smi"
+            },
+            "resources":
+            {
+                "scalar": [
+                    { "name": "gpus", "value": 1.0 }
+                ]
+            }
+        }
     }
 }
 ```
@@ -103,6 +101,6 @@ POST https://dcos/service/scale/api/v6/job-types/
 POST https://dcos/service/scale/api/v6/queue/new-job/
 ```json
 {
-    "job_type_id": 12
+    "job_type_id": 11
 }
 ```
