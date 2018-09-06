@@ -235,6 +235,16 @@ _____
    4) Do a single update to set status to RUNNING for all jobs that need a full update
    5) Send update_recipe_metrics messages for affected recipes
 
+## `supersede_recipe_nodes`
+ - **Inputs:** Up to 100 recipe IDs, supersede timestamp, supersede_all flag, nodes names for superseded jobs, nodes names for superseded sub-recipes, unpublish_all flag, nodes names for jobs to unpublish, supersede_recursive_all flag, nodes names for sub-recipes to recursively supersede, unpublish_recursive_all flag, nodes names for sub-recipes to recursively supersede/unpublish
+ - **Next Commands:** [cancel_jobs](#cancel_jobs), [unpublish_jobs](#unpublish_jobs), [supersede_recipe_nodes](#supersede_recipe_nodes)
+ - **Execute:**
+   1) Supersede applicable jobs
+   2) Supersede applicable sub-recipes
+   3) Send cancel_jobs messages for superseded jobs
+   4) Send unpublish_jobs messages for applicable jobs
+   5) Send supersede_recipe_nodes messages to recursively handle sub-recipes
+
 ## `uncancel_jobs`
  - **Inputs:** Up to 1000 job IDs, uncancel time
  - **Next Commands:** [update_recipe_metrics](#update_recipe_metrics), [update_recipes](#update_recipes)
