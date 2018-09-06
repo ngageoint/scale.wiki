@@ -20,6 +20,7 @@ This is an overview of the various command messages:
 - [requeue_jobs_bulk](#requeue_jobs_bulk)
 - [restart_scheduler](#restart_scheduler)
 - [running_jobs](#running_jobs)
+- [supersede_recipe_nodes](#supersede_recipe_nodes)
 - [uncancel_jobs](#uncancel_jobs)
 - [unpublish_jobs](#unpublish_jobs)
 - [update_batch_metrics](#update_batch_metrics)
