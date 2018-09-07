@@ -48,21 +48,35 @@ New Features
 - Created a new v6 job detail REST API ([Issue 1116](https://github.com/ngageoint/scale/issues/1116))
 - Created a new v6 jobs list REST API ([Issue 1113](https://github.com/ngageoint/scale/issues/1113))
 - Added a new background message that can purge jobs from the database ([Issue 1207](https://github.com/ngageoint/scale/issues/1207))
+- Created new v6 job execution REST APIs ([Issue 1221](https://github.com/ngageoint/scale/issues/1221))
+- Enabled Scale to operate with Mesos GPU resources ([Issue 1051](https://github.com/ngageoint/scale/issues/1051))
 
 Enhancements/Updates
 ====================
-- The jobs UI page now allows separate filtering on job type name and version ([Issue 1187](https://github.com/ngageoint/scale/issues/1187))
+- The jobs UI page now allows separate filtering on job type name and version ([Issue 1187](https://github.com/ngageoint/scale/issues/1187), [Issue 1300](https://github.com/ngageoint/scale/issues/1300))
 - Implemented the parsing and handling of Seed meta-data files for job output products ([Issue 1160](https://github.com/ngageoint/scale/issues/1160))
+- Added source meta-data filtering to v6 files REST API ([Issue 1274](https://github.com/ngageoint/scale/issues/1274))
+- Updated Scale UI overview page to use v5 status REST API ([Issue 905](https://github.com/ngageoint/scale/issues/905), [Issue 1283](https://github.com/ngageoint/scale/issues/1283))
+- Removed `resource_level` from v6 scheduler REST API ([Issue 1284](https://github.com/ngageoint/scale/issues/1284))
+- Update to better handle Docker image names for each job type revision ([Issue 1310](https://github.com/ngageoint/scale/issues/1310))
+- Added job type resource editing to Scale job type UI page ([Issue 1206](https://github.com/ngageoint/scale/issues/1206))
 
 Bug Fixes
 =========
 - Fixed a bug in the v6 job types REST API ([Issue 1291](https://github.com/ngageoint/scale/issues/1291))
 - Fixed a bug in the POST job type REST API that prevented a legacy job type from being updated to a Seed-compliant job type ([Issue 1285](https://github.com/ngageoint/scale/issues/1285))
+- Fixed a bug with detecting Seed meta-data JSON as a product file ([Issue 1316](https://github.com/ngageoint/scale/issues/1316))
+- Fixed a bug with submitting a Seed job type with no defined tags ([Issue 1307](https://github.com/ngageoint/scale/issues/1307))
+- Fixed bugs related to handling the Seed manifest ([Issue 1301](https://github.com/ngageoint/scale/issues/1301))
 
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
-- New fields *source_collection*, *source_sensor*, *source_sensor_class*, and *source_task* are added to the *scale_file* table, along with indexes on those columns. The time to complete this will depend upon the size of your *scale_file* table.
+- New fields `source_collection`, `source_sensor`, `source_sensor_class`, and `source_task` are added to the `scale_file` table, along with indexes on those columns. The time to complete this will depend upon the size of your `scale_file` table.
+- Removed field `resource_level` from the `scheduler` table
+- Added new field `docker_image` to the `job_exe` table
+- Added new field `docker_image` to the `job_type_revision` table
+- Added new field `docker_image` to the `queue` table
 
 Database Updates
 ================
