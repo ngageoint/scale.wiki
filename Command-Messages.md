@@ -21,6 +21,7 @@ This is an overview of the various command messages:
 - [requeue_jobs_bulk](#requeue_jobs_bulk)
 - [restart_scheduler](#restart_scheduler)
 - [running_jobs](#running_jobs)
+- [spawn_delete_files_job](#spawn_delete_files_job)
 - [supersede_recipe_nodes](#supersede_recipe_nodes)
 - [uncancel_jobs](#uncancel_jobs)
 - [unpublish_jobs](#unpublish_jobs)
@@ -253,6 +254,14 @@ _____
    4) Do a single update to set status to RUNNING for all jobs that need a full update
    5) Send update_recipe_metrics messages for affected recipes
 
+## `spawn_delete_files_job`
+ - **Inputs:** job_id, trigger_id, purge flag
+ - **Next Commands:** [create_jobs](#create_jobs)
+ - **Execute:**
+   1) Get files produced by the input job_id
+   2) Construct inputs for job comprised of a files dict, a workspaces dict, the purge flag, and the job_id
+   3) Send create_jobs message to spawn `scale-delete-files` system job and give it the constructed inputs 
+
 ## `supersede_recipe_nodes`
  - **Inputs:** Up to 100 recipe IDs, supersede timestamp, supersede_all flag, nodes names for superseded jobs, nodes names for superseded sub-recipes, unpublish_all flag, nodes names for jobs to unpublish, supersede_recursive_all flag, nodes names for sub-recipes to recursively supersede, unpublish_recursive_all flag, nodes names for sub-recipes to recursively supersede/unpublish
  - **Next Commands:** [cancel_jobs](#cancel_jobs), [unpublish_jobs](#unpublish_jobs), [supersede_recipe_nodes](#supersede_recipe_nodes)
@@ -305,4 +314,3 @@ _____
    5) For jobs ready for their input, set the job input from the recipe input and ancestor inputs
    6) Create process_job_input messages for jobs that are ready for first queue
    7) Set is_completed for newly completed recipes
-
