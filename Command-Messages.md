@@ -7,6 +7,7 @@ This is an overview of the various command messages:
 - [create_batch_recipes](#create_batch_recipes)
 - [create_job_exe_end](#create_job_exe_end)
 - [create_jobs](#create_jobs)
+- [create_recipes](#create_recipes)
 - [delete_files](#delete_files)
 - [failed_jobs](#failed_jobs)
 - [pending_jobs](#pending_jobs)
@@ -93,6 +94,22 @@ _____
    4) Bulk create the new job models in the database
    5) If the job(s) to create belong to a recipe, bulk create the recipe_node models in the database
    6) If the job(s) have their input data or if they are in a recipe and process_input is True, send a process_job_input message for each new job
+
+## `create_recipes`
+ - **Inputs:** batch_id, event_id, forced_nodes, create_recipes_type (determines a reprocess or sub-recipes type), recipe_type_name (reprocess), recipe_type_rev_num (reprocess), root_recipe_ids (reprocess), recipe_id (sub-recipes), root_recipe_id (sub-recipes), superseded_recipe_id (sub-recipes), sub_recipes (sub-recipes)
+ - **Next Commands:** [supersede_recipe_nodes](#supersede_recipe_nodes), [process_recipe_input](#process_recipe_input), [update_recipe_metrics](#update_recipe_metrics)
+ - **Execute:**
+   1) Perform locking in a database transaction
+   2) Look for existing recipes to see if message has already run, if so then skip to (8)
+   3) If superseding, get superseded models and create diffs between old and new revisions
+   4) Bulk create new recipe models
+   5) if this is a reprocess type, copy data from superseded recipe model and supersede reprocessed models
+   6) Bulk create new recipe_node models if new recipes are sub-recipes
+   7) Copy jobs and sub-recipes from superseded recipe (for identical nodes)
+   8) Database transaction is over, now send messages
+   9) If new recipe is superseding another recipe, then it is a reprocess so create supersede_recipe_nodes messages
+   10) For each new recipe, if it has data or it's in a recipe and process_input flag is true, send process_recipe_input message
+   11) Send update_recipe_metrics message if in a recipe
 
 ## `delete_files`
  - **Inputs:** Up to 100 ScaleFile IDs, purge flag
