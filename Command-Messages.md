@@ -86,8 +86,8 @@ _____
    2) Bulk create the job_exe_end models that don't exist
 
 ## `create_jobs`
- - **Inputs:** count, job_type_name, job_type_version, job_type_rev_num, event_id (optional), input_data (optional), root_recipe_id (optional), superseded_recipe_id (optional), recipe_id (optional), recipe_node_name (optional), batch_id (optional), process_input (optional)
- - **Next Commands:** [process_job_input](#process_job_input)
+ - **Inputs:** event_id, create_jobs_type (determines a job made from input data or jobs made for recipe), job_type_name (input data type), job_type_version (input data type), job_type_rev_num (input data type), input_data (input data type), root_recipe_id (recipe type), superseded_recipe_id (recipe type), recipe_id (recipe type), batch_id (recipe type), recipe_jobs tuples to describe jobs to create (recipe type)
+ - **Next Commands:** [process_job_input](#process_job_input), [update_recipe_metrics](#update_recipe_metrics)
  - **Execute:**
    1) Retrieve job type and job type revision
    2) Query database to see if these jobs have already been created, if so jump to last step
@@ -95,6 +95,15 @@ _____
    4) Bulk create the new job models in the database
    5) If the job(s) to create belong to a recipe, bulk create the recipe_node models in the database
    6) If the job(s) have their input data or if they are in a recipe and process_input is True, send a process_job_input message for each new job
+   1) Perform locking in a database transaction
+   2) Look for existing jobs to see if message has already run, if so then skip to (7)
+   3) If jobs are within a recipe that is superseding another recipe, retrieve the superseded jobs
+   4) Retrieve job type revision(s) for job(s) to create
+   5) Bulk create new job model(s)
+   6) Bulk create new recipe_node models if new jobs are in a recipe
+   7) Database transaction is over, now send messages
+   8) For each new job, if it has data or it's in a recipe and process_input flag is true, send process_job_input message
+   9) Send update_recipe_metrics message if in a recipe
 
 ## `create_recipes`
  - **Inputs:** batch_id, event_id, forced_nodes, create_recipes_type (determines a reprocess or sub-recipes type), recipe_type_name (reprocess), recipe_type_rev_num (reprocess), root_recipe_ids (reprocess), recipe_id (sub-recipes), root_recipe_id (sub-recipes), superseded_recipe_id (sub-recipes), sub_recipes (sub-recipes)
@@ -104,7 +113,7 @@ _____
    2) Look for existing recipes to see if message has already run, if so then skip to (8)
    3) If superseding, get superseded models and create diffs between old and new revisions
    4) Bulk create new recipe models
-   5) if this is a reprocess type, copy data from superseded recipe model and supersede reprocessed models
+   5) If this is a reprocess type, copy data from superseded recipe model and supersede reprocessed models
    6) Bulk create new recipe_node models if new recipes are sub-recipes
    7) Copy jobs and sub-recipes from superseded recipe (for identical nodes)
    8) Database transaction is over, now send messages
