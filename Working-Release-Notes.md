@@ -45,20 +45,25 @@ Known Issues
 
 New Features
 ============
-- N/A
+- Created a message to queue purge jobs for deleting a job's product files ([Issue 1209](https://github.com/ngageoint/scale/issues/1209))
+- Created new v6 workspace REST APIs ([Issue 1146](https://github.com/ngageoint/scale/issues/1146))
+- Implemented new command message to create recipes (handling reprocessing and sub-recipes as well) ([Issue 1170](https://github.com/ngageoint/scale/issues/1170))
 
 Enhancements/Updates
 ====================
-- N/A
+- Changed UI filter table to default to a time window of 24 hours ([Issue 1327](https://github.com/ngageoint/scale/issues/1327))
 
 Bug Fixes
 =========
-- N/A
+- Added a new column to allow correct version sorting for job types ([Issue 1294](https://github.com/ngageoint/scale/issues/1294))
+- Fixed bug so that Seed jobs that do not provide a required output can result in the correct error being applied ([Issue 1247](https://github.com/ngageoint/scale/issues/1247))
+- Fixed race condition bug where two jobs trying to create the same directory at the same time would result in an error ([Issue 703](https://github.com/ngageoint/scale/issues/703))
 
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
-- N/A
+- Adds new column `version_array` to table `job_type`
+- In the `workspace` table, the `archived` column is renamed to `deprecated` and the `total_size` and `used_size` columns are removed.
 
 Database Updates
 ================
