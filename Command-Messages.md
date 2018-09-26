@@ -28,6 +28,7 @@ This is an overview of the various command messages:
 - [unpublish_jobs](#unpublish_jobs)
 - [update_batch_metrics](#update_batch_metrics)
 - [update_recipe_metrics](#update_recipe_metrics)
+- [update_recipe](#update_recipe)
 - [update_recipes](#update_recipes)
 
 _____
@@ -329,6 +330,19 @@ _____
    1) Update the job and sub-recipe count metrics in the given recipe models
    2) Send update_recipe_metrics messages for recipes that contain this message's recipes
    3) Send update_batch_metrics messages for batches associated with any top-level (not a sub-recipe) recipe updated by this message
+
+## `update_recipe`
+ - **Inputs:** Root recipe ID, forced nodes (optional)
+ - **Next Commands:** [blocked_jobs](#blocked_jobs), [pending_jobs](#pending_jobs), [create_jobs](#create_jobs), [create_recipes](#create_recipes), [process_job_input](#process_job_input), [process_recipe_input](#process_recipe_input)
+ - **Execute:**
+   1) Retrieve recipe with recipe type revision and recipe nodes
+   2) Set the recipe as completed if all nodes have completed
+   3) Create messages for jobs that need to be set to BLOCKED status
+   4) Create messages for jobs that need to be set to PENDING status
+   5) Create messages to create any needed recipe jobs
+   6) Create messages to create any needed sub-recipes
+   7) Create messages to process job input for jobs ready to be queued
+   8) Create messages to process recipe input for sub-recipes ready to be processed
 
 ## `update_recipes`
  - **Inputs:** Up to 100 recipe IDs
