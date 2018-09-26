@@ -16,6 +16,7 @@ This is an overview of the various command messages:
 - [publish_job](#publish_job)
 - [queued_jobs](#queued_jobs)
 - [purge_jobs](#purge_jobs)
+- [purge_recipe](#purge_recipe)
 - [reprocess_recipes](#reprocess_recipes)
 - [requeue_jobs](#requeue_jobs)
 - [requeue_jobs_bulk](#requeue_jobs_bulk)
@@ -122,7 +123,7 @@ _____
    11) Send update_recipe_metrics message if in a recipe
 
 ## `delete_files`
- - **Inputs:** Up to 100 ScaleFile IDs, purge flag
+ - **Inputs:** Up to 100 ScaleFile IDs, job_id, trigger_id, purge flag
  - **Next Commands:** [purge_jobs](#purge_jobs)
  - **Execute:**
    - If purge flag is `true`: Execute query to delete given ScaleFile entries and call `purge_jobs` for associated jobs
@@ -194,8 +195,8 @@ _____
    7) Send update_recipe_metrics messages for affected recipes
 
 ## `purge_jobs`
- - **Inputs:** Up to 100 job IDs
- - **Next Commands:** None
+ - **Inputs:** Up to 100 job IDs, trigger_id
+ - **Next Commands:** [purge_recipe](#purge_recipe) if part of recipe
  - **Execute:**
    1) Select JobExecution where job ID is in the list of given purge_job_ids
    2) Select and Delete the following models (in order) where job_exe was selected:
@@ -210,6 +211,23 @@ _____
       4) JobInputFile
       5) Queue
       6) Job
+
+## `purge_recipe`
+ - **Inputs:** recipe_id, trigger_id
+ - **Next Commands:** [spawn_delete_files_job](#spawn_delete_files_job) if leaf jobs in recipe; [purge_recipe](#purge_recipe) if leaf recipes in recipe
+ - **Execute:**
+   1) If there are leaf nodes (no jobs/recipes dependent) in given recipe:
+      1) `spawn_delete_files_job` for leaf jobs - purges leaf jobs
+      2) `purge_recipe` for leaf recipes - purges leaf recipes
+   2) If not (1) above and if the given recipe is part of another (parent) recipe:
+      1) `purge_recipe` for parent recipe - purges parent recipe
+   3) If not (1) above and if the given recipe is superseded:
+      1) `purge_recipe` for superseding recipe - purges superseding recipe
+   4) If not (1) above delete the following where recipe = the given recipe:
+      1) BatchRecipe
+      2) RecipeNode
+      3) RecipeInputFile
+      4) Recipe
    
 ## `reprocess_recipes`
  - **Inputs:** Up to 100 root recipe IDs, new recipe type revision ID, event ID, all_jobs boolean, job names, optional batch ID
