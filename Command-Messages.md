@@ -17,6 +17,7 @@ This is an overview of the various command messages:
 - [queued_jobs](#queued_jobs)
 - [purge_jobs](#purge_jobs)
 - [purge_recipe](#purge_recipe)
+- [purge_source_file](#purge_source_file)
 - [reprocess_recipes](#reprocess_recipes)
 - [requeue_jobs](#requeue_jobs)
 - [requeue_jobs_bulk](#requeue_jobs_bulk)
@@ -197,15 +198,17 @@ _____
 
 ## `purge_jobs`
  - **Inputs:** Up to 100 job IDs, trigger_id
- - **Next Commands:** [purge_recipe](#purge_recipe) if part of recipe
+ - **Next Commands:** [purge_recipe](#purge_recipe) if part of recipe; [purge_source_file](#purge_source_file)
  - **Execute:**
-   1) Select JobExecution where job ID is in the list of given purge_job_ids
-   2) Select and Delete the following models (in order) where job_exe was selected:
+   1) Select JobInputFile where job ID is is the list of given purge_job_ids and the job is not in a recipe and the file is a source file:
+      1) Call `purge_source_file` for each file t purge it
+   2) Select JobExecution where job ID is in the list of given purge_job_ids
+   3) Select and Delete the following models (in order) where job_exe was selected:
       1) TaskUpdate
       2) JobExecutionOutput
       3) JobExecutionEnd
-   3) Delete selected job_exes
-   4) Select and delete the following (in order) where job ID is in the list of given purge_job_ids:
+   4) Delete selected job_exes
+   5) Select and delete the following (in order) where job ID is in the list of given purge_job_ids:
       1) FileAncestryLink
       2) BatchJob
       3) RecipeNode
@@ -215,21 +218,35 @@ _____
 
 ## `purge_recipe`
  - **Inputs:** recipe_id, trigger_id
- - **Next Commands:** [spawn_delete_files_job](#spawn_delete_files_job) if leaf jobs in recipe; [purge_recipe](#purge_recipe) if leaf recipes in recipe
+ - **Next Commands:** [spawn_delete_files_job](#spawn_delete_files_job) if leaf jobs in recipe; [purge_recipe](#purge_recipe) if leaf recipes in recipe; [purge_source_file](#purge_source_file) for input source files
  - **Execute:**
-   1) If there are leaf nodes (no jobs/recipes dependent) in given recipe:
+   1) For input source files if the given recipe is the root_superseded_recipe:
+      1) `purge_source_file` for each file
+   2) If there are leaf nodes (no jobs/recipes dependent) in given recipe:
       1) `spawn_delete_files_job` for leaf jobs - purges leaf jobs
       2) `purge_recipe` for leaf recipes - purges leaf recipes
-   2) If not (1) above and if the given recipe is part of another (parent) recipe:
+   3) If not (2) above and if the given recipe is part of another (parent) recipe:
       1) `purge_recipe` for parent recipe - purges parent recipe
-   3) If not (1) above and if the given recipe is superseded:
+   4) If not (2) above and if the given recipe is superseded:
       1) `purge_recipe` for superseding recipe - purges superseding recipe
-   4) If not (1) above delete the following where recipe = the given recipe:
+   5) If not (2) above delete the following where recipe == the given recipe:
       1) BatchRecipe
       2) RecipeNode
       3) RecipeInputFile
       4) Recipe
-   
+
+## `purge_source_file`
+ - **Inputs:** source_file_id, trigger_id
+ - **Next Commands:** [spawn_delete_files_job](#spawn_delete_files_job) for jobs that take source file as an input; [purge_recipe](#purge_recipe) for recipes that take source file as an input
+ - **Execute:**
+   1) If there are jobs that are not part of a recipe and take the given source file as an input:
+      1) `spawn_delete_files_job` for jobs in order to purge them
+   2) If there are recipes that take the given source file as an input:
+      1) `purge_recipe` for recipes in order to purge them
+   4) If not (1) and (2) above, delete the following where source_file_id == the given recipe:
+      1) Ingest
+      2) ScaleFile
+
 ## `reprocess_recipes`
  - **Inputs:** Up to 100 root recipe IDs, new recipe type revision ID, event ID, all_jobs boolean, job names, optional batch ID
  - **Next Commands:** [process_recipe_input](#process_recipe_input), [cancel_jobs](#cancel_jobs), [unpublish_jobs](#unpublish_jobs)
