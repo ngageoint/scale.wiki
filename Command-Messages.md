@@ -125,7 +125,7 @@ _____
    11) Send update_recipe_metrics message if in a recipe
 
 ## `delete_files`
- - **Inputs:** Up to 100 ScaleFile IDs, job_id, trigger_id, purge flag
+ - **Inputs:** Up to 100 ScaleFile IDs, job_id, trigger_id, source_file_id, purge flag
  - **Next Commands:** [purge_jobs](#purge_jobs)
  - **Execute:**
    - If purge flag is `true`: Execute query to delete given ScaleFile entries and call `purge_jobs` for associated jobs
@@ -197,11 +197,10 @@ _____
    7) Send update_recipe_metrics messages for affected recipes
 
 ## `purge_jobs`
- - **Inputs:** Up to 100 job IDs, trigger_id
+ - **Inputs:** Up to 100 job IDs, trigger_id, source_file_id
  - **Next Commands:** [purge_recipe](#purge_recipe) if part of recipe; [purge_source_file](#purge_source_file)
  - **Execute:**
-   1) Select JobInputFile where job ID is is the list of given purge_job_ids and the job is not in a recipe and the file is a source file:
-      1) Call `purge_source_file` for each file t purge it
+   1) Call `purge_source_file` for the given source_file_id
    2) Select JobExecution where job ID is in the list of given purge_job_ids
    3) Select and Delete the following models (in order) where job_exe was selected:
       1) TaskUpdate
@@ -217,11 +216,10 @@ _____
       6) Job
 
 ## `purge_recipe`
- - **Inputs:** recipe_id, trigger_id
+ - **Inputs:** recipe_id, trigger_id, source_file_id
  - **Next Commands:** [spawn_delete_files_job](#spawn_delete_files_job) if leaf jobs in recipe; [purge_recipe](#purge_recipe) if leaf recipes in recipe; [purge_source_file](#purge_source_file) for input source files
  - **Execute:**
-   1) For input source files if the given recipe is the root_superseded_recipe:
-      1) `purge_source_file` for each file
+   1) Call `purge_source_file` for the given source_file_id
    2) If there are leaf nodes (no jobs/recipes dependent) in given recipe:
       1) `spawn_delete_files_job` for leaf jobs - purges leaf jobs
       2) `purge_recipe` for leaf recipes - purges leaf recipes
@@ -300,7 +298,7 @@ _____
    5) Send update_recipe_metrics messages for affected recipes
 
 ## `spawn_delete_files_job`
- - **Inputs:** job_id, trigger_id, purge flag
+ - **Inputs:** job_id, trigger_id, source_file_id, purge flag
  - **Next Commands:** [create_jobs](#create_jobs)
  - **Execute:**
    1) Get files produced by the input job_id
