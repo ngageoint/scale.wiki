@@ -164,7 +164,7 @@ _____
    4) If job has never been queued, send queued_jobs message
 
 ## `process_recipe_input`
- - **Inputs:** Recipe ID
+ - **Inputs:** Recipe ID, forced nodes (optional)
  - **Next Commands:** [update_recipes](#update_recipes)
  - **Execute:**
    1) Query for recipe model with related recipe_type_rev, recipe and recipe__recipe_type_rev models
