@@ -362,6 +362,7 @@ _____
    8) Create messages to process recipe input for sub-recipes ready to be processed
 
 ## `update_recipes`
+ - **NOTE: This message is deprecated. Please use [update_recipe](#update_recipe) instead**
  - **Inputs:** Up to 100 recipe IDs
  - **Next Commands:** [blocked_jobs](#blocked_jobs), [pending_jobs](#pending_jobs), [process_job_input](#process_job_input)
  - **Execute:**
