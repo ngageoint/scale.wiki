@@ -133,12 +133,12 @@ _____
 
 ## `failed_jobs`
  - **Inputs:** Up to 100 (job_id, exe_num) pairs sorted by error_id, ended time
- - **Next Commands:** [queued_jobs](#queued_jobs) (for retried jobs), [update_recipe_metrics](#update_recipe_metrics), [update_recipes](#update_recipes) (for failed jobs)
+ - **Next Commands:** [queued_jobs](#queued_jobs) (for retried jobs), [update_recipe_metrics](#update_recipe_metrics), [update_recipe](#update_recipe) (for failed jobs)
  - **Execute:**
    1) Select and lock applicable job models, then select for job related fields
    2) Ignore jobs for which this message is obsolete
    3) Jobs to retry are sent in queued_jobs messages
-   4) Jobs that aren't retried are updated to FAILED status and sent in update_recipes messages
+   4) Jobs that aren't retried are updated to FAILED status and sent in update_recipe messages
    5) Send update_recipe_metrics messages for affected recipes
 
 ## `pending_jobs`
