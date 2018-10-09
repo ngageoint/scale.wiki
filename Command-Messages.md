@@ -63,13 +63,13 @@ _____
 
 ## `completed_jobs`
  - **Inputs:** Up to 100 (job_id, exe_num) pairs, ended time
- - **Next Commands:** [publish_job](#publish_job), [update_recipe_metrics](#update_recipe_metrics), [update_recipes](#update_recipes)
+ - **Next Commands:** [publish_job](#publish_job), [update_recipe_metrics](#update_recipe_metrics), [update_recipe](#update_recipe)
  - **Execute:**
    1) Select and lock applicable job models
    2) Ignore jobs for which this message is obsolete
    3) Update jobs to COMPLETED that are in valid state
    4) Set job output if execution output has been set
-   5) Query all jobs that are both COMPLETED and have output and create update_recipes and publish_job messages for them
+   5) Query all jobs that are both COMPLETED and have output and create update_recipe and publish_job messages for them
    6) Send update_recipe_metrics messages for affected recipes
 
 ## `create_batch_recipes`
