@@ -54,7 +54,7 @@ _____
 
 ## `cancel_jobs_bulk`
  - **Inputs:** Filter fields for started time, ended time, error categories, error IDs, job IDs, job type IDs, and status, current job ID field to track progress filtering across all jobs
- - **Next Commands:** [update_recipe_metrics](#update_recipe_metrics), [update_recipes](#update_recipes)
+ - **Next Commands:** [cancel_jobs_bulk](#cancel_jobs_bulk), [cancel_jobs](#cancel_jobs)
  - **Execute:**
    1) Select up to a max batch size of job models that fit the filter criteria
    2) Compile list of job models that can be canceled
