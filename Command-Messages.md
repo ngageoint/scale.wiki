@@ -246,6 +246,7 @@ _____
       2) ScaleFile
 
 ## `reprocess_recipes`
+ - **NOTE: This message is deprecated. Please use [create_recipes](#create_recipes) instead**
  - **Inputs:** Up to 100 root recipe IDs, new recipe type revision ID, event ID, all_jobs boolean, job names, optional batch ID
  - **Next Commands:** [process_recipe_input](#process_recipe_input), [cancel_jobs](#cancel_jobs), [unpublish_jobs](#unpublish_jobs)
  - **Execute:**
