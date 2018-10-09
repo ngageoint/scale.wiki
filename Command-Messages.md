@@ -44,13 +44,13 @@ _____
    
 ## `cancel_jobs`
  - **Inputs:** Up to 100 job IDs, cancel time
- - **Next Commands:** [update_recipe_metrics](#update_recipe_metrics), [update_recipes](#update_recipes)
+ - **Next Commands:** [update_recipe_metrics](#update_recipe_metrics), [update_recipe](#update_recipe)
  - **Execute:**
    1) Select and lock applicable job models
    2) Update applicable jobs to CANCELED status
    3) Mark applicable queue models as canceled
    4) Send update_recipe_metrics messages for affected recipes
-   5) Send update_recipes messages to update dependent jobs that should now be BLOCKED
+   5) Send update_recipe messages to update dependent jobs that should now be BLOCKED
 
 ## `cancel_jobs_bulk`
  - **Inputs:** Filter fields for started time, ended time, error categories, error IDs, job IDs, job type IDs, and status, current job ID field to track progress filtering across all jobs
