@@ -318,11 +318,11 @@ _____
 
 ## `uncancel_jobs`
  - **Inputs:** Up to 1000 job IDs, uncancel time
- - **Next Commands:** [update_recipe_metrics](#update_recipe_metrics), [update_recipes](#update_recipes)
+ - **Next Commands:** [update_recipe_metrics](#update_recipe_metrics), [update_recipe](#update_recipe)
  - **Execute:**
    1) Select and lock applicable job models
    2) Update applicable jobs to PENDING status
-   3) Send update_recipes messages for all job IDs
+   3) Send update_recipe messages for all job IDs
    4) Send update_recipe_metrics messages for affected recipes
 
 ## `unpublish_jobs`
