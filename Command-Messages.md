@@ -341,11 +341,12 @@ _____
 
 ## `update_recipe_metrics`
  - **Inputs:** Up to 100 recipe IDs
- - **Next Commands:** [update_recipe_metrics](#update_recipe_metrics), [update_batch_metrics](#update_batch_metrics)
+ - **Next Commands:** [update_recipe](#update_recipe), [update_recipe_metrics](#update_recipe_metrics), [update_batch_metrics](#update_batch_metrics)
  - **Execute:**
    1) Update the job and sub-recipe count metrics in the given recipe models
    2) Send update_recipe_metrics messages for recipes that contain this message's recipes
-   3) Send update_batch_metrics messages for batches associated with any top-level (not a sub-recipe) recipe updated by this message
+   3) Send update_recipe messages for root recipes that contain this message's recipes
+   4) Send update_batch_metrics messages for batches associated with any top-level (not a sub-recipe) recipe updated by this message
 
 ## `update_recipe`
  - **Inputs:** Root recipe ID, forced nodes (optional)
