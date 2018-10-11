@@ -74,11 +74,11 @@ _____
 
 ## `create_batch_recipes`
  - **Inputs:** Batch ID, flag to indicate if previous batch recipes are done, current recipe ID field to track progress re-processing previous batch recipes
- - **Next Commands:** [create_batch_recipes](#create_batch_recipes), [reprocess_recipes](#reprocess_recipes)
+ - **Next Commands:** [create_batch_recipes](#create_batch_recipes), [create_recipes](#create_recipes)
  - **Execute:**
    1) Retrieve batch
    2) If this batch is re-processing a previous batch, select up to a max size of recipes from the previous batch (recipes < the current recipe ID tracker)
-   3) Send new reprocess_recipes messages for the previous batch recipes
+   3) Send create_recipes messages to re-process the previous batch recipes
    4) If not finished with previous batch, send new create_batch_recipes message with current recipe ID set to lowest recipe retrieved so progress is made through the previous batch recipes
 
 ## `create_job_exe_end`
