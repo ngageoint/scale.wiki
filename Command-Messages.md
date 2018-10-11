@@ -165,7 +165,7 @@ _____
 
 ## `process_recipe_input`
  - **Inputs:** Recipe ID, forced nodes (optional)
- - **Next Commands:** [update_recipes](#update_recipes)
+ - **Next Commands:** [update_recipe](#update_recipe)
  - **Execute:**
    1) Query for recipe model with related recipe_type_rev, recipe and recipe__recipe_type_rev models
    2) If recipe is a sub-recipe and does not have input data yet:
@@ -175,7 +175,7 @@ _____
       1) Lock recipe model
       2) Bulk create recipe input file models
       3) Update recipe input meta-data fields (input_file_size, source_started, etc)
-   4) Send update_recipes message for recipe
+   4) Send update_recipe message for recipe
 
 ## `publish_job`
  - **Inputs:** Job ID
