@@ -142,12 +142,12 @@ A valid parse trigger rule configuration is a JSON document with the following s
 > **Required:** No <hr>
 > Contains other fields that specify the conditions under which this parse rule is triggered. If not provided, the rule is triggered by **EVERY** source file parse.
 
-  - ### **`media_type`**
+- ### **`media_type`**
     > **Type:** String <br>
     > **Required:** No <hr>
     > Defines a media type. A parsed file must have the identical media type defined here in order to trigger this rule. If not provided, the field defaults to `“”` and all file media types are accepted by the rule.
 
-  - ### **`data_types`**
+- ### **`data_types`**
     > **Type:** JSON Array <br>
     > **Required:** No <hr>
     > A list of data type strings. A parsed file must have all of the data types that are listed here tagged to the file in order to trigger this rule. If not provided, the field defaults to `[]` and no data types are required.
@@ -157,12 +157,12 @@ A valid parse trigger rule configuration is a JSON document with the following s
 > **Required:** Yes <hr>
 > Contains other fields that specify the details for creating the job/recipe linked to this trigger rule.
 
-  - ### **`input_data_name`**
+- ### **`input_data_name`**
     > **Type:** String <br>
     > **Required:** Yes <hr>
     > Specifies the input parameter name of the triggered job/recipe that the parsed file should be passed to when the job/recipe is created and placed on the queue.
 
-  - ### **`workspace_name`**
+- ### **`workspace_name`**
     > **Type:** String <br>
     > **Required:** Yes <hr>
     > Contains the unique system name of the workspace that should store the products created by the triggered job/recipe.
