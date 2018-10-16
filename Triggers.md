@@ -49,37 +49,37 @@ A valid ingest trigger rule configuration is a JSON document with the following 
 }
 ```
 
-### `version`
+### **`version`**
 > **Type:** JSON String <br>
 > **Required:** No <hr>
 > Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your ingest trigger rule configuration.
 
-### `condition`
+### **`condition`**
 > **Type:** JSON object <br>
 > **Required:** No <hr>
 > Contains other fields that specify the conditions under which this ingest rule is triggered. If not provided, the rule is triggered by **EVERY** source file ingest.
 
-  - ### `media_type`
+  - ### **`media_type`**
     > **Type:** String <br>
     > **Required:** No <hr>
     > Defines a media type. An ingested file must have the identical media type defined here in order to trigger this rule. If not provided, the field defaults to `“”` and all file media types are accepted by the rule.
 
-  - ### `data_types`
+  - ### **`data_types`**
     > **Type:** JSON Array <br>
     > **Required:** No <hr>
     > A list of data type strings. An ingested file must have all of the data types that are listed here tagged to the file in order to trigger this rule. If not provided, the field defaults to `[]` and no data types are required.
 
-### `data`
+### **`data`**
 > **Type:** JSON object <br>
 > **Required:** Yes <hr>
 > Contains other fields that specify the details for creating the job/recipe linked to this trigger rule.
 
-  * ### `input_data_name`
+  - ### **`input_data_name`**
     > **Type:** String <br>
     > **Required:** Yes <hr>
     > Specifies the input parameter name of the triggered job/recipe that the ingested file should be passed to when the job/recipe is created and placed on the queue.
 
-  * ### `workspace_name`
+  - ### **`workspace_name`**
     > **Type:** String <br>
     > **Required:** Yes <hr>
     > Contains the unique system name of the workspace that should store the products created by the triggered job/recipe.
@@ -132,47 +132,40 @@ A valid parse trigger rule configuration is a JSON document with the following s
 }
 ```
 
-### `version`
-| JSON string | Optional |
-|-------------|----------|
+### **`version`**
+> **Type:** JSON String <br>
+> **Required:** No <hr>
+> Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your parse trigger rule configuration.
 
-Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your parse trigger rule configuration.
+### **`condition`**
+> **Type:** JSON object <br>
+> **Required:** No <hr>
+> Contains other fields that specify the conditions under which this parse rule is triggered. If not provided, the rule is triggered by **EVERY** source file parse.
 
-### `condition`
-| JSON object | Optional |
-|-------------|----------|
+  - ### **`media_type`**
+    > **Type:** String <br>
+    > **Required:** No <hr>
+    > Defines a media type. A parsed file must have the identical media type defined here in order to trigger this rule. If not provided, the field defaults to `“”` and all file media types are accepted by the rule.
 
-Contains other fields that specify the conditions under which this parse rule is triggered. If not provided, the rule is triggered by **EVERY** source file parse.
+  - ### **`data_types`**
+    > **Type:** JSON Array <br>
+    > **Required:** No <hr>
+    > A list of data type strings. A parsed file must have all of the data types that are listed here tagged to the file in order to trigger this rule. If not provided, the field defaults to `[]` and no data types are required.
 
-  * ### `media_type`
-    | JSON string | Optional |
-    |-------------|----------|
+### **`data`**
+> **Type:** JSON object <br>
+> **Required:** Yes <hr>
+> Contains other fields that specify the details for creating the job/recipe linked to this trigger rule.
 
-    Defines a media type. A parsed file must have the identical media type defined here in order to trigger this rule. If not provided, the field defaults to `“”` and all file media types are accepted by the rule.
+  - ### **`input_data_name`**
+    > **Type:** String <br>
+    > **Required:** Yes <hr>
+    > Specifies the input parameter name of the triggered job/recipe that the parsed file should be passed to when the job/recipe is created and placed on the queue.
 
-  * ### `data_types`
-    | JSON array | Optional |
-    |------------|----------|
-
-    A list of data type strings. A parsed file must have all of the data types that are listed here tagged to the file in order to trigger this rule. If not provided, the field defaults to `[]` and no data types are required.
-
-### `data`
-| JSON object | Required |
-|-------------|----------|
-
-Contains other fields that specify the details for creating the job/recipe linked to this trigger rule.
-
-  * ### `input_data_name`
-    | JSON string | Required |
-    |-------------|----------|
-
-    Specifies the input parameter name of the triggered job/recipe that the parsed file should be passed to when the job/recipe is created and placed on the queue.
-
-  * ### `workspace_name`
-    | JSON string | Required |
-    |-------------|----------|
-
-    Contains the unique system name of the workspace that should store the products created by the triggered job/recipe.
+  - ### **`workspace_name`**
+    > **Type:** String <br>
+    > **Required:** Yes <hr>
+    > Contains the unique system name of the workspace that should store the products created by the triggered job/recipe.
 
 
 ## Clock Triggers
@@ -206,24 +199,18 @@ A valid clock trigger rule configuration is a JSON document with the following s
 }
 ```
 
-### `version`
-| JSON string | Optional |
-|-------------|----------|
+### **`version`**
+> **Type:** JSON String <br>
+> **Required:** No <hr>
+> Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your clock trigger rule configuration.
 
-Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your clock trigger rule configuration.
+### **`event_type`**
+> **Type:** String <br>
+> **Required:** Yes <hr>
+> Determines the trigger event associated with the rule. When the clock process checks to see if a rule needs to be triggered it will query for associated events using this type. If the clock determines that the rule does in fact need to trigger, then this type is used to create the new event that is passed to the clock processor function to do the actual work.
 
-### `event_type`
-| JSON string | Required |
-|-------------|----------|
-
-Determines the trigger event associated with the rule. When the clock process checks to see if a rule needs to be triggered it will query for associated events using this type. If the clock determines that the rule does in fact need to trigger, then this type is used to create the new event that is passed to the clock processor function to do the actual work.
-
-### `schedule`
-| JSON string | Required |
-|-------------|----------|
-
-| Notes| |
-|------|-|
-| **Limitation** | The current Scale clock implementation does not support the optional days portion of the [ISO-8601 period standard](https://en.wikipedia.org/wiki/ISO_8601#Durations) and the smallest time slice that it can execute is once every minute. |
-
-Specifies how often the rule should be triggered. The value must follow the [ISO-8601 period format](https://en.wikipedia.org/wiki/ISO_8601#Durations), which takes the form of hours, minutes, and seconds to trigger an event. It is important to note that the scheduler interprets the period relative to the start of each day, rather than relative to its last triggered event. That way if a schedule is defined for every hour and one of the executions falls behind by a few minutes, the next event will still attempt to trigger as close to the hour as possible. For example, if we request execution every hour using `PT1H0M0S` and the last event actually runs at `11:07AM`, then the next execution will be attempted at `12:00PM` even though that is not a full hour later.
+### **`schedule`**
+> **Type:** String <br>
+> **Required:** Yes <br>
+> **Limitation:** The current Scale clock implementation does not support the optional days portion of the [ISO-8601 period standard](https://en.wikipedia.org/wiki/ISO_8601#Durations) and the smallest time slice that it can execute is once every minute. <hr>
+> Specifies how often the rule should be triggered. The value must follow the [ISO-8601 period format](https://en.wikipedia.org/wiki/ISO_8601#Durations), which takes the form of hours, minutes, and seconds to trigger an event. It is important to note that the scheduler interprets the period relative to the start of each day, rather than relative to its last triggered event. That way if a schedule is defined for every hour and one of the executions falls behind by a few minutes, the next event will still attempt to trigger as close to the hour as possible. For example, if we request execution every hour using `PT1H0M0S` and the last event actually runs at `11:07AM`, then the next execution will be attempted at `12:00PM` even though that is not a full hour later.
