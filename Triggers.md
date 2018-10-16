@@ -50,45 +50,39 @@ A valid ingest trigger rule configuration is a JSON document with the following 
 ```
 
 ### **`version`**
- - `type: JSON object`
- - `required: No`
-
-Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your ingest trigger rule configuration.
+> **Type:** JSON String <br>
+> **Required:** No <hr>
+> Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your ingest trigger rule configuration.
 
 ### **`condition`**
- - **Type:** JSON object, **Required:** No
-
-Contains other fields that specify the conditions under which this ingest rule is triggered. If not provided, the rule is triggered by **EVERY** source file ingest.
+> **Type:** JSON object <br>
+> **Required:** No <hr>
+> Contains other fields that specify the conditions under which this ingest rule is triggered. If not provided, the rule is triggered by **EVERY** source file ingest.
 
   * ### `media_type`
-    - `type: JSON string`
-    - `required: No`
-
-    Defines a media type. An ingested file must have the identical media type defined here in order to trigger this rule. If not provided, the field defaults to `“”` and all file media types are accepted by the rule.
+    > **Type:** String <br>
+    > **Required:** No <hr>
+    > Defines a media type. An ingested file must have the identical media type defined here in order to trigger this rule. If not provided, the field defaults to `“”` and all file media types are accepted by the rule.
 
   * ### `data_types`
-    - `type: JSON array`
-    - `required: No`
-
-    A list of data type strings. An ingested file must have all of the data types that are listed here tagged to the file in order to trigger this rule. If not provided, the field defaults to `[]` and no data types are required.
+    > **Type:** JSON Array <br>
+    > **Required:** No <hr>
+    > A list of data type strings. An ingested file must have all of the data types that are listed here tagged to the file in order to trigger this rule. If not provided, the field defaults to `[]` and no data types are required.
 
 ### `data`
- - `type: JSON object`
- - `required: Yes`
-
-Contains other fields that specify the details for creating the job/recipe linked to this trigger rule.
+> **Type:** JSON object <br>
+> **Required:** Yes <hr>
+> Contains other fields that specify the details for creating the job/recipe linked to this trigger rule.
 
   * ### `input_data_name`
-    - `type: JSON string`
-    - `required: Yes`
-
-    Specifies the input parameter name of the triggered job/recipe that the ingested file should be passed to when the job/recipe is created and placed on the queue.
+    > **Type:** String <br>
+    > **Required:** Yes <hr>
+    > Specifies the input parameter name of the triggered job/recipe that the ingested file should be passed to when the job/recipe is created and placed on the queue.
 
   * ### `workspace_name`
-    - `type: JSON string`
-    - `required: Yes`
-
-    Contains the unique system name of the workspace that should store the products created by the triggered job/recipe.
+    > **Type:** String <br>
+    > **Required:** Yes <hr>
+    > Contains the unique system name of the workspace that should store the products created by the triggered job/recipe.
 
 
 ## Parse Triggers
