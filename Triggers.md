@@ -58,6 +58,7 @@ A valid ingest trigger rule configuration is a JSON document with the following 
 > **Type:** JSON object <br>
 > **Required:** No <hr>
 > Contains other fields that specify the conditions under which this ingest rule is triggered. If not provided, the rule is triggered by **EVERY** source file ingest.
+
 - 
   - ### **`media_type`**
     > **Type:** String <br>
