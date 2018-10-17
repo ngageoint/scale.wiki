@@ -50,40 +50,47 @@ A valid ingest trigger rule configuration is a JSON document with the following 
 ```
 
 ### **`version`**
+
 > **Type:** JSON String <br>
 > **Required:** No <hr>
 > Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your ingest trigger rule configuration.
 
 ### **`condition`**
+
 > **Type:** JSON object <br>
 > **Required:** No <hr>
 > Contains other fields that specify the conditions under which this ingest rule is triggered. If not provided, the rule is triggered by **EVERY** source file ingest.
 
 
   - ### **`media_type`**
+    
     > **Type:** String <br>
     > **Required:** No <hr>
     > Defines a media type. An ingested file must have the identical media type defined here in order to trigger this rule. If not provided, the field defaults to `“”` and all file media types are accepted by the rule.
 
 
   - ### **`data_types`**
+    
     > **Type:** JSON Array <br>
     > **Required:** No <hr>
     > A list of data type strings. An ingested file must have all of the data types that are listed here tagged to the file in order to trigger this rule. If not provided, the field defaults to `[]` and no data types are required.
 
 ### **`data`**
+
 > **Type:** JSON object <br>
 > **Required:** Yes <hr>
 > Contains other fields that specify the details for creating the job/recipe linked to this trigger rule.
 
 
   - ### **`input_data_name`**
+    
     > **Type:** String <br>
     > **Required:** Yes <hr>
     > Specifies the input parameter name of the triggered job/recipe that the ingested file should be passed to when the job/recipe is created and placed on the queue.
 
 
   - ### **`workspace_name`**
+    
     > **Type:** String <br>
     > **Required:** Yes <hr>
     > Contains the unique system name of the workspace that should store the products created by the triggered job/recipe.
@@ -137,40 +144,47 @@ A valid parse trigger rule configuration is a JSON document with the following s
 ```
 
 ### **`version`**
+
 > **Type:** JSON String <br>
 > **Required:** No <hr>
 > Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your parse trigger rule configuration.
 
 ### **`condition`**
+
 > **Type:** JSON object <br>
 > **Required:** No <hr>
 > Contains other fields that specify the conditions under which this parse rule is triggered. If not provided, the rule is triggered by **EVERY** source file parse.
 
 
   - ### **`media_type`**
+    
     > **Type:** String <br>
     > **Required:** No <hr>
     > Defines a media type. A parsed file must have the identical media type defined here in order to trigger this rule. If not provided, the field defaults to `“”` and all file media types are accepted by the rule.
 
 
   - ### **`data_types`**
+    
     > **Type:** JSON Array <br>
     > **Required:** No <hr>
     > A list of data type strings. A parsed file must have all of the data types that are listed here tagged to the file in order to trigger this rule. If not provided, the field defaults to `[]` and no data types are required.
 
 ### **`data`**
+
 > **Type:** JSON object <br>
 > **Required:** Yes <hr>
 > Contains other fields that specify the details for creating the job/recipe linked to this trigger rule.
 
 
   - ### **`input_data_name`**
+    
     > **Type:** String <br>
     > **Required:** Yes <hr>
     > Specifies the input parameter name of the triggered job/recipe that the parsed file should be passed to when the job/recipe is created and placed on the queue.
 
 
   - ### **`workspace_name`**
+    
     > **Type:** String <br>
     > **Required:** Yes <hr>
     > Contains the unique system name of the workspace that should store the products created by the triggered job/recipe.
@@ -213,11 +227,13 @@ A valid clock trigger rule configuration is a JSON document with the following s
 > Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your clock trigger rule configuration.
 
 ### **`event_type`**
+
 > **Type:** String <br>
 > **Required:** Yes <hr>
 > Determines the trigger event associated with the rule. When the clock process checks to see if a rule needs to be triggered it will query for associated events using this type. If the clock determines that the rule does in fact need to trigger, then this type is used to create the new event that is passed to the clock processor function to do the actual work.
 
 ### **`schedule`**
+
 > **Type:** String <br>
 > **Required:** Yes <br>
 > **Limitation:** The current Scale clock implementation does not support the optional days portion of the [ISO-8601 period standard](https://en.wikipedia.org/wiki/ISO_8601#Durations) and the smallest time slice that it can execute is once every minute. <hr>
