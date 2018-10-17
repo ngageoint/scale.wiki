@@ -69,13 +69,13 @@ A valid Strike configuration is a JSON document with the following structure:
   > **Required:** Yes <hr>
   > Defines a regular expression to check against the names of new files in the monitored workspace. When a new file appears in the workspace, the file’s name is checked against each expression in order of the `files_to_ingest` array. If an expression matches the new file name in the workspace, that file is ingested according to the other fields in the JSON object and all subsequent rules in the list are ignored (first rule matched is applied).
 
-### **`data_types`** 
+* ### **`data_types`** 
   
   > **Type:** JSON Array <br>
   > **Required:** No <hr>
   > A list of strings. Any file that matches the corresponding file name regular expression will have these data type strings “tagged” with the file. If not provided, data_types defaults to `[]`.
 
-### **`new_workspace`**
+* ### **`new_workspace`**
   
   > **Type:** String <br>
   > **Required:** No <hr>
