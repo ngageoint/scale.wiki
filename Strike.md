@@ -130,14 +130,12 @@ The directory watching monitor requires one additional field in its configuratio
 The S3 monitor polls an AWS SQS queue for object creation notifications that describe new source data files available in an AWS S3 bucket (so this monitor only works with an S3 workspace). After the monitor finds a new file in the S3 bucket, it applies the file against the configured Strike rules.
 
 
-??? danger **Security** 
+??? danger 'Security'
     A dedicated IAM account should be used rather than the root AWS account to limit the risk of damage if a leak were to occur and similarly the IAM account should be given the minimum possible permissions needed to work with the bucket. The access tokens should also be changed periodically to further protect against leaks.
 
 
-??? danger **Security**
+??? danger 'Security'
     While this broker is in the experimental phase, the access keys are currently stored in plain text within the Scale database and exposed via the REST interface. A future version will maintain these values using a more appropriate encrypted store service.
-??? success
-        Content.
 
 
 **Example S3 monitor configuration:**
