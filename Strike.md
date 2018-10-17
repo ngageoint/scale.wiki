@@ -28,63 +28,64 @@ A valid Strike configuration is a JSON document with the following structure:
 }
 ```
 
-### `version`
-| JSON string | Optional |
-|-------------|----------|
+### **`version`**
 
-Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your strike configuration.
+> **Type:** JSON String <br>
+> **Required:** No <hr>
+> Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your strike configuration.
 
-### `workspace`
-| JSON string | Required |
-|-------------|----------|
+### **`workspace`**
 
-Specifies the name of the workspace that is being monitored. The type of the workspace (its broker type) will determine which types of monitor can be used.
+> **Type:** String <br>
+> **Required:** Yes <hr>
+> Specifies the name of the workspace that is being monitored. The type of the workspace (its broker type) will determine which types of monitor can be used.
 
-### `monitor`
-| JSON object | Required |
-|-------------|----------|
+### **`monitor`**
 
-Specifies the type and configuration of the monitor that will watch `workspace` for new files.
+> **Type:** JSON Object <br>
+> **Required:** Yes <hr>
+> Specifies the type and configuration of the monitor that will watch `workspace` for new files.
 
-* ### `type` 
-  | JSON string | Required |
-  |-------------|----------|
-
-  Specifies the type of the monitor to use. The other fields that configure the monitor are based upon the `type` of the monitor in the type field. Certain monitor types may only be used on workspaces with corresponding broker types. The valid `monitor types` are:
-    * **[dir-watcher](#directory-watching-monitor)** - A `dir-watcher` monitor watches a file directory for incoming files. This monitor may only be used with a `host` workspace.
-    * **[s3](#s3-monitor)** - An `s3` monitor utilizes an Amazon Web Services (AWS) Simple Queue Service (SQS) to receive AWS S3 file notification events. This monitor may only be used with an `s3` workspace.
+* ### **`type`** 
   
-  Additional `monitor` fields may be required depending on the `type` of monitor selected. See below for more information on each monitor type.
+  > **Type:** JSON String <br>
+  > **Required:** No <hr>
+  > Specifies the type of the monitor to use. The other fields that configure the monitor are based upon the `type` of the monitor in the type field. Certain monitor types may only be used on workspaces with corresponding broker types. The valid `monitor types` are:
+  
+  >  * **[dir-watcher](#directory-watching-monitor)** - A `dir-watcher` monitor watches a file directory for incoming files. This monitor may only be used with a `host` workspace.
+  >  * **[s3](#s3-monitor)** - An `s3` monitor utilizes an Amazon Web Services (AWS) Simple Queue Service (SQS) to receive AWS S3 file notification events. This monitor may only be used with an `s3` workspace.
+  
+  > Additional `monitor` fields may be required depending on the `type` of monitor selected. See below for more information on each monitor type.
 
-### `files_to_ingest`
-| JSON array | Required |
-|------------|----------|
+### **`files_to_ingest`**
 
-A list of JSON objects that define the rules for how to handle files that appear in the monitored workspace. The array must contain at least one item. Each JSON object has the following fields:
+> **Type:** JSON Array <br>
+> **Required:** Yes <hr>
+> A list of JSON objects that define the rules for how to handle files that appear in the monitored workspace. The array must contain at least one item. Each JSON object has the following fields:
 
-* ### `filename_regex` 
-  | JSON string | Required |
-  |-------------|----------|
+* ### **`filename_regex`** 
+  
+  > **Type:** String <br>
+  > **Required:** Yes <hr>
+  > Defines a regular expression to check against the names of new files in the monitored workspace. When a new file appears in the workspace, the file’s name is checked against each expression in order of the `files_to_ingest` array. If an expression matches the new file name in the workspace, that file is ingested according to the other fields in the JSON object and all subsequent rules in the list are ignored (first rule matched is applied).
 
-  Defines a regular expression to check against the names of new files in the monitored workspace. When a new file appears in the workspace, the file’s name is checked against each expression in order of the `files_to_ingest` array. If an expression matches the new file name in the workspace, that file is ingested according to the other fields in the JSON object and all subsequent rules in the list are ignored (first rule matched is applied).
+* ### **`data_types`** 
+  
+  > **Type:** JSON Array <br>
+  > **Required:** No <hr>
+  > A list of strings. Any file that matches the corresponding file name regular expression will have these data type strings “tagged” with the file. If not provided, data_types defaults to `[]`.
 
-* ### `data_types` 
-  | JSON array | Optional |
-  |------------|----------|
+* ### **`new_workspace`**
+  
+  > **Type:** String <br>
+  > **Required:** No <hr>
+  > Specifies the name of a new workspace to which the file should be copied. This allows the ingest process to move files to a different workspace after they appear in the monitored workspace.
 
-  A list of strings. Any file that matches the corresponding file name regular expression will have these data type strings “tagged” with the file. If not provided, data_types defaults to `[]`.
-
-* ### `new_workspace` 
-  | JSON string | Optional |
-  |-------------|----------|
-
-  Specifies the name of a new workspace to which the file should be copied. This allows the ingest process to move files to a different workspace after they appear in the monitored workspace.
-
-* ### `new_file_path` 
-  | JSON string | Optional |
-  |-------------|----------|
-
-  Specifies a new relative path for storing new files. If `new_workspace` is also specified, the file is moved to the new workspace at this new path location (instead of using the current path the new file originally came in on). If `new_workspace` is not specified, the file is moved to this new path location within the original monitored workspace. In either of these cases, three additional and dynamically named directories, for the current year, month, and day, will be appended to the `new_file_path` value automatically by the Scale system (i.e. `workspace_path/YYYY/MM/DD`).
+* ### **`new_file_path`** 
+  
+  > **Type:** String <br>
+  > **Required:** No <hr>
+  > Specifies a new relative path for storing new files. If `new_workspace` is also specified, the file is moved to the new workspace at this new path location (instead of using the current path the new file originally came in on). If `new_workspace` is not specified, the file is moved to this new path location within the original monitored workspace. In either of these cases, three additional and dynamically named directories, for the current year, month, and day, will be appended to the `new_file_path` value automatically by the Scale system (i.e. `workspace_path/YYYY/MM/DD`).
 
 
 ## Directory Watching Monitor
@@ -117,11 +118,11 @@ The directory watching monitor uses a workspace that mounts a host directory int
 
 The directory watching monitor requires one additional field in its configuration:
 
-### `transfer_suffix`
-| JSON string | Required |
-|-------------|----------|
+### **`transfer_suffix`**
 
-Defines a suffix that is used on the file names (by the system or process that is transferring files into the directory) to indicate that the files are still transferring and have not yet finished being copied into the monitored directory.
+> **Type:** String <br>
+> **Required:** Yes <hr>
+> Defines a suffix that is used on the file names (by the system or process that is transferring files into the directory) to indicate that the files are still transferring and have not yet finished being copied into the monitored directory.
 
 
 ## S3 Monitor *(experimental)*
@@ -165,32 +166,32 @@ The S3 monitor polls an AWS SQS queue for object creation notifications that des
 
 The S3 monitor has the following additional fields in its configuration:
 
-### `sqs_name`
-| JSON string | Required |
-|-------------|----------|
+### **`sqs_name`**
 
-Defines the name of the SQS queue that should be polled for object creation notifications that describe new files in the S3 bucket.
+> **Type:** String <br>
+> **Required:** Yes <hr>
+> Defines the name of the SQS queue that should be polled for object creation notifications that describe new files in the S3 bucket.
 
-### `credentials`
-| JSON object | Optional |
-|-------------|----------|
+### **`credentials`**
 
-Provides the necessary information to access the bucket. This attribute should be omitted when using IAM role-based security. If it is included for key-based security, then both sub-attributes must be included. An IAM account should be created and granted the appropriate permissions to the bucket before attempting to use it here.
+> **Type:** JSON Object <br>
+> **Required:** No <hr>
+> Provides the necessary information to access the bucket. This attribute should be omitted when using IAM role-based security. If it is included for key-based security, then both sub-attributes must be included. An IAM account should be created and granted the appropriate permissions to the bucket before attempting to use it here.
 
-  * ### `access_key_id`
-    | JSON string | Optional |
-    |-------------|----------|
+  * ### **`access_key_id`**
+    
+    > **Type:** String <br>
+    > **Required:** No <hr>
+    > A Unique identifier for the user account in IAM that will be used as a proxy for read and write operations within Scale.
 
-    A Unique identifier for the user account in IAM that will be used as a proxy for read and write operations within Scale.
+  * ### **`secret_access_key`**
+    
+    > **Type:** String <br>
+    > **Required:** No <hr>
+    > A generated token that the system can use to prove it should be able to make requests on behalf of the associated IAM account without requiring the actual password used by that account.
 
-  * ### `secret_access_key`
-    | JSON string | Optional |
-    |-------------|----------|
+### **`region_name`**
 
-    A generated token that the system can use to prove it should be able to make requests on behalf of the associated IAM account without requiring the actual password used by that account.
-
-### `region_name`
-| JSON string | Optional |
-|-------------|----------|
-
-Specifies the AWS region where the SQS Queue is located. This is not always required, as environment variables or configuration files could set the default region, but it is a highly recommended setting for explicitly indicating the SQS region.
+> **Type:** String <br>
+> **Required:** No <hr>
+> Specifies the AWS region where the SQS Queue is located. This is not always required, as environment variables or configuration files could set the default region, but it is a highly recommended setting for explicitly indicating the SQS region.
