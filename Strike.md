@@ -34,11 +34,11 @@ A valid Strike configuration is a JSON document with the following structure:
 > **Required:** No <hr>
 > Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your strike configuration.
 
-### **`workspace`**
+* ### **`workspace`**
 
-> **Type:** String <br>
-> **Required:** Yes <hr>
-> Specifies the name of the workspace that is being monitored. The type of the workspace (its broker type) will determine which types of monitor can be used.
+  > **Type:** String <br>
+  > **Required:** Yes <hr>
+  > Specifies the name of the workspace that is being monitored. The type of the workspace (its broker type) will determine which types of monitor can be used.
 
 ### **`monitor`**
 
@@ -48,14 +48,14 @@ A valid Strike configuration is a JSON document with the following structure:
 
   * ### **`type`** 
   
-  > **Type:** JSON String <br>
-  > **Required:** No <hr>
-  > Specifies the type of the monitor to use. The other fields that configure the monitor are based upon the `type` of the monitor in the type field. Certain monitor types may only be used on workspaces with corresponding broker types. The valid `monitor types` are:
+    > **Type:** JSON String <br>
+    > **Required:** No <hr>
+    > Specifies the type of the monitor to use. The other fields that configure the monitor are based upon the `type` of the monitor in the type field. Certain monitor types may only be used on workspaces with corresponding broker types. The valid `monitor types` are:
   
-  >  * **[dir-watcher](#directory-watching-monitor)** - A `dir-watcher` monitor watches a file directory for incoming files. This monitor may only be used with a `host` workspace.
-  >  * **[s3](#s3-monitor)** - An `s3` monitor utilizes an Amazon Web Services (AWS) Simple Queue Service (SQS) to receive AWS S3 file notification events. This monitor may only be used with an `s3` workspace.
+    >  * **[dir-watcher](#directory-watching-monitor)** - A `dir-watcher` monitor watches a file directory for incoming files. This monitor may only be used with a `host` workspace.
+    >  * **[s3](#s3-monitor)** - An `s3` monitor utilizes an Amazon Web Services (AWS) Simple Queue Service (SQS) to receive AWS S3 file notification events. This monitor may only be used with an `s3` workspace.
   
-  > Additional `monitor` fields may be required depending on the `type` of monitor selected. See below for more information on each monitor type.
+    > Additional `monitor` fields may be required depending on the `type` of monitor selected. See below for more information on each monitor type.
 
 ### **`files_to_ingest`**
 
@@ -69,13 +69,13 @@ A valid Strike configuration is a JSON document with the following structure:
   > **Required:** Yes <hr>
   > Defines a regular expression to check against the names of new files in the monitored workspace. When a new file appears in the workspace, the file’s name is checked against each expression in order of the `files_to_ingest` array. If an expression matches the new file name in the workspace, that file is ingested according to the other fields in the JSON object and all subsequent rules in the list are ignored (first rule matched is applied).
 
-* ### **`data_types`** 
+### **`data_types`** 
   
   > **Type:** JSON Array <br>
   > **Required:** No <hr>
   > A list of strings. Any file that matches the corresponding file name regular expression will have these data type strings “tagged” with the file. If not provided, data_types defaults to `[]`.
 
-* ### **`new_workspace`**
+### **`new_workspace`**
   
   > **Type:** String <br>
   > **Required:** No <hr>
