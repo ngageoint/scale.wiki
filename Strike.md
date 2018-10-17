@@ -46,7 +46,7 @@ A valid Strike configuration is a JSON document with the following structure:
 > **Required:** Yes <hr>
 > Specifies the type and configuration of the monitor that will watch `workspace` for new files.
 
-* ### **`type`** 
+  * ### **`type`** 
   
   > **Type:** JSON String <br>
   > **Required:** No <hr>
