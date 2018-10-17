@@ -14,26 +14,18 @@ The core Scale team uses JetBrains PyCharm or Cloud9 IDE for development. These 
 our preferred choices.
 
 ??? settings "Cloud IDEs"
-
-    [Cloud9](https://c9.io/) and [Codeanywhere](https://codeanywhere.com/) come with built in support for Postgres / PostGIS databases, making development of Scale both
-    portable and quick to start using a hosted cloud environment. Cloud9 requires an AWS account, while
-    Codeanywhere can be used without providing any payment information. Both providers offer a hosted workspace option
-    that are built with Ubuntu containers and our init script will get you up and running quickly. Once your workspace has
-    initialized, open the terminal and enter the following commands to initialize for development:
+    [Cloud9](https://c9.io/) and [Codeanywhere](https://codeanywhere.com/) come with built in support for Postgres / PostGIS databases, making development of Scale both portable and quick to start using a hosted cloud environment. Cloud9 requires an AWS account, while Codeanywhere can be used without providing any payment information. Both providers offer a hosted workspace option that are built with Ubuntu containers and our init script will get you up and running quickly. Once your workspace has initialized, open the terminal and enter the following commands to initialize for development:   
 
     ```bash
     # Change to Python code directory
-    cd scale
-
+    cd scale   
     # Initialize database and install Scale Python packages.
     sudo sh environment/cloud-init.sh
-    ```
-
-    Virtual environments have not been used for cloud IDE providers as workspaces are already sandboxed eliminating the need
-    to isolate dependencies per project.
+    ```   
+    
+    Virtual environments have not been used for cloud IDE providers as    workspaces are already sandboxed eliminating the need to isolate dependencies per project.
 
 ??? settings "Linux"
-
     Platform specific prerequisites:
     - Root access on CentOS7 / RHEL7 Linux OS
 
@@ -49,12 +41,22 @@ our preferred choices.
     # Activate virtualenv
     source environment/scale/bin/activate
     ```
+
     Going forward, anytime you need to develop Scale, just activate your virtualenv and you're ready:
 
     ```bash
     # Activate virtualenv
     source environment/scale/bin/activate
     ```
+
+    ```bash
+    # Change to Python code directory
+    cd scale   
+    # Initialize database and install Scale Python packages.
+    sudo sh environment/cloud-init.sh
+    ```   
+    
+    Virtual environments have not been used for cloud IDE providers as workspaces are already sandboxed eliminating the need to isolate dependencies per project.
 
 ??? settings "MacOS"
 
@@ -74,6 +76,7 @@ our preferred choices.
     # Activate virtualenv
     source environment/scale/bin/activate
     ```
+    
     Going forward, anytime you need to develop Scale, just activate your virtualenv and you're ready:
 
     ```bash
@@ -84,11 +87,10 @@ our preferred choices.
 ??? settings "Windows (10+ only)"
 
     Platform specific prerequisites:
-    - Python 2.7 installed and included in PATH
-    - Virtualenv installed and included in PATH (Usually installed to `C:\Python27\Scripts\virtualenv.exe`)
-    - OSGeo4W install of GDAL, GEOS and PROJ included in PATH
-    (https://docs.djangoproject.com/en/1.11/ref/contrib/gis/install/#modify-windows-environment)
-    - Docker for Windows 1.17 installed and included in PATH
+      - Python 2.7 installed and included in PATH
+      - Virtualenv installed and included in PATH (Usually installed to `C:\Python27\Scripts\virtualenv.exe`)
+      - OSGeo4W install of GDAL, GEOS and PROJ included in PAT (https://docs.djangoproject.com/en/1.11/ref/contrib/gis/install/#modify-windows-environment)
+      - Docker for Windows 1.17 installed and included in PATH
 
     From a fresh clone of Scale run the following commands to initialize your environment:
 
