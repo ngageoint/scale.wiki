@@ -14,6 +14,7 @@ THe `SCALE_QUEUE_NAME` environment variable is used to modify the default queue 
 ## Amazon SQS
 
 **Using Amazon SQS requires the following prerequisites to use within Scale:**
+
   - Identified region for SQS (us-east-1, us-west-1, etc.)
   - SQS queue created within the above region
   - IAM Policy with full access to above queue
@@ -123,5 +124,6 @@ Using RabbitMQ requires the following prerequisites to use within Scale:
 The above configuration will generate a persistent storage volume (1GiB) and pin RabbitMQ to that node. This will protect you from data loss as long as that node remains in your cluster. Setting up a truly fault tolerant RabbitMQ cluster is outside the scope of this guide.
 
 **To configure Scale to use the RabbitMQ deployed as described above we need to set environment variables as below:**
+
   - `SCALE_BROKER_URL`: `amqp://guest:guest@rabbitmq.marathon.mesos:5672`
   - `SCALE_QUEUE_NAME` can be left unset if the default `scale-command-messages` value is satisfactory.
