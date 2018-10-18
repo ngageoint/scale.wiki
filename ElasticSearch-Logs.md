@@ -12,7 +12,7 @@ Scale stores its logs in an ElasticSearch database. You can perform REST API cal
 
 ### **`scale_order_num`**
 
-> **Type:** Integer
+> **Type:** Integer  <br>
 > A sequence number used to indicate correct log message order when multiple messages share the same `@timestamp` value. To retrieve logs in correct order, you should order first by `@timestamp` *ascending* and then by `scale_order_num` *ascending*.
 
 ### **`scale_task`** 
@@ -22,20 +22,20 @@ Scale stores its logs in an ElasticSearch database. You can perform REST API cal
 
 ### **`scale_job_exe`**
 
-> **Type:** Integer
+> **Type:** Integer <br>
 > The unique cluster ID of the Scale job execution that produced this log message
 
 ### **`scale_job_type`**
 
-> **Type:** Integer
+> **Type:** Integer <br>
 > The unique cluster ID of the Scale job type that produced this log message
 
 ### **`scale_node`**
 
-> **Type:** Integer
+> **Type:** Integer <br>
 > The host name of the Scale node that executed the Scale task
 
 ### **`stream`**
 
-> **Type:** String
+> **Type:** String <br>
 > Indicates which stream produced the log message, either “stdout” or “stderr”
