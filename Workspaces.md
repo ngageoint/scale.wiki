@@ -35,11 +35,13 @@ A valid workspace configuration is a JSON document with the following structure:
 > Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your workspace configuration.
 
 ### **`broker`**
+
 > **Type:** JSON Object <br>
 > **Required:** Yes <hr>
 > Defines the broker that the workspace should use for retrieving and storing files. 
 
   * ### **`type`** 
+    
     > **Type:** String <br>
     > **Required:** Yes <hr>
     > Specifies the type of the broker to use. The other fields that configure the broker are based upon the `type` specified. The valid `broker types` are:
@@ -76,6 +78,7 @@ Example host broker configuration:
 The host broker requires one additional field in its configuration:
 
 ### **`host_path`**
+
 > **Type:** String <br>
 > **Required:** Yes <hr>
 > Specifies the absolute path of the host’s local directory that should be mounted into a job’s container in order to access the workspaces files.
@@ -105,6 +108,7 @@ Example NFS broker configuration:
 The NFS broker requires one additional field in its configuration:
 
 ### `nfs_path`
+
 > **Type:** String <br>
 > **Required:** Yes <hr>
 > Specifies the remote NFS path to use for storing and retrieving the workspace files. It should be in the format `host:/path`.
@@ -140,31 +144,37 @@ Example S3 broker configuration:
 The S3 broker requires the following additional fields in its configuration:
 
 ### `bucket_name`
+
 > **Type:** String <br>
 > **Required:** Yes <hr>
 > Specifies the globally unique name of a storage bucket within S3. The bucket should be created before attempting to use it here.
 
 ### `credentials`
+
 > **Type:** String <br>
 > **Required:** No <hr>
 > Provides the necessary information to access the bucket. This attribute should be omitted when using IAM role-based security. If it is included for key-based security, then both sub-attributes must be included. An IAM account should be created and granted the appropriate permissions to the bucket before attempting to use it here.
 
   * ### **`access_key_id`**
+    
     > **Type:** String <br>
     > **Required:** No <hr>
     > A Unique identifier for the user account in IAM that will be used as a proxy for read and write operations within Scale.
 
   * ### `secret_access_key`
+    
     > **Type:** String <br>
     > **Required:** No <hr>
     > A generated token that the system can use to prove it should be able to make requests on behalf of the associated IAM account without requiring the actual password used by that account.
 
 ### `host_path`
+
 > **Type:** String <br>
 > **Required:** No <hr>
 > Adds S3 workspace support for locally mounted buckets and partial file read-only access. If a FUSE file system (such as s3fs or goofys) mounts the S3 bucket at the `host_path` location on all nodes, an alternative to downloading large files is available to jobs that use only portions of a file. The job interface **must** indicate **partial** equal to `true` for any input files to take advantage of `host_path`. Only read operations are performed using the mount, all write operations will use the S3 REST API.
 
 ### `region_name`
+
 > **Type:** String <br>
 > **Required:** No <hr>
 > Specifies the AWS region where the S3 bucket is located. This is not always required, as environment variables or configuration files could set the default region, but it is a highly recommended setting for explicitly indicating the bucket region.
