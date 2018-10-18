@@ -34,7 +34,7 @@ A valid Strike configuration is a JSON document with the following structure:
 > **Required:** No <hr>
 > Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your strike configuration.
 
-* ### **`workspace`**
+### **`workspace`**
 
   > **Type:** String <br>
   > **Required:** Yes <hr>
@@ -47,8 +47,8 @@ A valid Strike configuration is a JSON document with the following structure:
 > Specifies the type and configuration of the monitor that will watch `workspace` for new files.
 
   * ### **`type`** 
-  
-    > **Type:** JSON String <br>
+
+    > **Type:** String <br>
     > **Required:** No <hr>
     > Specifies the type of the monitor to use. The other fields that configure the monitor are based upon the `type` of the monitor in the type field. Certain monitor types may only be used on workspaces with corresponding broker types. The valid `monitor types` are:
 
@@ -63,29 +63,29 @@ A valid Strike configuration is a JSON document with the following structure:
 > **Required:** Yes <hr>
 > A list of JSON objects that define the rules for how to handle files that appear in the monitored workspace. The array must contain at least one item. Each JSON object has the following fields:
 
-* ### **`filename_regex`** 
-  
-  > **Type:** String <br>
-  > **Required:** Yes <hr>
-  > Defines a regular expression to check against the names of new files in the monitored workspace. When a new file appears in the workspace, the file’s name is checked against each expression in order of the `files_to_ingest` array. If an expression matches the new file name in the workspace, that file is ingested according to the other fields in the JSON object and all subsequent rules in the list are ignored (first rule matched is applied).
+  * ### **`filename_regex`** 
 
-* ### **`data_types`** 
-  
-  > **Type:** JSON Array <br>
-  > **Required:** No <hr>
-  > A list of strings. Any file that matches the corresponding file name regular expression will have these data type strings “tagged” with the file. If not provided, data_types defaults to `[]`.
+    > **Type:** String <br>
+    > **Required:** Yes <hr>
+    > Defines a regular expression to check against the names of new files in the monitored workspace. When a new file appears in the workspace, the file’s name is checked against each expression in order of the `files_to_ingest` array. If an expression matches the new file name in the workspace, that file is ingested according to the other fields in the JSON object and all subsequent rules in the list are ignored (first rule matched is applied).
 
-* ### **`new_workspace`**
-  
-  > **Type:** String <br>
-  > **Required:** No <hr>
-  > Specifies the name of a new workspace to which the file should be copied. This allows the ingest process to move files to a different workspace after they appear in the monitored workspace.
+  * ### **`data_types`** 
 
-* ### **`new_file_path`** 
-  
-  > **Type:** String <br>
-  > **Required:** No <hr>
-  > Specifies a new relative path for storing new files. If `new_workspace` is also specified, the file is moved to the new workspace at this new path location (instead of using the current path the new file originally came in on). If `new_workspace` is not specified, the file is moved to this new path location within the original monitored workspace. In either of these cases, three additional and dynamically named directories, for the current year, month, and day, will be appended to the `new_file_path` value automatically by the Scale system (i.e. `workspace_path/YYYY/MM/DD`).
+    > **Type:** JSON Array <br>
+    > **Required:** No <hr>
+    > A list of strings. Any file that matches the corresponding file name regular expression will have these data type strings “tagged” with the file. If not provided, data_types defaults to `[]`.
+
+  * ### **`new_workspace`**
+
+    > **Type:** String <br>
+    > **Required:** No <hr>
+    > Specifies the name of a new workspace to which the file should be copied. This allows the ingest process to move files to a different workspace after they appear in the monitored workspace.
+
+  * ### **`new_file_path`** 
+
+    > **Type:** String <br>
+    > **Required:** No <hr>
+    > Specifies a new relative path for storing new files. If `new_workspace` is also specified, the file is moved to the new workspace at this new path location (instead of using the current path the new file originally came in on). If `new_workspace` is not specified, the file is moved to this new path location within the original monitored workspace. In either of these cases, three additional and dynamically named directories, for the current year, month, and day, will be appended to the `new_file_path` value automatically by the Scale system (i.e. `workspace_path/YYYY/MM/DD`).
 
 
 ## Directory Watching Monitor
@@ -182,13 +182,13 @@ The S3 monitor has the following additional fields in its configuration:
 > Provides the necessary information to access the bucket. This attribute should be omitted when using IAM role-based security. If it is included for key-based security, then both sub-attributes must be included. An IAM account should be created and granted the appropriate permissions to the bucket before attempting to use it here.
 
   * ### **`access_key_id`**
-    
+
     > **Type:** String <br>
     > **Required:** No <hr>
     > A Unique identifier for the user account in IAM that will be used as a proxy for read and write operations within Scale.
 
   * ### **`secret_access_key`**
-    
+
     > **Type:** String <br>
     > **Required:** No <hr>
     > A generated token that the system can use to prove it should be able to make requests on behalf of the associated IAM account without requiring the actual password used by that account.
