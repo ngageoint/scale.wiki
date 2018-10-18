@@ -51,10 +51,10 @@ A valid Strike configuration is a JSON document with the following structure:
     > **Type:** JSON String <br>
     > **Required:** No <hr>
     > Specifies the type of the monitor to use. The other fields that configure the monitor are based upon the `type` of the monitor in the type field. Certain monitor types may only be used on workspaces with corresponding broker types. The valid `monitor types` are:
-  
+
     >  * **[dir-watcher](#directory-watching-monitor)** - A `dir-watcher` monitor watches a file directory for incoming files. This monitor may only be used with a `host` workspace.
     >  * **[s3](#s3-monitor)** - An `s3` monitor utilizes an Amazon Web Services (AWS) Simple Queue Service (SQS) to receive AWS S3 file notification events. This monitor may only be used with an `s3` workspace.
-  
+
     > Additional `monitor` fields may be required depending on the `type` of monitor selected. See below for more information on each monitor type.
 
 ### **`files_to_ingest`**
