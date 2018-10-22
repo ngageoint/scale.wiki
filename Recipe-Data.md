@@ -28,6 +28,7 @@ The `input_data` value is a list detailing the data to pass to each input in the
 ```javascript
 {
    "version": STRING,
+   "workspace_id": INTEGER,
    "input_data": [
       {
          "name": STRING,
@@ -44,8 +45,62 @@ The `input_data` value is a list detailing the data to pass to each input in the
             INTEGER
          ]
       }
-   ],
-   "workspace_id": INTEGER
+   ]
 }
 ```
 
+### **`version`**
+
+> **Type:** JSON String <br>
+> **Required:** No <hr>
+> Defines the version of the data specification used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`).
+
+### **`workspace_id`**
+
+> **Type:** Integer <br>
+> **Required:** Yes <hr>
+> Required if any of the jobs in the recipe produce any output files. The `workspace_id` value is an integer providing the unique ID of the workspace to use for storing any files produced by the recipe’s jobs.
+
+### **`input_data`**
+
+> **Type:** JSON Array <br>
+> **Required:** No <hr>
+> Defines the actual data the recipe receives for its inputs. If not provided, input_data defaults to an empty list (no input data). For the recipe data to be valid, every required input in the matching recipe definition must have a corresponding entry in this input_data field. The JSON object that represents each input data has the following fields:
+
+  * ### **`name`**
+
+    > **Type:** String <br>
+    > **Required:** Yes <hr>
+    > Gives the name of the input that the data is being provided for. It should match the name of an input in the recipe’s definition. The name of every input in the recipe data must be unique.
+
+> The other fields that describe the data being passed to the input are based upon the type of the input as it is defined in the recipe definition. The valid types from the recipe definition specification are:
+
+  * ### File
+
+    > A `file` input has the following additional field:
+
+    *  ### **`file_id`**
+
+      > **Type:** Integer <br>
+      > **Required:** Yes <hr>
+      > Unique ID of a file in the Scale system that will be passed to the input. The file must meet all of the criteria defined in the recipe definition for the input.
+      
+  * ### Files
+
+    > A `files` input has the following additional field:
+
+    *  ### **`file_ids`**
+
+      > **Type:** JSON Array <br>
+      > **Required:** Yes <hr>
+      > List of unique IDs of the files in the Scale system that will be passed to the input. Each file must meet all of the criteria defined in the recipe definition for the input. A `files` input will accept a *file_id* field instead of a *file_ids* field (the input will be passed a list containing the single file).
+
+  * ### Property
+
+    > A `property` input has the following additional field:
+
+    *  ### **`value`**
+
+      > **Type:** String <br>
+      > **Required:** Yes <hr>
+      > String value that will be passed to the “property” input.
