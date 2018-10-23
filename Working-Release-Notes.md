@@ -28,6 +28,7 @@ The v5 REST API has been deprecated and replaced by the v6 REST API. See the RES
 - The /v5/recipes/{id}/ API has been replaced by a v6 version. The new v6 version has a different response: the "inputs" section is removed, the "data" section is renamed to "input", and the "recipe_type" section will only contain "id", "name", "version", "title", and "description". The /v5/queue/new-recipe/ and /v5/recipes/{id}/reprocess/ APIs are also replaced with new v6 versions with the same changes in the response.
 - The /v5/jobs/, /v5/jobs/{id}/, /v5/queue/new-job/, and /v5/queue/requeue-jobs/ APIs have been replaced with new v6 versions.
 - The v5 sources, products, and import/export REST APIs have been deprecated. There are no v6 versions of these APIs.
+- Deprecated the "reprocess_recipes" message in favor of a create-recipes message ([Issue 1172](https://github.com/ngageoint/scale/issues/1172))
 
 Deprecated
 ==========
@@ -54,10 +55,18 @@ New Features
 - Implemented v6 REST API call to initiate a source file purge ([Issue 1212](https://github.com/ngageoint/scale/issues/1212))
 - Implemented the creation of purge results to detail what was deleted during a source file purge ([Issue 1126](https://github.com/ngageoint/scale/issues/1126))
 - Implemented a new command message that updates a recipe and handles sub-recipes ([Issue 1171](https://github.com/ngageoint/scale/issues/1171))
+- Blocked v5 job type API editing of certain seed manifest properties ([Issue 1334] (https://github.com/ngageoint/scale/issues/1334))
+- Implemented v6 checking for Job Type's workspace in the pre-task ([Issue 1321] (https://github.com/ngageoint/scale/issues/1321))
+- Implemented the copying of job source meta-data fields to products ([Issue 1194](https://github.com/ngageoint/scale/issues/1194))
+- Added additional source meta-data fields to the recipe model ([Issue 1276](https://github.com/ngageoint/scale/issues/1276)]
+- Added additional source meta-data fields to the job type API ([Issue 1354](https://github.com/ngageoint/scale/issues/1354))
+- Added additional source meta-data fields to the v6 recipes REST API ([Issue 1358] (https://github.com/ngageoint/scale/issues/1358))
+- Implemented using the new v6 recipe logic ([Issue 1177](https://github.com/ngageoint/scale/issues/1177))
 
 Enhancements/Updates
 ====================
 - Changed UI filter table to default to a time window of 24 hours ([Issue 1327](https://github.com/ngageoint/scale/issues/1327))
+- Added privileged label to the Job Types list ([Issue 1362](https://github.com/ngageoint/scale/issues/1362))
 
 Bug Fixes
 =========
@@ -67,6 +76,7 @@ Bug Fixes
 - Fixed bug where Seed job types prevented the recipe editor from working ([Issue 1350](https://github.com/ngageoint/scale/issues/1350))
 - Fixed bug where a node reset (during an offline or deprecated state) wasn't resetting all of the node state ([Issue 1347](https://github.com/ngageoint/scale/issues/1347))
 - Fixed a bug where the purge process could delete additional source files ([Issue 1342](https://github.com/ngageoint/scale/issues/1342))
+- Fixed a bug where the v5 Recipe-Type details api fails to convert the Seed job type manifest into a legacy job type interface by accessing a missing field. ([Issue 1374](https://github.com/ngageoint/scale/issues/1374))
 
 Database Migrations
 ===================
