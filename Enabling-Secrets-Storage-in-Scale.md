@@ -14,7 +14,7 @@ If you already have an instance of Vault running, you can skip to [deploying Sca
 Hashicorp has good documentation on installing Vault standalone [here](https://www.vaultproject.io/intro/getting-started/install.html).
 
 ### Running Vault in DC/OS
-[See this Github project for the needed files and a walkthrough.](https://github.com/brndnmtthws/vault-dcos)
+[See this Github project for the needed files and a walk through.](https://github.com/brndnmtthws/vault-dcos)
 
 ### Generate Token 
 [See this documentation on generating a new token for Scale.](https://www.vaultproject.io/docs/auth/token.html#auth-token-create) At this time Scale will need a token with root access. 

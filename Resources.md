@@ -28,7 +28,7 @@ A valid resources document is a JSON document with the following structure:
 
 ### **`version`**
 
-> **Type:** JSON String <br>
+> **Type:** String <br>
 > **Required:** No <hr>
 > Defines the version of the resources specification used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`).
 

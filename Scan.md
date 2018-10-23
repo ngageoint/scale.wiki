@@ -33,7 +33,7 @@ A valid Scan configuration is a JSON document with the following structure:
 
 ### **`version`**
 
-> **Type:** JSON String <br>
+> **Type:** String <br>
 > **Required:** No <hr>
 > Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your Scan configuration.
 
@@ -68,7 +68,7 @@ A valid Scan configuration is a JSON document with the following structure:
 
 ### **`files_to_ingest`**
 
-> **Type:** JSON Array <br>
+> **Type:** Array <br>
 > **Required:** Yes <hr>
 > List of JSON objects that define the rules for how to handle files that appear in the scanned workspace. The array must contain at least one item. Each JSON object has the following fields:
 
@@ -80,7 +80,7 @@ A valid Scan configuration is a JSON document with the following structure:
 
   * ### **`data_types`** 
 
-    > **Type:** JSON Array <br>
+    > **Type:** Array <br>
     > **Required:** No <hr>
     > A list of strings. Any file that matches the corresponding file name regular expression will have these data type strings “tagged” with the file. If not provided, data_types defaults to `[]`.
 

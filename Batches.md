@@ -69,7 +69,7 @@ Consider the following example that is a request to re-process all recipes in th
 
 ### **`version`**
 
-> **Type:** JSON String <br>
+> **Type:** String <br>
 > **Required:** No <hr>
 > Defines the version of the batch specification used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`).
 
@@ -91,7 +91,7 @@ Consider the following example that is a request to re-process all recipes in th
 
       * **`data`**
 
-        > Matches recipes based of the timmestamp of when its input files were collected. 
+        > Matches recipes based of the timestamp of when its input files were collected. 
 
   * ### **`started`**
 
@@ -104,4 +104,63 @@ Consider the following example that is a request to re-process all recipes in th
     > **Type:** String <br>
     > **Required:** No <hr>
     > Defines the maximum value of the date range filter.  The value should follow the `ISO-8601` datetime standard.
-    
+
+### **`job_names`**
+
+> **Type:** Array <br>
+> **Required:** No <hr>
+> Defines specific jobs that will be re-processed as part of the batch recipe. Any job that has changed between the original recipe type revision and the current revision will automatically be included in the batch, however this parameter can be used to include additional jobs that did not have a revision change. If a job is selected to be re-processed, all of its dependent jobs will automatically be re-processed as well.
+
+### **`all_jobs`**
+
+> **Type:** Boolean <br>
+> **Required:** No <hr>
+> Indicates every job in the recipe should be re-processed, regardless of whether the recipe type revision actually changed. This parameter overrides the values included in the `job_names` parameter.
+
+### **`priority`**
+
+> **Type:** Integer <br>
+> **Required:** No <hr>
+> Indicates every job in the recipe should be queued with an override priority instead of the default priority defined by the job type. This option allows for large batches to be executed with a lower priority to avoid impacting real-time processing or to fix products as quickly as possible using a higher priority.
+
+### **`trigger_rule`**
+
+> **Type:** Object | Boolean <br>
+> **Required:** No <hr>
+> Defines rules used to determine whether new recipes should be queued for existing source files that have never been run with the associated recipe type before. Omitting the field indicates old source files will be ignored. Setting the field to `True` is a special case that will cause old source files to be evaluated using the current trigger rule defined by the recipe type. Lastly, a completely custom trigger rule can be included using the nested fields below that will evaluate old source files in the context of this batch. The supported fields are similar to the ingest trigger definition.
+
+  * ### **`condition`**
+
+    > **Type:** JSON Object <br>
+    > **Required:** No <hr>
+    > Contains other fields that specify the conditions under which this rule is triggered. If not provided, the rule is triggered by *EVERY* source file.
+
+      * ### **`media_type`**
+
+        > **Type:** String <br>
+        > **Required:** No <hr>
+        > Defines a media type. A source file must have the identical media type defined here in order to match this trigger rule. If not provided, the field defaults to `“”` and all file media types are accepted by the rule.
+
+      * ### **`data_types`**
+
+        > **Type:** Array <br>
+        > **Required:** No <hr>
+        >  A source file must have all of the data types that are listed here tagged to the file in order to match this trigger rule. If not provided, the field defaults to `[]` and no data types are required.
+
+  * ### **`data`**
+
+    > **Type:** JSON Object <br>
+    > **Required:** Yes <hr>
+    > Contains other fields that specify the details for creating the job/recipe linked to this trigger rule.
+
+      * ### **`input_data_name`**
+
+        > **Type:** String <br>
+        > **Required:** Yes <hr>
+        > Specifies the input parameter name of the triggered job/recipe that the source file should be passed to when the job/recipe is created and placed on the queue.
+
+      * ### **`data_types`**
+
+        > **Type:** String <br>
+        > **Required:** Yes <hr>
+        > Contains the unique system name of the workspace that should store the products created by the triggered job/recipe.

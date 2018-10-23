@@ -24,13 +24,13 @@ The task results JSON document describes the results of all tasks once a job exe
 
 ### **`version`**
 
-> **Type:** JSON String <br>
+> **Type:** String <br>
 > **Required:** No <hr>
 > Defines the version of the configuration specification used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`).
 
 ### **`tasks`**
 
-> **Type:** JSON Array <br>
+> **Type:** Array <br>
 > **Required:** No <hr>
 > Array of objects that describe each task in the execution. Each task object has the following fields:
 

@@ -30,7 +30,7 @@ A valid workspace configuration is a JSON document with the following structure:
 
 ### **`version`**
 
-> **Type:** JSON String <br>
+> **Type:** String <br>
 > **Required:** No <hr>
 > Defines the version of the configuration used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`). It is recommended, though not required, that you include the `version` so that future changes to the specification will still accept your workspace configuration.
 

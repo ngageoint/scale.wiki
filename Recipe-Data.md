@@ -51,7 +51,7 @@ The `input_data` value is a list detailing the data to pass to each input in the
 
 ### **`version`**
 
-> **Type:** JSON String <br>
+> **Type:** String <br>
 > **Required:** No <hr>
 > Defines the version of the data specification used. This allows updates to be made to the specification while maintaining backwards compatibility by allowing Scale to recognize an older `version` and convert it to the current version. The default value, if not included, is the latest `version` (currently `1.0`).
 
@@ -63,9 +63,9 @@ The `input_data` value is a list detailing the data to pass to each input in the
 
 ### **`input_data`**
 
-> **Type:** JSON Array <br>
+> **Type:** Array <br>
 > **Required:** No <hr>
-> Defines the actual data the recipe receives for its inputs. If not provided, input_data defaults to an empty list (no input data). For the recipe data to be valid, every required input in the matching recipe definition must have a corresponding entry in this input_data field. The JSON object that represents each input data has the following fields:
+> Defines the actual data the recipe receives for its inputs. If not provided, input_data defaults to `[]`. For the recipe data to be valid, every required input in the matching recipe definition must have a corresponding entry in this input_data field. The JSON object that represents each input data has the following fields:
 
   * ### **`name`**
 
@@ -91,7 +91,7 @@ The `input_data` value is a list detailing the data to pass to each input in the
 
     *  ### **`file_ids`**
 
-      > **Type:** JSON Array <br>
+      > **Type:** Array <br>
       > **Required:** Yes <hr>
       > List of unique IDs of the files in the Scale system that will be passed to the input. Each file must meet all of the criteria defined in the recipe definition for the input. A `files` input will accept a *file_id* field instead of a *file_ids* field (the input will be passed a list containing the single file).
 

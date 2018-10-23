@@ -149,20 +149,20 @@ A valid exported configuration is a JSON document with the following structure:
 
 ### **`version`**
 
-> **Type:** JSON String <hr>
+> **Type:** String <hr>
 > The version is an optional string value that defines the version of the configuration sent. 
 
 ### **`errors`**
 
-> **Type:** JSON Array <hr>
+> **Type:** Array <hr>
 > The errors field is optional and contains JSON objects that define attributes required to import a new error or edit an existing error identified by the name attribute.
 
 ### **`job_types`**
 
-> **Type:** JSON Array <hr>
+> **Type:** Array <hr>
 > The job_types field is optional and contains JSON objects that define attributes required to import a new job type or edit an existing job type identified by the combination of the name and version attributes.
 
 ### **`recipe_types`**
 
-> **Type:** JSON Array <hr>
+> **Type:** Array <hr>
 > The recipe_types field is optional and contains JSON objects that define attributes required to import a new recipe type or edit an existing recipe type identified by the combination of the name and version attributes.
