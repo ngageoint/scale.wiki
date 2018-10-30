@@ -11,6 +11,7 @@ This is an overview of the various command messages:
 - [delete_files](#delete_files)
 - [failed_jobs](#failed_jobs)
 - [pending_jobs](#pending_jobs)
+- [process_condition](#process_condition)
 - [process_job_input](#process_job_input)
 - [process_recipe_input](#process_recipe_input)
 - [publish_job](#publish_job)
@@ -148,6 +149,17 @@ _____
    1) Select and lock applicable job models
    2) Update applicable jobs to PENDING status
    3) Send update_recipe_metrics messages for affected recipes
+
+## `process_condition`
+ - **Inputs:** Condition ID
+ - **Next Commands:**  [update_recipe](#update_recipe)
+ - **Execute:**
+   1) Query for condition model with related recipe and recipe__recipe_type_rev models
+   2) If condition has not been processed yet:
+      1) Query condition's recipe dependencies to get their output data
+      2) Combine dependency outputs into condition's data, and then validate and set data on the condition model
+   3) Apply the condition's data filter to its data, and set the condition as processed with is_accepted corresponding to whether the filter accepted the data
+   4) Send update_recipe message to update the condition's recipe
 
 ## `process_job_input`
  - **Inputs:** Job ID
