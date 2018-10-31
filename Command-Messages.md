@@ -5,6 +5,7 @@ This is an overview of the various command messages:
 - [cancel_jobs_bulk](#cancel_jobs_bulk)
 - [completed_jobs](#completed_jobs)
 - [create_batch_recipes](#create_batch_recipes)
+- [create_conditions](#create_conditions)
 - [create_job_exe_end](#create_job_exe_end)
 - [create_jobs](#create_jobs)
 - [create_recipes](#create_recipes)
@@ -82,6 +83,17 @@ _____
    3) Send create_recipes messages to re-process the previous batch recipes
    4) If not finished with previous batch, send new create_batch_recipes message with current recipe ID set to lowest recipe retrieved so progress is made through the previous batch recipes
 
+## `create_conditions`
+ - **Inputs:** root_recipe_id, recipe_id, batch_id, recipe_condition tuples to describe conditions to create
+ - **Next Commands:** [process_condition](#process_condition)
+ - **Execute:**
+   1) Perform locking in a database transaction
+   2) Look for existing conditions to see if message has already run, if so then skip to (5)
+   3) Bulk create new condition model(s)
+   4) Bulk create new recipe_node models
+   5) Database transaction is over, now send messages
+   6) For each condition, if its process_input flag is true, send process_condition message
+
 ## `create_job_exe_end`
  - **Inputs:** Up to 10 job_exe_end models
  - **Next Commands:** None
@@ -93,12 +105,6 @@ _____
  - **Inputs:** event_id, create_jobs_type (determines a job made from input data or jobs made for recipe), job_type_name (input data type), job_type_version (input data type), job_type_rev_num (input data type), input_data (input data type), root_recipe_id (recipe type), superseded_recipe_id (recipe type), recipe_id (recipe type), batch_id (recipe type), recipe_jobs tuples to describe jobs to create (recipe type)
  - **Next Commands:** [process_job_input](#process_job_input), [update_recipe_metrics](#update_recipe_metrics)
  - **Execute:**
-   1) Retrieve job type and job type revision
-   2) Query database to see if these jobs have already been created, if so jump to last step
-   3) If job(s) to create belong to a recipe that is superseding another recipe, query to get the corresponding superseded jobs
-   4) Bulk create the new job models in the database
-   5) If the job(s) to create belong to a recipe, bulk create the recipe_node models in the database
-   6) If the job(s) have their input data or if they are in a recipe and process_input is True, send a process_job_input message for each new job
    1) Perform locking in a database transaction
    2) Look for existing jobs to see if message has already run, if so then skip to (7)
    3) If jobs are within a recipe that is superseding another recipe, retrieve the superseded jobs
