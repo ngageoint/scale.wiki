@@ -62,6 +62,11 @@ New Features
 - Added additional source meta-data fields to the job type API ([Issue 1354](https://github.com/ngageoint/scale/issues/1354))
 - Added additional source meta-data fields to the v6 recipes REST API ([Issue 1358] (https://github.com/ngageoint/scale/issues/1358))
 - Implemented using the new v6 recipe logic ([Issue 1177](https://github.com/ngageoint/scale/issues/1177))
+- Added the ability to stop a purge ([Issue 1395](https://github.com/ngageoint/scale/issues/1395))
+- Implemented the new Recipe Condition model ([Issue 1173](https://github.com/ngageoint/scale/issues/1173))
+- Added a new message for recipe conditions ([Issue 1174](https://github.com/ngageoint/scale/issues/1174))
+- Added a new message to create recipe conditions ([Issue 1382](https://github.com/ngageoint/scale/issues/1382))
+- Implemented handling the recipe conditions in an update_recipe message ([Issue 1175](https://github.com/ngageoint/scale/issues/1175))
 
 Enhancements/Updates
 ====================
@@ -77,6 +82,9 @@ Bug Fixes
 - Fixed bug where a node reset (during an offline or deprecated state) wasn't resetting all of the node state ([Issue 1347](https://github.com/ngageoint/scale/issues/1347))
 - Fixed a bug where the purge process could delete additional source files ([Issue 1342](https://github.com/ngageoint/scale/issues/1342))
 - Fixed a bug where the v5 Recipe-Type details api fails to convert the Seed job type manifest into a legacy job type interface by accessing a missing field. ([Issue 1374](https://github.com/ngageoint/scale/issues/1374))
+- Fixed a bug where the Filter PurgeResults record edits on trigger_event and not source_file ([Issue 1397](https://github.com/ngageoint/scale/issues/1397))
+- Fixed a bug where purge_jobs were modified to have the file_ancestry link deleted before job_exe ([Issue 1394](https://github.com/ngageoint/scale/issues/1394))
+- Fixed a bug where the v6 Job Type REST API was returning a 500 Server Error for v5 Job Types ([Issue 1375](https://github.com/ngageoint/scale/issues/1375))
 
 Database Migrations
 ===================
