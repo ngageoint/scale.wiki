@@ -67,6 +67,7 @@ New Features
 - Added a new message for recipe conditions ([Issue 1174](https://github.com/ngageoint/scale/issues/1174))
 - Added a new message to create recipe conditions ([Issue 1382](https://github.com/ngageoint/scale/issues/1382))
 - Implemented handling the recipe conditions in an update_recipe message ([Issue 1175](https://github.com/ngageoint/scale/issues/1175))
+- Updated the scheduler to use Mesos HTTP v1 Scheduler API ([Issue 1040])(https://github.com/ngageoint/scale/issues/1040))
 
 Enhancements/Updates
 ====================
@@ -85,6 +86,9 @@ Bug Fixes
 - Fixed a bug where the Filter PurgeResults record edits on trigger_event and not source_file ([Issue 1397](https://github.com/ngageoint/scale/issues/1397))
 - Fixed a bug where purge_jobs were modified to have the file_ancestry link deleted before job_exe ([Issue 1394](https://github.com/ngageoint/scale/issues/1394))
 - Fixed a bug where the v6 Job Type REST API was returning a 500 Server Error for v5 Job Types ([Issue 1375](https://github.com/ngageoint/scale/issues/1375))
+- Fixed a bug where the v5 Recipe-Type API returns a 500 error if 'inputs' or 'outputs' were not defined in the manifest ([Issue 1400])(https://github.com/ngageoint/scale/issues/1400))
+- Fixed a bug where expanding the node reset method resulted in the health check being None when performing checks on that variable later ([Issue 1406](https://github.com/ngageoint/scale/issues/1406))
+- Fixed a bug where seed jobs with inputs defined to be multiple, but only receiving one input were incorrectly setting the injected input environment variable ([Issue 1409](https://github.com/ngageoint/scale/issues/1409))
 
 Database Migrations
 ===================
