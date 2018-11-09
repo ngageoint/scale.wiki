@@ -55,8 +55,8 @@ New Features
 - Implemented v6 REST API call to initiate a source file purge ([Issue 1212](https://github.com/ngageoint/scale/issues/1212))
 - Implemented the creation of purge results to detail what was deleted during a source file purge ([Issue 1126](https://github.com/ngageoint/scale/issues/1126))
 - Implemented a new command message that updates a recipe and handles sub-recipes ([Issue 1171](https://github.com/ngageoint/scale/issues/1171))
-- Blocked v5 job type API editing of certain seed manifest properties ([Issue 1334] (https://github.com/ngageoint/scale/issues/1334))
-- Implemented v6 checking for Job Type's workspace in the pre-task ([Issue 1321] (https://github.com/ngageoint/scale/issues/1321))
+- Blocked v5 job type API editing of certain seed manifest properties ([Issue 1334](https://github.com/ngageoint/scale/issues/1334))
+- Implemented v6 checking for Job Type's workspace in the pre-task ([Issue 1321](https://github.com/ngageoint/scale/issues/1321))
 - Implemented the copying of job source meta-data fields to products ([Issue 1194](https://github.com/ngageoint/scale/issues/1194))
 - Added additional source meta-data fields to the recipe model ([Issue 1276](https://github.com/ngageoint/scale/issues/1276)]
 - Added additional source meta-data fields to the job type API ([Issue 1354](https://github.com/ngageoint/scale/issues/1354))
