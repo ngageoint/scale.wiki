@@ -86,7 +86,7 @@ Bug Fixes
 - Fixed a bug where the Filter PurgeResults record edits on trigger_event and not source_file ([Issue 1397](https://github.com/ngageoint/scale/issues/1397))
 - Fixed a bug where purge_jobs were modified to have the file_ancestry link deleted before job_exe ([Issue 1394](https://github.com/ngageoint/scale/issues/1394))
 - Fixed a bug where the v6 Job Type REST API was returning a 500 Server Error for v5 Job Types ([Issue 1375](https://github.com/ngageoint/scale/issues/1375))
-- Fixed a bug where the v5 Recipe-Type API returns a 500 error if 'inputs' or 'outputs' were not defined in the manifest ([Issue 1400])(https://github.com/ngageoint/scale/issues/1400))
+- Fixed a bug where the v5 Recipe-Type API returns a 500 error if 'inputs' or 'outputs' were not defined in the manifest ([Issue 1400](https://github.com/ngageoint/scale/issues/1400))
 - Fixed a bug where expanding the node reset method resulted in the health check being None when performing checks on that variable later ([Issue 1406](https://github.com/ngageoint/scale/issues/1406))
 - Fixed a bug where seed jobs with inputs defined to be multiple, but only receiving one input were incorrectly setting the injected input environment variable ([Issue 1409](https://github.com/ngageoint/scale/issues/1409))
 
