@@ -67,7 +67,7 @@ New Features
 - Added a new message for recipe conditions ([Issue 1174](https://github.com/ngageoint/scale/issues/1174))
 - Added a new message to create recipe conditions ([Issue 1382](https://github.com/ngageoint/scale/issues/1382))
 - Implemented handling the recipe conditions in an update_recipe message ([Issue 1175](https://github.com/ngageoint/scale/issues/1175))
-- Updated the scheduler to use Mesos HTTP v1 Scheduler API ([Issue 1040])(https://github.com/ngageoint/scale/issues/1040))
+- Updated the scheduler to use Mesos HTTP v1 Scheduler API ([Issue 1040](https://github.com/ngageoint/scale/issues/1040))
 
 Enhancements/Updates
 ====================
