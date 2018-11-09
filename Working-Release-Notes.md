@@ -60,7 +60,7 @@ New Features
 - Implemented the copying of job source meta-data fields to products ([Issue 1194](https://github.com/ngageoint/scale/issues/1194))
 - Added additional source meta-data fields to the recipe model ([Issue 1276](https://github.com/ngageoint/scale/issues/1276)]
 - Added additional source meta-data fields to the job type API ([Issue 1354](https://github.com/ngageoint/scale/issues/1354))
-- Added additional source meta-data fields to the v6 recipes REST API ([Issue 1358] (https://github.com/ngageoint/scale/issues/1358))
+- Added additional source meta-data fields to the v6 recipes REST API ([Issue 1358](https://github.com/ngageoint/scale/issues/1358))
 - Implemented using the new v6 recipe logic ([Issue 1177](https://github.com/ngageoint/scale/issues/1177))
 - Added the ability to stop a purge ([Issue 1395](https://github.com/ngageoint/scale/issues/1395))
 - Implemented the new Recipe Condition model ([Issue 1173](https://github.com/ngageoint/scale/issues/1173))
