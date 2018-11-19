@@ -28,6 +28,7 @@
 
 ## Developer Notes
 * [[Priority List|Priority-List]]
+* [[V6 Priority List|Scale-V6-Priority-List]]
 * [[Command Messages|Command-Messages]]
 * [[Future API Changes|Future-API-Changes]]
 * [[Scratch Space|Scratch Space]]
