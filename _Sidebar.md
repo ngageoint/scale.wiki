@@ -13,7 +13,7 @@
   * [[Setting up Cluster Monitoring|Setting-up-Cluster-Monitoring]]
 * **Developer Notes**
   * [[Priority List|Priority-List]]
-  * [[Priority List|Scale-V6-Priority-List]]
+  * [[V6 Priority List|Scale-V6-Priority-List]]
   * [[Command Messages|Command-Messages]]
   * [[Future API Changes|Future-API-Changes]]
   * [[Scratch Space|Scratch-Space]]
