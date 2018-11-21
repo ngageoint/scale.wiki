@@ -68,6 +68,8 @@ New Features
 - Added a new message to create recipe conditions ([Issue 1382](https://github.com/ngageoint/scale/issues/1382))
 - Implemented handling the recipe conditions in an update_recipe message ([Issue 1175](https://github.com/ngageoint/scale/issues/1175))
 - Updated the scheduler to use Mesos HTTP v1 Scheduler API ([Issue 1040](https://github.com/ngageoint/scale/issues/1040))
+- Completed the v6 GET Recipe Types REST API ([Issue 1379](https://github.com/ngageoint/scale/issues/1379))
+- Implemented the v6 PATCH/POST Recipe Types REST APIs ([Issue 1178])(https://github.com/ngageoint/scale/issues/1178))
 
 Enhancements/Updates
 ====================
@@ -89,6 +91,7 @@ Bug Fixes
 - Fixed a bug where the v5 Recipe-Type API returns a 500 error if 'inputs' or 'outputs' were not defined in the manifest ([Issue 1400](https://github.com/ngageoint/scale/issues/1400))
 - Fixed a bug where expanding the node reset method resulted in the health check being None when performing checks on that variable later ([Issue 1406](https://github.com/ngageoint/scale/issues/1406))
 - Fixed a bug where seed jobs with inputs defined to be multiple, but only receiving one input were incorrectly setting the injected input environment variable ([Issue 1409](https://github.com/ngageoint/scale/issues/1409))
+- Fixed a bug to correct the scale-delete-files fixture ([Issue 1425](https://github.com/ngageoint/scale/issues/1425))
 
 Database Migrations
 ===================
