@@ -1,6 +1,6 @@
 # Mesos Roles and Service accounts
 
-In an enterprise environment with the need to support multi-tenancy, it is likely that administrative teams will want to cordon off a portion of their cluster for baseline batch-processing workloads. To do this, it will be necessary to define Static Reservations that are associated with a principal and desired role. The following DCOS CLI commands will get you set up with all the necessary primitives:
+In an enterprise environment with the need to support multi-tenancy, it is likely that administrative teams will want to cordon off a portion of their cluster for baseline batch-processing workloads. To do this, it will be necessary to define Resource Reservations (either Static or Dynamic) that are associated with a principal and desired role. The following DCOS CLI commands will get you set up with all the necessary primitives:
 
 ```
 # Create account (principal) and credentials for authentication
@@ -73,7 +73,7 @@ result = requests.post("%s/mesos/api/v1" % base_url, json=template, headers=head
 
 print(result.text)
 EOF
-# Ensure that you replace the 3rd parameter with the agent you want to reserver
+# Ensure that you replace the 3rd parameter with the agent you want to reserve
 # It must be completely free of other tasks to reserve.
 python consume-node.py service-account service-account 88c96f35-9371-4928-af35-a4f1fd3fbad4-S1
 ```
