@@ -78,7 +78,7 @@ EOF
 python consume-node.py service-account service-account 88c96f35-9371-4928-af35-a4f1fd3fbad4-S1
 ```
 
-Once the agent has been reserved the Scale scheduler must be launched with both the service account secret and the created Mesos role. The following `marathon.json` snippet (... used non-relevant sections) should accomplish that based on the above configuration:
+Once the agent has been reserved the Scale scheduler must be launched with both the service account secret and the created Mesos role. The following `marathon.json` snippet (non-relevant sections replaced with `...`) should accomplish that based on the above configuration:
 
 ```
 {
