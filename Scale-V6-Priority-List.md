@@ -2,7 +2,7 @@
 This is the revised implementation priority list for Scale v6.
 
 ## [Seed Integration](https://github.com/ngageoint/scale/projects/3)
-Scale v6 will fully support Seed integration. S
+Scale v6 will fully support Seed integration.
 
 ### TODO:
 * Inject Recipe Metadata As Environment Variables To Each Job ([Issue 1458](https://github.com/ngageoint/scale/issues/1458))
