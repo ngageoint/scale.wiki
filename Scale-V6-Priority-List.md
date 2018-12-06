@@ -2,11 +2,9 @@
 This is the revised implementation priority list for Scale v6.
 
 ## [Seed Integration](https://github.com/ngageoint/scale/projects/3)
-Scale v6 will fully support Seed integration.
+Scale v6 will fully support Seed integration. S
 
 ### TODO:
-* Parse input file meta-data ([Issue 1289](https://github.com/ngageoint/scale/issues/1289))
-* Provide input file meta-data to Scale job ([Issue 1156](https://github.com/ngageoint/scale/issues/1156))
 * System job for moving files ([Issue 1161](https://github.com/ngageoint/scale/issues/1161))
 * Documentation update for algorithm development ([Issue 998](https://github.com/ngageoint/scale/issues/998))
 
@@ -97,7 +95,7 @@ TBD
 The following features are no longer priorities to implement as part of Scale v6. These will not be planned features.
 
 * Message-based product publish
-* Custom exectutor
+* Custom executor
 * Scaling up to 1000 nodes
 * Logging 3.0
 * Preemptive scheduling
@@ -107,5 +105,6 @@ The following features are no longer priorities to implement as part of Scale v6
 * Data Affinity
 * Recipe level metrics
 * Multi-tenancy
-* Scale prodcuts into ODS
+* Scale products into ODS
 * Process data from ODS
+* Sidecar metadata
