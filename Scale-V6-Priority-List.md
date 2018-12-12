@@ -62,13 +62,18 @@ Recipes will be redesigned to operate on data filtering instead of triggers. Rec
 * New recipe handling ([Issue 1163](https://github.com/ngageoint/scale/issues/1163))
 
 ## Recipe Editor
-TBD
+UI changes to support the new Recipe Redesign
 
 ## Batching
-TBD
+Completed
 
 ## Directory Scanning
-TBD
+See JM for notes
+
+## Data Sets
+Defined bundles of data; jobs/recipes could be kicked off with these data sets instead of being limited to single workspaces.
+
+Data Sets ([Issue 1067](https://github.com/ngageoint/scale/issues/1067))
 
 ## [Purging file data and meta-data](https://github.com/ngageoint/scale/projects/18)
 
