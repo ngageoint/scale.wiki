@@ -73,7 +73,7 @@ See JM for notes
 ## Data Sets
 Defined bundles of data; jobs/recipes could be kicked off with these data sets instead of being limited to single workspaces.
 
-Data Sets ([Issue 1067](https://github.com/ngageoint/scale/issues/1067))
+* Data Sets ([Issue 1067](https://github.com/ngageoint/scale/issues/1067))
 
 ## [Purging file data and meta-data](https://github.com/ngageoint/scale/projects/18)
 
