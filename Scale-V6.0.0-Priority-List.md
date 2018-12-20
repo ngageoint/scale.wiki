@@ -5,11 +5,19 @@ This is the revised implementation priority list for Scale v6.
 Scale v6 will fully support Seed integration.
 
 ### TODO:
-* Inject Recipe Metadata As Environment Variables To Each Job ([Issue 1458](https://github.com/ngageoint/scale/issues/1458))
-* System job for moving files ([Issue 1161](https://github.com/ngageoint/scale/issues/1161))
 * Documentation update for algorithm development ([Issue 998](https://github.com/ngageoint/scale/issues/998))
 
+<details>
+<summary> These will not be completed before v6.0.0</summary>
+
+* Inject Recipe Metadata As Environment Variables To Each Job ([Issue 1458](https://github.com/ngageoint/scale/issues/1458))
+* System job for moving files ([Issue 1161](https://github.com/ngageoint/scale/issues/1161))
+</details>
+
 ### Completed:
+<details>
+<summary>Items completed for seed integration</summary>
+
 * Seed Parse Data ([Issue 1157](https://github.com/ngageoint/scale/issues/1157))
 * Design v6 Job Type and Job REST APIs ([Issue 1204](https://github.com/ngageoint/scale/issues/1204))
 * Seed implementation roadmap ([Issue 927](https://github.com/ngageoint/scale/issues/927))
@@ -33,6 +41,8 @@ Scale v6 will fully support Seed integration.
 * Fix Seed missing output error ([Issue 1247](https://github.com/ngageoint/scale/issues/1247))
 * Copy job source meta-data fields to product ([Issue 1194](https://github.com/ngageoint/scale/issues/1194))
 * Check for job type workspace in pre-task ([Issue 1321](https://github.com/ngageoint/scale/issues/1321))
+* Inject Recipe Metadata As Environment Variables To Each Job ([Issue 1458](https://github.com/ngageoint/scale/issues/1458))
+</details>
 
 ## [Recipe Redesign](https://github.com/ngageoint/scale/projects/21)
 Recipes will be redesigned to operate on data filtering instead of triggers. Recipes may be comprised of sub-recipes.
@@ -45,6 +55,9 @@ Recipes will be redesigned to operate on data filtering instead of triggers. Rec
 * Determine non-breaking changes between revisions ([Issue 1267](https://github.com/ngageoint/scale/issues/1267))
 
 ### Completed:
+<details>
+<summary> Items completed for recipe redesign</summary>
+
 * Handle recipe conditions in update_recipe message ([Issue 1175](https://github.com/ngageoint/scale/issues/1175))
 * Message to create recipe conditions ([Issue 1382](https://github.com/ngageoint/scale/issues/1382))
 * Message for recipe conditions ([Issue 1174](https://github.com/ngageoint/scale/issues/1174))
@@ -60,6 +73,8 @@ Recipes will be redesigned to operate on data filtering instead of triggers. Rec
 * Update recipe metrics ([Issue 1165](https://github.com/ngageoint/scale/issues/1165))
 * New recipe handling 2.0 ([Issue 1184](https://github.com/ngageoint/scale/issues/1184))
 * New recipe handling ([Issue 1163](https://github.com/ngageoint/scale/issues/1163))
+* v6 GET Recipe REST APIs ([Issue 1179](https://github.com/ngageoint/scale/issues/1179))
+</details>
 
 ## Recipe Editor
 UI changes to support the new Recipe Redesign
@@ -73,16 +88,19 @@ See JM for notes
 ## Data Sets
 Defined bundles of data; jobs/recipes could be kicked off with these data sets instead of being limited to single workspaces.
 
+### TODO
 * Data Sets ([Issue 1067](https://github.com/ngageoint/scale/issues/1067))
 
 ## [Purging file data and meta-data](https://github.com/ngageoint/scale/projects/18)
 
 ### TODO:
 * Purge file ([Issue 1087](https://github.com/ngageoint/scale/issues/1087))
-* purge_recipe unexpected function return ([Issue 1429](https://github.com/ngageoint/scale/issues/1429))
 * Create a flowchart for the message chain that comprises the purge process  ([Issue 1345](https://github.com/ngageoint/scale/issues/1345))
 
 ### Completed:
+<details>
+<summary>Items completed for File Purge</summary>
+
 * Correct scale-delete-files fixture ([Issue 1425](https://github.com/ngageoint/scale/issues/1425))
 * Filter PurgeResults record edits on trigger_event and not source_file ([Issue 1397](https://github.com/ngageoint/scale/issues/1397))
 * Modify purg_jobs to have file_ancestry_link deleted before job_exe ([Issue 1394](https://github.com/ngageoint/scale/issues/1394))
@@ -96,9 +114,11 @@ Defined bundles of data; jobs/recipes could be kicked off with these data sets i
 * Seedify delete_files SYSTEM job ([Issue 1308](https://github.com/ngageoint/scale/issues/1308))
 * File Purge - Remove records related to the Job model ([Issue 1207](https://github.com/ngageoint/scale/issues/1207))
 * Create a system job that will unpublish a file ([Issue 1117](https://github.com/ngageoint/scale/issues/1117))
+* purge_recipe unexpected function return ([Issue 1429](https://github.com/ngageoint/scale/issues/1429))
+</details>
 
-## Low Priority
-The following features are no longer priorities to implement as part of Scale v6. These will not be planned features.
+## No Longer Planned for V6
+The following features from the previous Scale priority list will no longer be implemented as part of Scale v6. 
 
 * Message-based product publish
 * Custom executor
@@ -113,4 +133,3 @@ The following features are no longer priorities to implement as part of Scale v6
 * Multi-tenancy
 * Scale products into ODS
 * Process data from ODS
-* Sidecar metadata
