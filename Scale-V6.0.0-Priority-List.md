@@ -4,7 +4,7 @@ This is the revised implementation priority list for Scale v6.
 ## [Seed Integration](https://github.com/ngageoint/scale/projects/3)
 Scale v6 will fully support Seed integration.
 
-### TODO:
+### TODO / IP:
 * Documentation update for algorithm development ([Issue 998](https://github.com/ngageoint/scale/issues/998))
 
 <details>
@@ -47,12 +47,14 @@ Scale v6 will fully support Seed integration.
 ## [Recipe Redesign](https://github.com/ngageoint/scale/projects/21)
 Recipes will be redesigned to operate on data filtering instead of triggers. Recipes may be comprised of sub-recipes.
 
-### TODO:
+### TODO / IP:
 * Implement data filters ([Issue 1384](https://github.com/ngageoint/scale/issues/1384))
 * Add conditions to v6 recipe definition JSON Schema ([Issue 1385](https://github.com/ngageoint/scale/issues/1385))
+* Determine non-breaking changes between revisions ([Issue 1267](https://github.com/ngageoint/scale/issues/1267))
+
+### Nice-to-Haves:
 * Diagnostic recipe ([Issue 1191](https://github.com/ngageoint/scale/issues/1191))
 * Add conditions to diagnostic recipe ([Issue 1197](https://github.com/ngageoint/scale/issues/1197))
-* Determine non-breaking changes between revisions ([Issue 1267](https://github.com/ngageoint/scale/issues/1267))
 
 ### Completed:
 <details>
@@ -88,12 +90,12 @@ See JM for notes
 ## Data Sets
 Defined bundles of data; jobs/recipes could be kicked off with these data sets instead of being limited to single workspaces.
 
-### TODO
+### TODO / IP:
 * Data Sets ([Issue 1067](https://github.com/ngageoint/scale/issues/1067))
 
 ## [Purging file data and meta-data](https://github.com/ngageoint/scale/projects/18)
 
-### TODO:
+### TODO / IP:
 * Purge file ([Issue 1087](https://github.com/ngageoint/scale/issues/1087))
 * Create a flowchart for the message chain that comprises the purge process  ([Issue 1345](https://github.com/ngageoint/scale/issues/1345))
 
