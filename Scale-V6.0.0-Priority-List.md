@@ -1,5 +1,5 @@
 # Scale V6
-This is the revised implementation priority list for Scale v6.
+This is the revised implementation priority list for Scale V6, with a target release date of end of January, 2019.
 
 ## [Seed Integration](https://github.com/ngageoint/scale/projects/3)
 Scale v6 will fully support Seed integration.
