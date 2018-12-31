@@ -14,7 +14,7 @@ dcos security org users grant service-account dcos:superuser full
 # Login as newly created user for agent reservation
 chmod 400 service-account-private.pem 
 dcos auth login --username=service-account --private-key=service-account-private.pem
-cat < EOF > consume-node.py
+cat << EOF > consume-node.py
 #!/usr/bin/env python
 
 import sys
@@ -40,10 +40,9 @@ resources = None
 if len(sys.argv) > 4:
     resources = sys.argv[4].split(',')
 
-token = subprocess.check_output("dcos config show core.dcos_acs_token", shell=True).strip()
-base_url = subprocess.check_output("dcos config show core.dcos_url", shell=True).strip()
-
-headers = {"Authorization": "token=" + token} 
+token = subprocess.check_output("dcos config show core.dcos_acs_token", shell=True).strip().decode("utf-8")
+base_url = subprocess.check_output("dcos config show core.dcos_url", shell=True).strip().decode("utf-8")
+headers = {"Authorization": "token=%s" % token} 
 
 result = requests.get("%s/agent/%s/slave(1)/state" % (base_url, agent_id), headers=headers, verify=False)
 slave_state = result.json()
