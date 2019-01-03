@@ -12,8 +12,8 @@
   * [[Setting up Automated Snapshots for Elasticsearch|Setting-up-Automated-Snapshots-for-Elasticsearch]]
   * [[Setting up Cluster Monitoring|Setting-up-Cluster-Monitoring]]
 * **Developer Notes**
+  * [[V6 Priority List|Scale-V6.0.0-Priority-List]]
   * [[Priority List|Priority-List]]
-  * [[V6 Priority List|Scale-V6-Priority-List]]
   * [[Command Messages|Command-Messages]]
   * [[Future API Changes|Future-API-Changes]]
   * [[Scratch Space|Scratch-Space]]
