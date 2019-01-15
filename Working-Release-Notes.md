@@ -18,7 +18,7 @@ Dependencies
 
 Breaking Changes
 ================
-- N/A
+- The v4/ REST API endpoints were removed from this release.
 
 Future Deprecated (Do NOT include in release notes)
 ===================================================
@@ -70,6 +70,24 @@ New Features
 - Updated the scheduler to use Mesos HTTP v1 Scheduler API ([Issue 1040](https://github.com/ngageoint/scale/issues/1040))
 - Completed the v6 GET Recipe Types REST API ([Issue 1379](https://github.com/ngageoint/scale/issues/1379))
 - Implemented the v6 PATCH/POST Recipe Types REST APIs ([Issue 1178](https://github.com/ngageoint/scale/issues/1178))
+- Removed grep from docker commands ([Issue 1448](https://github.com/ngageoint/scale/issues/1448))
+- Updated the status API to include node failed cleanup tasks ([Issue 1444](https://github.com/ngageoint/scale/issues/1444))
+- Added ability to cancel jobs with name/version combo ([Issue 1454](https://github.com/ngageoint/scale/issues/1454))
+- Added ability to requeue jobs with name/version combo ([Issue 1434](https://github.com/ngageoint/scale/issues/1434))
+- Updated Amazon S3 Strike Version to list instead of single value ([Issue 1450](https://github.com/ngageoint/scale/issues/1450))
+- Updated job-types REST API to filter job types by multiple keywords ([Issue 1435](https://github.com/ngageoint/scale/issues/1435))
+- Updated recipe-types REST API to filter recipe types by multiple keywords ([Issue 1440](https://github.com/ngageoint/scale/issues/1440))
+- Updated v6 job-types REST API to allow an ID query parameter ([Issue 1390](https://github.com/ngageoint/scale/issues/1390))
+- Updated v6 job-types REST API to return a list of versions for the job type ([Issue 1422](https://github.com/ngageoint/scale/issues/1422))
+- Added support for deployment within access controlled DCOS cluster ([Issue 1439](https://github.com/ngageoint/scale/issues/1439))
+- Implemented the v6 queue REST API ([Issue 1140](https://github.com/ngageoint/scale/issues/1140))
+- Added an additional environment variable to inject recipe metadata to a job runtime ([Issue 1458](https://github.com/ngageoint/scale/issues/1458))
+- Implemented the v6 GET Recipe REST APIs ([Issue 1179](https://github.com/ngageoint/scale/issues/1179))
+- Added tracking of the Vault status to the v5 and v6 status REST API ([Issue 1359](https://github.com/ngageoint/scale/issues/1359))
+- Implemented recipe configuration ([Issue 1106](https://github.com/ngageoint/scale/issues/1106))
+- Implemented the v6 reprocess recipe REST API ([Issue 1381](https://github.com/ngageoint/scale/issues/1381))
+- Implemented data filters ([Issue 1384](https://github.com/ngageoint/scale/issues/1384))
+- Updated v6 job-types validation to check for output-workspaces ([Issue 1476](https://github.com/ngageoint/scale/issues/1476))
 
 Enhancements/Updates
 ====================
@@ -90,8 +108,11 @@ Bug Fixes
 - Fixed a bug where the v6 Job Type REST API was returning a 500 Server Error for v5 Job Types ([Issue 1375](https://github.com/ngageoint/scale/issues/1375))
 - Fixed a bug where the v5 Recipe-Type API returns a 500 error if 'inputs' or 'outputs' were not defined in the manifest ([Issue 1400](https://github.com/ngageoint/scale/issues/1400))
 - Fixed a bug where expanding the node reset method resulted in the health check being None when performing checks on that variable later ([Issue 1406](https://github.com/ngageoint/scale/issues/1406))
-- Fixed a bug where seed jobs with inputs defined to be multiple, but only receiving one input were incorrectly setting the injected input environment variable ([Issue 1409](https://github.com/ngageoint/scale/issues/1409))
+- Fixed a bug where seed jobs with inputs defined to be multiple, but only receiving one input were incorrectly setting the injected input environment variable ([Issue 1409](https://github.com/ngageoint/scale/issues/1409) [Issue 1430](https://github.com/ngageoint/scale/issues/1430))
 - Fixed a bug to correct the scale-delete-files fixture ([Issue 1425](https://github.com/ngageoint/scale/issues/1425))
+- Fixed a bug where cleanup errors were returning 0 even when an error occurred ([Issue 1443](https://github.com/ngageoint/scale/issues/1443))
+- Fixed a bug where the JobConfiguration was failing to validate against non-seed job types ([Issue 1431](https://github.com/ngageoint/scale/issues/1431))
+- Fixed a bug where the recipe type details serializer was not returning the proper recipe type definition ([Issue 1472](https://github.com/ngageoint/scale/issues/1472))
 
 Database Migrations
 ===================
