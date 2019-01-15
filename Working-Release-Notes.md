@@ -69,7 +69,7 @@ New Features
 - Implemented handling the recipe conditions in an update_recipe message ([Issue 1175](https://github.com/ngageoint/scale/issues/1175))
 - Updated the scheduler to use Mesos HTTP v1 Scheduler API ([Issue 1040](https://github.com/ngageoint/scale/issues/1040))
 - Completed the v6 GET Recipe Types REST API ([Issue 1379](https://github.com/ngageoint/scale/issues/1379))
-- Implemented the v6 PATCH/POST Recipe Types REST APIs ([Issue 1178])(https://github.com/ngageoint/scale/issues/1178))
+- Implemented the v6 PATCH/POST Recipe Types REST APIs ([Issue 1178](https://github.com/ngageoint/scale/issues/1178))
 
 Enhancements/Updates
 ====================
