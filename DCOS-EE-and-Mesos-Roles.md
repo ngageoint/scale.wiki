@@ -1,6 +1,8 @@
 # Mesos Roles and Service accounts
 
-In an enterprise environment with the need to support multi-tenancy, it is likely that administrative teams will want to cordon off a portion of their cluster for baseline batch-processing workloads. To do this, it will be necessary to define Resource Reservations (either Static or Dynamic) that are associated with a principal and desired role. The following DCOS CLI commands will get you set up with all the necessary primitives:
+In an enterprise environment with the need to support multi-tenancy, it is likely that administrative teams will want to cordon off a portion of their cluster for baseline batch-processing workloads. To do this, it will be necessary to define Resource Reservations (either Static or Dynamic) that are associated with a principal and desired role. For more background on reservations, check out https://docs.mesosphere.com/1.12/deploying-services/multi-tenancy-primitives/.
+
+The following DCOS CLI commands will get you set up with all the necessary primitives:
 
 ```
 # Create account (principal) and credentials for authentication
