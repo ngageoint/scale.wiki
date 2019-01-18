@@ -9,7 +9,7 @@ Scale now has support for Seed-compliant jobs. [Seed](https://github.com/ngageoi
 
 Dependencies
 ============
-- DC/OS 1.9+
+- DC/OS 1.10+
 - Docker 1.13+
 - ElasticSearch 2.4
 - PostgreSQL 9.4+, PostGIS 2.0+
