@@ -24,7 +24,11 @@ A valid Strike configuration is a JSON document with the following structure:
             "new_workspace": STRING,
             "new_file_path": STRING
         }
-    ]
+    ],
+    "recipe": {
+        "name": STRING,
+        "version": STRING
+    }
 }
 ```
 
@@ -87,6 +91,23 @@ A valid Strike configuration is a JSON document with the following structure:
   > **Required:** No <hr>
   > Specifies a new relative path for storing new files. If `new_workspace` is also specified, the file is moved to the new workspace at this new path location (instead of using the current path the new file originally came in on). If `new_workspace` is not specified, the file is moved to this new path location within the original monitored workspace. In either of these cases, three additional and dynamically named directories, for the current year, month, and day, will be appended to the `new_file_path` value automatically by the Scale system (i.e. `workspace_path/YYYY/MM/DD`).
 
+### **`recipe`**
+
+> **Type:** JSON Object <br>
+> **Required:** Yes <hr>
+> A JSON objects that defines the recipe name and version number that should be triggered when the Strike has finished ingesting a file. A valid recipe configuration has the following fields:
+
+* ### **`name`** 
+  
+  > **Type:** String <br>
+  > **Required:** Yes <hr>
+  > Defines the name of the Recipe Type that should be triggered when the Strike has finished ingesting a file.
+
+* ### **`version`** 
+  
+  > **Type:** String <br>
+  > **Required:** Yes <hr>
+  > Defines the name of the Recipe Type that should be triggered when the Strike has finished ingesting a file.
 
 ## Directory Watching Monitor
 
@@ -112,7 +133,11 @@ The directory watching monitor uses a workspace that mounts a host directory int
             "new_workspace": "my-new-workspace",
             "new_file_path": "/new/file/path"
         }
-    ]
+    ],
+    "recipe": {
+        "name": "my-recipe",
+        "version": "1.0.0"
+    }
 }
 ```
 
@@ -164,6 +189,10 @@ The S3 monitor polls an AWS SQS queue for object creation notifications that des
             "new_file_path": "/new/file/path"
         }
     ]
+    "recipe": {
+        "name": "my-recipe",
+        "version": "1.0.0"
+    }
 }
 ```
 
