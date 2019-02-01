@@ -188,7 +188,7 @@ The S3 monitor polls an AWS SQS queue for object creation notifications that des
             "new_workspace": "my-new-workspace",
             "new_file_path": "/new/file/path"
         }
-    ]
+    ],
     "recipe": {
         "name": "my-recipe",
         "version": "1.0.0"
