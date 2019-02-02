@@ -11,6 +11,8 @@ In order to transition an existing workflow to the new Scale v6 system, the resu
 
 Once a recipe of recipes has been created, the Scan or Strike configuration may be updated to connect to the proper recipe.
 
+**NOTE** The Scale v5 UI does not support editing recipe of recipes, nor adding recipes to a Strike or Scan configuration. This must be done through the v6 REST APIs until a Scale upgrade to v6 is complete.
+
 ### Example v5 to v6 transition
 A v5 recipe exists that depends on TYPE1 data coming from a Strike. In the v5 system, there would be the following:
 1. An input workspace
@@ -24,9 +26,13 @@ To transition this recipe to v6:
    * The input of the recipe 
    * The existing PARSE job will be the first job in the recipe with the input of the job wired into the input of the recipe
    * A condition node will evaluate the output of the PARSE job for TYPE1 data
-   * The existing recipe will be wired into the new recipe as a subrecipe that is evaluated when the condition node finds TYPE1 data
+   * The existing recipe will be wired into the new recipe as a sub-recipe that is evaluated when the condition node finds TYPE1 data
 * Once the new recipe is defined, the Strike configuration may be updated to point to the new recipe type and corresponding version
 
 ## Creating new workflows
 The new Scale v6 UI will allow the user to create their complete data workflow within one page. Users will define their incoming data workspace, create their recipe of recipes, and define their Strike or Scan all in one workflow instead of disjointed pieces.
 
+* Create a recipe of recipes:
+
+   * If sub-recipes or jobs are dependent on certain data types extracted from input data files or JSON parameter values, these may be defined as conditional nodes under the PARSE job of the recipe. The conditional statement will evaluate the defined parameters and only launch sub-recipes or jobs that meet the given conditions.
+* Create a Strike or Scan that launches the recipe of recipes when a file is ingested. The input workspace of the Strike or Scan will be defined here as well.
