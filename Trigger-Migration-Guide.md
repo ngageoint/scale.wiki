@@ -1,5 +1,5 @@
 # (WIP) Scale V6 Trigger Migrations
-Through Scale v5 recipes were automatically started using triggers that were defined to match certain types of data coming into the Scale system. This system is replaced with a new, more streamlined system that matches each Strike or Scan to a recipe that will be launched when a piece of data is ingested via that Strike or Scan. This guide outlines how to transition an existing Strike or Scan and recipe trigger to the new v6 recipe of recipes system. 
+Through Scale v5, recipes were automatically started using triggers that were defined to match certain types of data coming into the Scale system. Scale v6 replaces this system with a more streamlined workflow that matches each Strike or Scan to a recipe that will be launched when it ingests its data. This guide outlines how to transition an existing Strike or Scan and recipe trigger to the new v6 recipe of recipes system, as well as how to create a new Scale v6 workflow. 
 
 ## Workflow
 Previously, users had to create multiple pieces of their data workflow all located in separate places in the app in order for their data to flow through the entire Scale workflow from ingesting, to parsing, to being fed through a recipe, to creating products. The new Scale v6 workflow will simplify this process by allowing the user to create their workspace, strike or scan, and recipe all in one location. 
@@ -34,5 +34,5 @@ The new Scale v6 UI will allow the user to create their complete data workflow w
 
 * Create a recipe of recipes:
 
-   * If sub-recipes or jobs are dependent on certain data types extracted from input data files or JSON parameter values, these may be defined as conditional nodes under the PARSE job of the recipe. The conditional statement will evaluate the defined parameters and only launch sub-recipes or jobs that meet the given conditions.
+   * If sub-recipes or jobs are dependent on certain data types extracted from input data files or JSON parameter values, these may be defined following conditional nodes under the PARSE job of the recipe. The conditional statement will evaluate the defined parameters / datatypes and only launch sub-recipes or jobs that meet the required conditions.
 * Create a Strike or Scan that launches the recipe of recipes when a file is ingested. The input workspace of the Strike or Scan will be defined here as well.
