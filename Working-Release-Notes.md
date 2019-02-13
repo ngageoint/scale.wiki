@@ -46,7 +46,8 @@ Known Issues
 
 New Features
 ============
-- N/A
+- Implemented transitional functionality to replace the trigger system ([Issue 1485](https://github.com/ngageoint/scale/issues/1485))
+- Implemented a Scale system job for moving files ([Issue 1161](https://github.com/ngageoint/scale/issues/11161))
 
 Enhancements/Updates
 ====================
@@ -59,7 +60,9 @@ Bug Fixes
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
-- N/A
+- Added new table IngestEvent
+- Added new field `ingest_event` to the `job` table
+- Added new field `ingest_event` to the `recipe` table
 
 Database Updates
 ================
