@@ -55,13 +55,14 @@ Enhancements/Updates
 
 Bug Fixes
 =========
-- N/A
+- Fixed an issue where the V5 recipes details API would return a 500 error when confronted with a V6 recipe ([Issue 1490](https://github.com/ngageoint/scale/issues/1490))
 
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
 - Added new table IngestEvent
 - Added new field `ingest_event` to the `job` table
+- `job.event` field is now nullable to prepare for trigger replacement
 - Added new field `ingest_event` to the `recipe` table
 
 Database Updates
