@@ -16,7 +16,7 @@
 
 ## In-depth Topics
 * [[Enable Scale to run CUDA GPU optimized algorithms|Enable-NVIDIA-CUDA-Support-in-Scale]]
-* [[Enable Scale to store secrets securely|Implementing-Secrets-Storage-with-Scale]]
+* [[Enable Scale to store secrets securely|Enabling-Secrets-Storage-in-Scale]]
 * [[Test Scale's scan capability on the fly|Scale-Scan-testing]]
 * [[Test Scale's workspace broker capability on the fly|Workspace---Broker-testing]]
 * [[Scale Performance Metrics|Scale-Performance-Metrics]]
