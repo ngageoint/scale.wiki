@@ -15,7 +15,7 @@
  * [Official Releases](https://github.com/ngageoint/scale/releases)
 
 ## In-depth Topics
-* [[Enable Scale to run CUDA GPU optimized algorithms|Adding-NVIDIA-CUDA-support-to-your-Mesos-Docker-Containerizer]]
+* [[Enable Scale to run CUDA GPU optimized algorithms|Enable-NVIDIA-CUDA-Support-in-Scale]]
 * [[Enable Scale to store secrets securely|Implementing-Secrets-Storage-with-Scale]]
 * [[Test Scale's scan capability on the fly|Scale-Scan-testing]]
 * [[Test Scale's workspace broker capability on the fly|Workspace---Broker-testing]]
