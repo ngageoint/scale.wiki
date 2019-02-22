@@ -5,18 +5,13 @@ The following minimal marathon.json may be used for one-shot deployment of Scale
 ```
 {
   "env": {
-    "SCALE_DB_USER": "scale",
     "LOGSTASH_DOCKER_IMAGE": "gisjedi/scale-logstash",
-    "SCALE_DB_NAME": "scale",
     "SCALE_VHOST": "scale.marathon.mesos",
     "DCOS_PACKAGE_FRAMEWORK_NAME": "scale",
     "ENABLE_BOOTSTRAP": "true",
     "DEPLOY_WEBSERVER": "true",
     "MARATHON_SERVERS": "http://marathon.mesos:8080,https://marathon.mesos:8443",
     "SCALE_WEBSERVER_MEMORY": "2048",
-    "SCALE_DB_PASS": "scale",
-    "SECRETS_SSL_WARNINGS": "false",
-    "SCALE_DB_PORT": "5432",
     "SCALE_WEBSERVER_CPU": "1"
   },
   "labels": {
@@ -61,7 +56,7 @@ The following minimal marathon.json may be used for one-shot deployment of Scale
       "delaySeconds": 15,
       "protocol": "COMMAND",
       "command": {
-        "value": "ps -ef | grep scale_scheduler | grep -v grep"
+        "value": "ps -ef | grep 'manage.py scale_scheduler' | grep -v grep"
       }
     }
   ],
