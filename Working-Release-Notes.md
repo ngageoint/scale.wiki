@@ -18,7 +18,7 @@ Dependencies
 
 Breaking Changes
 ================
-- The v4/ REST API endpoints were removed from this release.
+- The trigger rule system was removed for this release. Jobs and recipes will need to be scheduled via configuration from the workspace.
 
 Future Deprecated (Do NOT include in release notes)
 ===================================================
