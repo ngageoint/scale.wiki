@@ -46,8 +46,12 @@ Known Issues
 
 New Features
 ============
-- Implemented transitional functionality to replace the trigger system ([Issue 1485](https://github.com/ngageoint/scale/issues/1485))
-- Implemented a Scale system job for moving files ([Issue 1161](https://github.com/ngageoint/scale/issues/11161))
+- Removed the trigger system ([Issue 1181](https://github.com/ngageoint/scale/issues/1181))
+- Added a warning to not run jobs where resources won't be met until the warning has expired ([Issue 1511](https://github.com/ngageoint/scale/issues/1511))
+- Moved the v6 job-types/ endpoint to job-type-names/ The new job-types/ endpoint now contains all versions of job types instead of a condensed version ([Issue 1503](https://github.com/ngageoint/scale/issues/1503))
+- Implemented recipe if/else conditions ([Issue 1488](https://github.com/ngageoint/scale/issues/1488))
+- Implemented a warning for non-standard resource names defined in the manifest ([Issue 1493](https://github.com/ngageoint/scale/issues/1493))
+- Added a warning for jobs that will not be run due to resources that will never be fulfilled ([Issue 1492](https://github.com/ngageoint/scale/issues/1492))
 
 Enhancements/Updates
 ====================
@@ -55,15 +59,12 @@ Enhancements/Updates
 
 Bug Fixes
 =========
-- Fixed an issue where the V5 recipes details API would return a 500 error when confronted with a V6 recipe ([Issue 1490](https://github.com/ngageoint/scale/issues/1490))
+- Fixed a bug where requeueing jobs that were already queued left them in a limbo status ([Issue 1494](https://github.com/ngageoint/scale/issues/1594))
 
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
-- Added new table IngestEvent
-- Added new field `ingest_event` to the `job` table
-- `job.event` field is now nullable to prepare for trigger replacement
-- Added new field `ingest_event` to the `recipe` table
+- N/A
 
 Database Updates
 ================
