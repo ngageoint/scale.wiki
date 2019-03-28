@@ -16,7 +16,7 @@ Install elasticsearch 5.6 on each of your new clusters' nodes. Official document
 
 ## Migrating Data
 
-Once your cluster is set up and working properly, you can add the existing snapshot repository the same way you added it [here...](https://github.com/ngageoint/scale/wiki/Setting-up-Automated-Snapshots-for-Elasticsearch) with one exception: BE SURE TO ADD IT AS READONLY AT THIS POINT. Elasticsearch 5.6 can read and write to a snapshot repository created in 2.4 without issue, however once the 5.6 cluster "takes ownership" of the repository anything new from the 2.4 cluster will not be visible. You want to make sure everything is migrated successfuly and working properly before then. 
+Once your cluster is set up and working properly, you can add the existing snapshot repository the same way you added it [here...](https://github.com/ngageoint/scale/wiki/Setting-up-Automated-Snapshots-for-Elasticsearch) with one exception: BE SURE TO ADD IT AS READONLY AT THIS POINT. Elasticsearch 5.6 can read and write to a snapshot repository created in 2.4 without issue, however once the 5.6 cluster "takes ownership" of the repository anything new from the 2.4 cluster will not be visible. You want to make sure everything is migrated successfully and working properly before then. 
 
 An example... 
 ```
@@ -24,23 +24,23 @@ curl -XPUT http://<elasticurl>:9200/_snapshot/<repository_name> -d '{ "type": "f
 ```
 
 Now you can restore your latest backup. More detail on how to do that [here.](https://www.elastic.co/guide/en/elasticsearch/reference/5.6/modules-snapshots.html)
-Depending on how much data you have, this could take minnutes, hours or even days. 
+Depending on how much data you have, this could take minutes, hours or even days. 
 
-Once the restore is completed, depending on how long it took, you might want to create another snapshot on the 2.4 cluster for any indicies that were created while the 5.6 cluster was restoring data. Ideally when you switch over there should be less than 24h of data missing in the 5.6 cluster.
+Once the restore is completed, depending on how long it took, you might want to create another snapshot on the 2.4 cluster for any indices that were created while the 5.6 cluster was restoring data. Ideally when you switch over there should be less than 24h of data missing in the 5.6 cluster.
 
 ## Make the Switch!
 
-Now you have two elasticsearch clusters side by side, with 5.6 only missing data from anything run today. 
+Now you have two Elasticsearch clusters side by side, with 5.6 only missing data from anything run today. 
 
 Step one is to pause the Scale scheduler. This prevents any new data going into elasticsearch. 
 
-Now make one final snapshot on 2.4 of todays index, then restore that data into 5.6. (It shouldn't take very long for one index.)
+Now make one final snapshot on 2.4 of today's index, then restore that data into 5.6. (It shouldn't take very long for one index.)
 
-Next step is to open DCOS, and go to services->scale->configuration. Hit the edit button and update the SCALE_ELASTICSEARCH_URLS value to point to your new 5.6 cluster. 
+Next step is to open DCOS, and go to Services->Scale->Configuration. Hit the edit button and update the `ELASTICSEARCH_URL` value to point to your new 5.6 cluster. 
 
-Review and run, and scale will restart, passing along the new elasticsearch URL to logstash along the way.  
+Review and run, and Scale will restart, passing along the new Elasticsearch URL to Fluentd along the way.  
 
-After Scale finished starting up you can re-enable the scheduler, and things should start moving normally again. 
+After Scale finished starting up you can re-enable the scheduler, and things will start moving normally again. 
 
 Finally, once you have verified everything is running properly, [delete](https://www.elastic.co/guide/en/elasticsearch/reference/5.6/modules-snapshots.html#_snapshot) the snapshot repository from the 5.6 cluster (this only remove the reference from the cluster, and does not remove any snapshot data) and then re-add it without the readonly tag.
 
