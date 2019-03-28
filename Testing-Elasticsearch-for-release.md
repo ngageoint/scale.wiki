@@ -1,6 +1,6 @@
 - Test deploy without `ELASTICSEARCH_URL` set. Elasticsearch 5 should be deployed.
 - Test deploy with `ELASTICSEARCH_URL` set to previously created. Use VIP.
-- Update Elasticsearch to enforce auth. Test deploy with `ELASTICSEARCH_URL` set to a X-Pack Security protected cluster. Use VIP.
+- Update Elasticsearch to enforce auth. Test deploy with `ELASTICSEARCH_URL` set to a X-Pack Security protected cluster. Use VIP for HTTP, MLB VHOST for HTTPS.
 
 Sample Marathon JSON deployment for testing secured Elasticsearch:
 
