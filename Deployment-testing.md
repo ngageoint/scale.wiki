@@ -33,12 +33,15 @@ The following steps outline the quickest path to a complete deploy of Scale.
 
 Assumptions:
 * DCOS 1.11+ cluster w/Admin login
+* DCOS package Marathon LB installed
+* DCOS Public Agents configured to support dynamic subdomains by having wildcard DNS entry
 * Experience deploying, scaling and removing services in DCOS
 
-
+Tips:
+* Deploys speeds can be vastly improved by using an in-cluster Docker Hub mirror proxy. Read to the bottom of the README for how you need to adjust your Docker image references to accomodate. https://github.com/gisjedi/docker-registry-mirror
+* Ensure DCOS is free of any `scale-*` services. Delete it all. This will eliminate any legacy data for testing and cause your deploys to progress much faster.
 
 Checklist:
-1. Ensure DCOS is free of any `scale-*` services. Delete everything.
 1. Deploy minimal `marathon.json` into DCOS via Services (https://your-dcos/services) or DCOS CLI:
 ```
 {
@@ -57,7 +60,8 @@ Checklist:
   "env": {
     "SCALE_VHOST": "scale.marathon.mesos",
     "DCOS_PACKAGE_FRAMEWORK_NAME": "scale-test",
-    "ENABLE_BOOTSTRAP": "true"
+    "ENABLE_BOOTSTRAP": "true",
+    "ADMIN_PASSWORD": "admin"
   },
   "gpus": 0,
   "disk": 0,
@@ -76,6 +80,9 @@ Checklist:
   "id": "/scale-test"
 }
 ```
+1. Wait for all services to be healthy. Some may cycle a few times due to the timing of the launch of dependent services such as fluentd on elasticsearch. You should see `scale`, `scale-db`, `scale-elasticsearch`, `scale-fluentd`, `scale-rabbitmq`, `scale-ui`, `scale-webserver`.
+1. Once all services are healthy in DCOS, you can browse to the location you specified in the `SCALE_VHOST` environment variable. 
+1. The Scale UI should appear and prompt you for a login. Use the default superuser admin username (`admin`) and password (`admin`) as configured via the `ADMIN_PASSWORD` environment variable.
 
 
 
