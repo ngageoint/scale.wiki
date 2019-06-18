@@ -27,6 +27,23 @@ _Hashicorp Vault is an additional dependency if your system is going to leverage
 
 This is a high-level view of the system. Throughout the following walk-through, I'll try to call out the places you can substitute other choices in specific cases.
 
+## UI Only Deploy
+
+The following steps are for performing a rolling update to an existing Scale deployment that only replaces the UI container. This container has 2 responsibilities: serving the compiled UI assets and single routing entry-point (via Nginx) to eliminate any CORS hurdles for the UI. The settings that govern the routing behavior can be found here: https://github.com/ngageoint/scale-ui/tree/master/docker
+
+Assumptions:
+* DCOS 1.11+ cluster w/Admin login
+* DCOS package Marathon LB installed
+* DCOS Public Agents configured to support dynamic subdomains by having wildcard DNS entry
+* Previous run through of subsequent Full Scale Deploy section
+* Experience deploying, scaling and removing services in DCOS
+
+Checklist:
+* Create a new build of the Scale UI Docker image.
+* Edit configuration of the `scale-ui` service within DCOS. A basic change to Docker image JSON key value will re-deploy.
+* Once the `scale-ui` service has gone healthy, you can open the address specified in the `HAPROXY_0_VHOST` label, in your browser.
+* If the service does not go healthy, check the service `stdout` and `stderr` logs for any errors.  
+
 ## Full Scale Deploy
 
 The following steps outline the quickest path to a complete deploy of Scale.
@@ -83,8 +100,11 @@ Checklist:
 1. Wait for all services to be healthy. Some may cycle a few times due to the timing of the launch of dependent services such as fluentd on elasticsearch. You should see `scale`, `scale-db`, `scale-elasticsearch`, `scale-fluentd`, `scale-rabbitmq`, `scale-ui`, `scale-webserver`.
 1. Once all services are healthy in DCOS, you can browse to the location you specified in the `SCALE_VHOST` environment variable. 
 1. The Scale UI should appear and prompt you for a login. Use the default superuser admin username (`admin`) and password (`admin`) as configured via the `ADMIN_PASSWORD` environment variable.
+1. The next step is to ensure that authentication worked and identifies you properly. This can be done by clicking the avatar in the top-right of the UI - it should list you as 'Admin User'
+1. The final step is to ensure jobs and associated logs are functioning. Issue a POST at https://scale.marathon.mesos/api/v6/diagnostics/job/hello/ as outlined here for `num` of 100: https://ngageoint.github.io/scale/docs/rest/v6/diagnostic.html
+1. Using the Jobs page of the UI you should be able to validate that the job has moved from `RUNNING` to `COMPLETE` and the logs should allow you to see the `Hello Scale` output message on `stderr` and `stdout`. 
 
-
+## End-to-end Deployment Test
 
 
 
@@ -92,256 +112,4 @@ Checklist:
 
 The current best practice is to leverage the Mesosphere Universal Installer (https://docs.mesosphere.com/1.10/installing/evaluation/aws/) to test against all supported DCOS versions with ephemeral AWS clusters. This should include both Enterprise and Community versions.
 
-The following minimal marathon.json may be used for one-shot deployment of Scale into a fresh cluster:
-
-```
-{
-  "env": {
-    "LOGSTASH_DOCKER_IMAGE": "gisjedi/scale-logstash",
-    "SCALE_VHOST": "scale.marathon.mesos",
-    "DCOS_PACKAGE_FRAMEWORK_NAME": "scale",
-    "ENABLE_BOOTSTRAP": "true",
-    "DEPLOY_WEBSERVER": "true",
-    "MARATHON_SERVERS": "http://marathon.mesos:8080,https://marathon.mesos:8443",
-    "SCALE_WEBSERVER_MEMORY": "2048",
-    "SCALE_WEBSERVER_CPU": "1"
-  },
-  "labels": {
-    "DCOS_PACKAGE_FRAMEWORK_NAME": "scale"
-  },
-  "id": "/scale",
-  "connected": true,
-  "recovered": false,
-  "TASK_UNREACHABLE": 0,
-  "acceptedResourceRoles": [
-    "*"
-  ],
-  "args": [
-    "scale_scheduler"
-  ],
-  "backoffFactor": 1.15,
-  "backoffSeconds": 1,
-  "constraints": [
-    [
-      "hostname",
-      "UNIQUE"
-    ]
-  ],
-  "container": {
-    "type": "DOCKER",
-    "volumes": [],
-    "docker": {
-      "image": "gisjedi/scale",
-      "forcePullImage": true,
-      "privileged": false,
-      "parameters": []
-    }
-  },
-  "cpus": 1,
-  "disk": 0,
-  "healthChecks": [
-    {
-      "gracePeriodSeconds": 300,
-      "intervalSeconds": 30,
-      "maxConsecutiveFailures": 3,
-      "timeoutSeconds": 20,
-      "delaySeconds": 15,
-      "protocol": "COMMAND",
-      "command": {
-        "value": "ps -ef | grep 'manage.py scale_scheduler' | grep -v grep"
-      }
-    }
-  ],
-  "instances": 1,
-  "maxLaunchDelaySeconds": 3600,
-  "mem": 1024,
-  "gpus": 0,
-  "networks": [
-    {
-      "mode": "host"
-    }
-  ],
-  "portDefinitions": [
-    {
-      "name": "default",
-      "protocol": "tcp",
-      "port": 10103
-    }
-  ],
-  "requirePorts": false,
-  "upgradeStrategy": {
-    "maximumOverCapacity": 1,
-    "minimumHealthCapacity": 1
-  },
-  "killSelection": "YOUNGEST_FIRST",
-  "unreachableStrategy": {
-    "inactiveAfterSeconds": 0,
-    "expungeAfterSeconds": 0
-  },
-  "fetch": []
-}
-```
-
-## 5.9.2 Testing locally
-
-```
-{
-  "env": {
-    "SCALE_DB_USER": "scale",
-    "LOGSTASH_DOCKER_IMAGE": "localhost:5000/geoint/scale-logstash:5.9.2",
-    "ELASTICSEARCH_DOCKER_IMAGE": "localhost:5000/library/elasticsearch:6.6.2",
-    "SCALE_VHOST": "scale.omega.aisohio.net",
-    "DCOS_PACKAGE_FRAMEWORK_NAME": "scale",
-    "ENABLE_BOOTSTRAP": "true",
-    "DEPLOY_WEBSERVER": "true",
-    "MARATHON_SERVERS": "http://marathon.mesos:8080,https://marathon.mesos:8443",
-    "SCALE_ELASTICSEARCH_LB": "true",
-    "SCALE_WEBSERVER_MEMORY": "2048",
-    "SCALE_DB_PASS": "scale",
-    "SCALE_ELASTICSEARCH_VERSION": "2",
-    "SCALE_WEBSERVER_CPU": "1",
-    "SCALE_ELASTICSEARCH_URLS": "http://scale-elasticsearch.marathon.l4lb.thisdcos.directory:9200"
-  },
-  "labels": {
-    "DCOS_PACKAGE_FRAMEWORK_NAME": "scale"
-  },
-  "id": "/scale",
-  "connected": true,
-  "recovered": false,
-  "TASK_UNREACHABLE": 0,
-  "acceptedResourceRoles": [
-    "*"
-  ],
-  "args": [
-    "scale_scheduler"
-  ],
-  "backoffFactor": 1.15,
-  "backoffSeconds": 1,
-  "constraints": [
-    [
-      "hostname",
-      "UNIQUE"
-    ]
-  ],
-  "container": {
-    "type": "DOCKER",
-    "volumes": [],
-    "docker": {
-      "image": "localhost:5000/geoint/scale:5.9.2",
-      "forcePullImage": true,
-      "privileged": false,
-      "parameters": []
-    }
-  },
-  "cpus": 1,
-  "disk": 0,
-  "healthChecks": [
-    {
-      "gracePeriodSeconds": 300,
-      "intervalSeconds": 30,
-      "maxConsecutiveFailures": 3,
-      "timeoutSeconds": 20,
-      "delaySeconds": 15,
-      "protocol": "COMMAND",
-      "command": {
-        "value": "ps -ef | grep 'manage.py scale_scheduler' | grep -v grep >/dev/null"
-      }
-    }
-  ],
-  "instances": 1,
-  "maxLaunchDelaySeconds": 3600,
-  "mem": 1024,
-  "gpus": 0,
-  "networks": [
-    {
-      "mode": "host"
-    }
-  ],
-  "portDefinitions": [
-    {
-      "name": "default",
-      "protocol": "tcp",
-      "port": 10103
-    }
-  ],
-  "requirePorts": false,
-  "upgradeStrategy": {
-    "maximumOverCapacity": 1,
-    "minimumHealthCapacity": 1
-  },
-  "killSelection": "YOUNGEST_FIRST",
-  "unreachableStrategy": {
-    "inactiveAfterSeconds": 0,
-    "expungeAfterSeconds": 0
-  },
-  "fetch": []
-}
-```
-You also need Elasticsearch deployed:
-
-```
-{
-  "env": {
-    "ES_JAVA_OPTS ": "-Xms512m -Xmx512m"
-  },
-  "id": "/scale-elasticsearch",
-  "backoffFactor": 1.15,
-  "backoffSeconds": 1,
-  "container": {
-    "portMappings": [
-      {
-        "containerPort": 9200,
-        "hostPort": 0,
-        "labels": {
-          "VIP_0": "//scale-elasticsearch:9200"
-        },
-        "protocol": "tcp",
-        "servicePort": 10104
-      }
-    ],
-    "type": "DOCKER",
-    "volumes": [],
-    "docker": {
-      "image": "elasticsearch:2-alpine",
-      "forcePullImage": false,
-      "privileged": false,
-      "parameters": []
-    }
-  },
-  "cpus": 1,
-  "disk": 0,
-  "healthChecks": [
-    {
-      "gracePeriodSeconds": 300,
-      "intervalSeconds": 60,
-      "maxConsecutiveFailures": 3,
-      "portIndex": 0,
-      "timeoutSeconds": 20,
-      "delaySeconds": 15,
-      "protocol": "MESOS_HTTP",
-      "ipProtocol": "IPv4"
-    }
-  ],
-  "instances": 1,
-  "maxLaunchDelaySeconds": 3600,
-  "mem": 1024,
-  "gpus": 0,
-  "networks": [
-    {
-      "mode": "container/bridge"
-    }
-  ],
-  "requirePorts": false,
-  "upgradeStrategy": {
-    "maximumOverCapacity": 1,
-    "minimumHealthCapacity": 1
-  },
-  "killSelection": "YOUNGEST_FIRST",
-  "unreachableStrategy": {
-    "inactiveAfterSeconds": 0,
-    "expungeAfterSeconds": 0
-  },
-  "fetch": [],
-  "constraints": []
-}
-```
+The following minimal marathon.json may be used for one-sh
