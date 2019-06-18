@@ -1,4 +1,50 @@
-Pre-release testing is a somewhat arduous process. The current best practice is to leverage the Mesosphere Universal Installer (https://docs.mesosphere.com/1.10/installing/evaluation/aws/) to test against all supported DCOS versions with ephemeral AWS clusters. This should include both Enterprise and Community versions.
+# Deployment Testing
+
+Full testing of the Scale system is a somewhat arduous process. There are multiple sub-components that Scale depends on for state persistence and log capture. At its core, Scale consists of 5 main components:
+
+* Scheduler
+* Silo API
+* Scale API
+* UI Frontend
+* Message Handlers
+
+Theses components are logically separated into 3 GitHub repositories:
+
+* Scale Scheduler, API and Message Handlers (github.com/ngageoint/scale)
+* Silo API (github.com/ngageoint/seed-silo)
+* Scale UI (github.com/ngageoint/scale-ui)
+
+The reasons for this split is primarily to allow individual teams to independently iterate on their respective projects without undue interdependence. Ultimately, for the purposes of simplified Scale deployments and testing these individual projects are all deployed into DCOS via the container that contains the Scale scheduler.
+
+We have hard dependencies on a number of additional services as, that in a default deployment are installed by default:
+
+* Postgresql
+* RabbitMQ
+* Elasticsearch
+* Fluentd
+
+This is a high-level view of the system. Throughout the following walkthrough, I'll try to call out the places you can substitute other choices in specific cases.
+
+## Full Scale Deploy
+
+The following steps outline the quickest path to a complete deploy of Scale.
+
+Assumptions:
+* DCOS 1.11+ cluster w/Admin login
+* Experience deploying, scaling and removing services in DCOS
+
+Checklist:
+1. Ensure DCOS is free of any `scale-*` services. Delete everything.
+1. Deploy marathon.json into DCOS via Services (https://your-dcos/services) or DCOS CLI:
+
+
+
+
+
+
+
+
+The current best practice is to leverage the Mesosphere Universal Installer (https://docs.mesosphere.com/1.10/installing/evaluation/aws/) to test against all supported DCOS versions with ephemeral AWS clusters. This should include both Enterprise and Community versions.
 
 The following minimal marathon.json may be used for one-shot deployment of Scale into a fresh cluster:
 
