@@ -8,13 +8,13 @@ Full testing of the Scale system is a somewhat arduous process. There are multip
 * UI Frontend
 * Message Handlers
 
-Theses components are logically separated into 3 GitHub repositories:
+These components are logically separated into 3 GitHub repositories:
 
 * Scale Scheduler, API and Message Handlers (github.com/ngageoint/scale)
 * Silo API (github.com/ngageoint/seed-silo)
 * Scale UI (github.com/ngageoint/scale-ui)
 
-The reasons for this split is primarily to allow individual teams to independently iterate on their respective projects without undue interdependence. Ultimately, for the purposes of simplified Scale deployments and testing these individual projects are all deployed into DCOS via the container that contains the Scale scheduler.
+The reasons for this split are primarily to allow individual teams to independently iterate on their respective projects without undue interdependence. Ultimately, for the purposes of simplified Scale deployments and testing these individual projects are all deployed into DCOS via the container that contains the Scale scheduler.
 
 We have hard dependencies on a number of additional services as, that in a default deployment are installed by default:
 
@@ -23,7 +23,9 @@ We have hard dependencies on a number of additional services as, that in a defau
 * Elasticsearch
 * Fluentd
 
-This is a high-level view of the system. Throughout the following walkthrough, I'll try to call out the places you can substitute other choices in specific cases.
+_Hashicorp Vault is an additional dependency if your system is going to leverage secrets and must be tested before any release._
+
+This is a high-level view of the system. Throughout the following walk-through, I'll try to call out the places you can substitute other choices in specific cases.
 
 ## Full Scale Deploy
 
@@ -33,10 +35,47 @@ Assumptions:
 * DCOS 1.11+ cluster w/Admin login
 * Experience deploying, scaling and removing services in DCOS
 
+
+
 Checklist:
 1. Ensure DCOS is free of any `scale-*` services. Delete everything.
-1. Deploy marathon.json into DCOS via Services (https://your-dcos/services) or DCOS CLI:
-
+1. Deploy minimal `marathon.json` into DCOS via Services (https://your-dcos/services) or DCOS CLI:
+```
+{
+  "healthChecks": [
+    {
+      "gracePeriodSeconds": 300,
+      "intervalSeconds": 30,
+      "timeoutSeconds": 20,
+      "maxConsecutiveFailures": 3,
+      "protocol": "COMMAND",
+      "command": {
+        "value": "ps -ef | grep 'manage.py scale_scheduler' | grep -v grep > /dev/null"
+      }
+    }
+  ],
+  "env": {
+    "SCALE_VHOST": "scale.marathon.mesos",
+    "DCOS_PACKAGE_FRAMEWORK_NAME": "scale-test",
+    "ENABLE_BOOTSTRAP": "true"
+  },
+  "gpus": 0,
+  "disk": 0,
+  "mem": 1024,
+  "cpus": 1,
+  "container": {
+    "volumes": [],
+    "docker": {
+      "image": "geointdev/scale",
+      "forcePullImage": true,
+      "privileged": false
+    },
+    "type": "DOCKER"
+  },
+  "instances": 1,
+  "id": "/scale-test"
+}
+```
 
 
 
