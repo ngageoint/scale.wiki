@@ -53,6 +53,7 @@ Assumptions:
 * DCOS package Marathon LB installed
 * DCOS Public Agents configured to support dynamic subdomains by having wildcard DNS entry
 * Experience deploying, scaling and removing services in DCOS
+* A full set of images (`geointdev/scale`, `geointdev/scale-ui`, `geointdev/scale-fluentd` and optionally `geointdev/scale-vault`) with matched tags.
 
 Tips:
 * Deploys speeds can be vastly improved by using an in-cluster Docker Hub mirror proxy. Read to the bottom of the README for how you need to adjust your Docker image references to accomodate. https://github.com/gisjedi/docker-registry-mirror
@@ -76,7 +77,7 @@ Checklist:
   ],
   "env": {
     "SCALE_VHOST": "scale.marathon.mesos",
-    "DCOS_PACKAGE_FRAMEWORK_NAME": "scale-test",
+    "DCOS_PACKAGE_FRAMEWORK_NAME": "scale",
     "ENABLE_BOOTSTRAP": "true",
     "ADMIN_PASSWORD": "admin"
   },
@@ -84,6 +85,7 @@ Checklist:
   "disk": 0,
   "mem": 1024,
   "cpus": 1,
+  "args": ["scale_scheduler"]
   "container": {
     "volumes": [],
     "docker": {
@@ -94,7 +96,7 @@ Checklist:
     "type": "DOCKER"
   },
   "instances": 1,
-  "id": "/scale-test"
+  "id": "/scale"
 }
 ```
 1. Wait for all services to be healthy. Some may cycle a few times due to the timing of the launch of dependent services such as fluentd on elasticsearch. You should see `scale`, `scale-db`, `scale-elasticsearch`, `scale-fluentd`, `scale-rabbitmq`, `scale-ui`, `scale-webserver`.
