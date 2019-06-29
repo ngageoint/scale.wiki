@@ -51,11 +51,12 @@ Now to deploy Scale 5.9.5:
 ```
 {
   "env": {
-    "SCALE_DB_USER": "scale",
-    "SCALE_DB_NAME": "scale",
+    "MARATHON_SERVERS": "http://marathon.mesos:8080,https://marathon.mesos:8443",
     "DCOS_PACKAGE_FRAMEWORK_NAME": "scale",
     "ENABLE_BOOTSTRAP": "true",
     "DEPLOY_WEBSERVER": "true",
+    "SCALE_DB_USER": "scale",
+    "SCALE_DB_NAME": "scale",  
     "SCALE_DB_PASS": "scale",
     "SCALE_ELASTICSEARCH_URLS": "http://scale-elasticsearch.marathon.l4lb.thisdcos.directory:9200"
   },
