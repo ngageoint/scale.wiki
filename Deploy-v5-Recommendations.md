@@ -58,6 +58,7 @@ Now to deploy Scale 5.9.5:
     "SCALE_DB_USER": "scale",
     "SCALE_DB_NAME": "scale",  
     "SCALE_DB_PASS": "scale",
+    "SCALE_VHOST": "scale.marathon.mesos",
     "SCALE_ELASTICSEARCH_URLS": "http://scale-elasticsearch.marathon.l4lb.thisdcos.directory:9200"
   },
   "labels": {
@@ -77,7 +78,7 @@ Now to deploy Scale 5.9.5:
     "type": "DOCKER",
     "volumes": [],
     "docker": {
-      "image": "geoint/scale:5.9.5",
+      "image": "geoint/scale:5.9.4",
       "forcePullImage": true,
       "privileged": false,
       "parameters": []
