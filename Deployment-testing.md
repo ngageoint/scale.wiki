@@ -16,7 +16,7 @@ These components are logically separated into 3 GitHub repositories:
 
 The reasons for this split are primarily to allow individual teams to independently iterate on their respective projects without undue interdependence. Ultimately, for the purposes of simplified Scale deployments and testing these individual projects are all deployed into DCOS via the container that contains the Scale scheduler.
 
-We have hard dependencies on a number of additional services as, that in a default deployment are installed by default:
+We have hard dependencies on a number of additional services, that in a default deployment are installed by default:
 
 * Postgresql
 * RabbitMQ
