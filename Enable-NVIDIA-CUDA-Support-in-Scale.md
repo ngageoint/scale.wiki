@@ -1,5 +1,10 @@
 # NVIDIA CUDA support with Mesos Docker Containerizer
 
+
+
+
+# Legacy NVIDIA support (pre Scale 7.0.0)
+
 NVIDIA provides a shim to enable GPU accelerated CUDA applications to run within Docker. This consists of a NVIDIA volume plugin and a CLI wrapper around the standard Docker CLI. With this CLI and use of the Docker base images provided by NVIDIA, it is possible to run GPU accelerated algorithms within Scale.
 
 ### Note
