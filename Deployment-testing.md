@@ -44,22 +44,27 @@ Checklist:
 * Once the `scale-ui` service has gone healthy, you can open the address specified in the `HAPROXY_0_VHOST` label, in your browser.
 * If the service does not go healthy, check the service `stdout` and `stderr` logs for any errors.  
 
-## Full Scale Deploy
+## End-to-end Deployment Test
 
-The following steps outline the quickest path to a complete deploy of Scale.
+The following steps outline the steps to validate a build prior to a release:
 
-Assumptions:
+### Assumptions
 * DCOS 1.11+ cluster w/Admin login
 * DCOS package Marathon LB installed
 * DCOS Public Agents configured to support dynamic subdomains by having wildcard DNS entry
 * Experience deploying, scaling and removing services in DCOS
 * A full set of images (`geointdev/scale`, `geointdev/scale-ui`, `geointdev/scale-fluentd` and optionally `geointdev/scale-vault`) with matched tags.
 
-Tips:
+### Tips
 * Deploys speeds can be vastly improved by using an in-cluster Docker Hub mirror proxy. Read to the bottom of the README for how you need to adjust your Docker image references to accomodate. https://github.com/gisjedi/docker-registry-mirror
 * Ensure DCOS is free of any `scale-*` services. Delete it all. This will eliminate any legacy data for testing and cause your deploys to progress much faster.
 
-Checklist:
+### Checklist
+
+1. Deploy Vault https://github.com/ngageoint/scale/tree/master/dockerfiles/vault. You may need to clear out the `vault` key in Zookeeper if it has been previously initialized. This can be done using Exhibitor APIs:
+```
+curl -k 'https://omega.aisohio.net/exhibitor/exhibitor/v1/explorer/znode/vault' -X DELETE -H 'netflix-ticket-number: 1' -H 'netflix-reason: redeploy vault' -H 'netflix-user-name: meyerjd' --compressed
+```
 1. Deploy minimal `marathon.json` into DCOS via Services (https://your-dcos/services) or DCOS CLI:
 ```
 {
@@ -76,7 +81,9 @@ Checklist:
     }
   ],
   "env": {
-    "SCALE_VHOST": "scale.marathon.mesos",
+    "SCALE_VHOST": "scale.omega.aisohio.net",
+    "SECRETS_TOKEN": "ROOT_TOKEN_FROM_VAULT",
+    "SECRETS_URL":"https://scale-vault.marathon.l4lb.thisdcos.directory:8200",
     "DCOS_PACKAGE_FRAMEWORK_NAME": "scale",
     "ENABLE_BOOTSTRAP": "true",
     "ADMIN_PASSWORD": "admin"
@@ -100,18 +107,11 @@ Checklist:
 }
 ```
 1. Wait for all services to be healthy. Some may cycle a few times due to the timing of the launch of dependent services such as fluentd on elasticsearch. You should see `scale`, `scale-db`, `scale-elasticsearch`, `scale-fluentd`, `scale-rabbitmq`, `scale-ui`, `scale-webserver`.
-1. Once all services are healthy in DCOS, you can browse to the location you specified in the `SCALE_VHOST` environment variable. 
+1. Verify that all nodes have gone through cleanup phase and are healthy. https://scale.omega.aisohio.net/system/nodes?active=true&ready=true&paused=true&deprecated=true&offline=true&degraded=true&initial_cleanup=true&image_pull=true&scheduler_stopped=true&collapsed=true
+1. Verify that the message handlers are up and error-free: https://omega.aisohio.net/#/services/detail/%2Fscale/tasks?q=is%3Aactive+message (check logs link)
+1. Once all services are healthy in DCOS, you can browse to the location you specified in the `SCALE_VHOST` environment variable. In Omega, that is: https://scale.omega.aisohio.net/
 1. The Scale UI should appear and prompt you for a login. Use the default superuser admin username (`admin`) and password (`admin`) as configured via the `ADMIN_PASSWORD` environment variable.
 1. The next step is to ensure that authentication worked and identifies you properly. This can be done by clicking the avatar in the top-right of the UI - it should list you as 'Admin User'
-1. The final step is to ensure jobs and associated logs are functioning. Issue a POST at https://scale.marathon.mesos/api/v6/diagnostics/job/hello/ as outlined here for `num` of 100: https://ngageoint.github.io/scale/docs/rest/v6/diagnostic.html
-1. Using the Jobs page of the UI you should be able to validate that the job has moved from `RUNNING` to `COMPLETE` and the logs should allow you to see the `Hello Scale` output message on `stderr` and `stdout`. 
+1. Verify that all nodes have gone through cleanup phase and are healthy. https://scale.omega.aisohio.net/system/nodes?active=true&ready=true&paused=true&deprecated=true&offline=true&degraded=true&initial_cleanup=true&image_pull=true&scheduler_stopped=true&collapsed=true
+1. With an initial system configured, you can leverage the attached Postman collection and environment to test an end-to-end processing pipeline. 
 
-## End-to-end Deployment Test
-
-
-
-
-
-The current best practice is to leverage the Mesosphere Universal Installer (https://docs.mesosphere.com/1.10/installing/evaluation/aws/) to test against all supported DCOS versions with ephemeral AWS clusters. This should include both Enterprise and Community versions.
-
-The following minimal marathon.json may be used for one-sh
