@@ -109,12 +109,11 @@ The following steps outline the steps to validate a build prior to a release:
 	}
 	```
 1. Wait for all services to be healthy. Some may cycle a few times due to the timing of the launch of dependent services such as fluentd on elasticsearch. You should see `scale`, `scale-db`, `scale-elasticsearch`, `scale-fluentd`, `scale-rabbitmq`, `scale-ui`, `scale-webserver`.
-1. Verify that all nodes have gone through cleanup phase and are healthy. https://scale.omega.aisohio.net/system/nodes?active=true&ready=true&paused=true&deprecated=true&offline=true&degraded=true&initial_cleanup=true&image_pull=true&scheduler_stopped=true&collapsed=true
-1. Verify that the message handlers are up and error-free: https://omega.aisohio.net/#/services/detail/%2Fscale/tasks?q=is%3Aactive+message (check logs link)
 1. Once all services are healthy in DCOS, you can browse to the location you specified in the `SCALE_VHOST` environment variable. In Omega, that is: https://scale.omega.aisohio.net/
 1. The Scale UI should appear and prompt you for a login. Use the default superuser admin username (`admin`) and password (`admin`) as configured via the `ADMIN_PASSWORD` environment variable.
-1. The next step is to ensure that authentication worked and identifies you properly. This can be done by clicking the avatar in the top-right of the UI - it should list you as 'Admin User'
+1. The next step is to ensure that authentication worked and identifies you properly. This can be done by clicking the avatar in the top-right of the UI - it should list you as `Admin User`
 1. Verify that all nodes have gone through cleanup phase and are healthy. https://scale.omega.aisohio.net/system/nodes?active=true&ready=true&paused=true&deprecated=true&offline=true&degraded=true&initial_cleanup=true&image_pull=true&scheduler_stopped=true&collapsed=true
+1. Verify that the message handlers are up and error-free: https://omega.aisohio.net/#/services/detail/%2Fscale/tasks?q=is%3Aactive+message (check logs link)
 1. Drop test data into location for scanning. `/nas/DCOS/omega/testing/input/` should be used and test data can be found at `/nas/Data/happy-couples`.
 1. With an initial system configured, you can leverage our host workspace type Postman (newman) collection and environment to test an end-to-end processing pipeline. 
 	``` 
