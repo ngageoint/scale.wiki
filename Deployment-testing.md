@@ -63,50 +63,51 @@ The following steps outline the steps to validate a build prior to a release:
 ### Checklist
 
 1. Deploy Vault https://github.com/ngageoint/scale/tree/master/dockerfiles/vault. You may need to clear out the `vault` key in Zookeeper if it has been previously initialized. This can be done using Exhibitor APIs:
-```
-curl -k 'https://omega.aisohio.net/exhibitor/exhibitor/v1/explorer/znode/vault' -X DELETE -H 'netflix-ticket-number: 1' -H 'netflix-reason: redeploy vault' -H 'netflix-user-name: meyerjd' --compressed
-```
+	```
+	curl -k 'https://omega.aisohio.net/exhibitor/exhibitor/v1/explorer/znode/vault' -X DELETE -H 'netflix-ticket- 
+	number: 1' -H 'netflix-reason: redeploy vault' -H 'netflix-user-name: meyerjd' --compressed
+	```
 1. Deploy minimal `marathon.json` into DCOS via Services (https://your-dcos/services) or DCOS CLI:
-```
-{
-  "healthChecks": [
-    {
-      "gracePeriodSeconds": 300,
-      "intervalSeconds": 30,
-      "timeoutSeconds": 20,
-      "maxConsecutiveFailures": 3,
-      "protocol": "COMMAND",
-      "command": {
-        "value": "ps -ef | grep 'manage.py scale_scheduler' | grep -v grep > /dev/null"
-      }
-    }
-  ],
-  "env": {
-    "SCALE_VHOST": "scale.omega.aisohio.net",
-    "SECRETS_TOKEN": "ROOT_TOKEN_FROM_VAULT",
-    "SECRETS_URL":"https://scale-vault.marathon.l4lb.thisdcos.directory:8200",
-    "DCOS_PACKAGE_FRAMEWORK_NAME": "scale",
-    "ENABLE_BOOTSTRAP": "true",
-    "ADMIN_PASSWORD": "admin"
-  },
-  "gpus": 0,
-  "disk": 0,
-  "mem": 1024,
-  "cpus": 1,
-  "args": ["scale_scheduler"]
-  "container": {
-    "volumes": [],
-    "docker": {
-      "image": "geointdev/scale",
-      "forcePullImage": true,
-      "privileged": false
-    },
-    "type": "DOCKER"
-  },
-  "instances": 1,
-  "id": "/scale"
-}
-```
+	```
+	{
+	"healthChecks": [
+		{
+		"gracePeriodSeconds": 300,
+		"intervalSeconds": 30,
+		"timeoutSeconds": 20,
+		"maxConsecutiveFailures": 3,
+		"protocol": "COMMAND",
+		"command": {
+			"value": "ps -ef | grep 'manage.py scale_scheduler' | grep -v grep > /dev/null"
+		}
+		}
+	],
+	"env": {
+		"SCALE_VHOST": "scale.omega.aisohio.net",
+		"SECRETS_TOKEN": "ROOT_TOKEN_FROM_VAULT",
+		"SECRETS_URL":"https://scale-vault.marathon.l4lb.thisdcos.directory:8200",
+		"DCOS_PACKAGE_FRAMEWORK_NAME": "scale",
+		"ENABLE_BOOTSTRAP": "true",
+		"ADMIN_PASSWORD": "admin"
+	},
+	"gpus": 0,
+	"disk": 0,
+	"mem": 1024,
+	"cpus": 1,
+	"args": ["scale_scheduler"]
+	"container": {
+		"volumes": [],
+		"docker": {
+		"image": "geointdev/scale",
+		"forcePullImage": true,
+		"privileged": false
+		},
+		"type": "DOCKER"
+	},
+	"instances": 1,
+	"id": "/scale"
+	}
+	```
 1. Wait for all services to be healthy. Some may cycle a few times due to the timing of the launch of dependent services such as fluentd on elasticsearch. You should see `scale`, `scale-db`, `scale-elasticsearch`, `scale-fluentd`, `scale-rabbitmq`, `scale-ui`, `scale-webserver`.
 1. Verify that all nodes have gone through cleanup phase and are healthy. https://scale.omega.aisohio.net/system/nodes?active=true&ready=true&paused=true&deprecated=true&offline=true&degraded=true&initial_cleanup=true&image_pull=true&scheduler_stopped=true&collapsed=true
 1. Verify that the message handlers are up and error-free: https://omega.aisohio.net/#/services/detail/%2Fscale/tasks?q=is%3Aactive+message (check logs link)
@@ -116,8 +117,8 @@ curl -k 'https://omega.aisohio.net/exhibitor/exhibitor/v1/explorer/znode/vault' 
 1. Verify that all nodes have gone through cleanup phase and are healthy. https://scale.omega.aisohio.net/system/nodes?active=true&ready=true&paused=true&deprecated=true&offline=true&degraded=true&initial_cleanup=true&image_pull=true&scheduler_stopped=true&collapsed=true
 1. Drop test data into location for scanning. `/nas/DCOS/omega/testing/input/` should be used and test data can be found at `/nas/Data/happy-couples`.
 1. With an initial system configured, you can leverage our host workspace type Postman (newman) collection and environment to test an end-to-end processing pipeline. 
-``` 
-wget https://github.com/ngageoint/scale/blob/issue-1669/tests/postman/environment.json
-https://github.com/ngageoint/scale/blob/issue-1669/tests/postman/full-host-test.json
-newman run -k -e environment.json full-host-test.json
-```
+	``` 
+	wget https://github.com/ngageoint/scale/blob/issue-1669/tests/postman/environment.json
+	https://github.com/ngageoint/scale/blob/issue-1669/tests/postman/full-host-test.json
+	newman run -k -e environment.json full-host-test.json
+	```
