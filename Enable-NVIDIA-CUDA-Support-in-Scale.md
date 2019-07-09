@@ -1,6 +1,91 @@
 # NVIDIA CUDA support with Mesos Docker Containerizer
 
+# NVIDIA Support (Scale 7.0.0+)
 
+Scale now utilizes Nvidia-docker2 for all GPU dependent jobs. In Scale 7.0.0+ parallel execution of GPU jobs on multi-GPU cluster nodes is fully supported. 
+
+## Prerequisites
+
+- NVIDIA Kernel Driver for your GPU. 
+- docker-ce 18.09.2 or greater
+
+## Installation
+
+The following steps assume a RHEL/CentOS environment, but further instructions can be found at NVIDIA CUDA repo for other distros. Please note that these steps must be performed on ALL Mesos Agents with GPUS within the cluster to ensure uniform support for GPU acceleration. All steps are run as root.
+
+```bash
+
+# If you have nvidia-docker 1.0 installed: we need to remove it and all existing GPU containers
+docker volume ls -q -f driver=nvidia-docker | xargs -r -I{} -n1 docker ps -q -a -f volume={} | xargs -r docker rm -f
+sudo yum remove nvidia-docker
+
+# Add the package repositories
+distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
+curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.repo | \
+  sudo tee /etc/yum.repos.d/nvidia-docker.repo
+
+# Install nvidia-docker2 and reload the Docker daemon configuration
+sudo yum install -y nvidia-docker2
+sudo pkill -SIGHUP dockerd
+
+```
+
+## Test
+
+First we test nvidia-docker locally with the following command:
+
+```bash
+# Test nvidia-smi with the latest official CUDA image
+docker run --runtime=nvidia --rm nvidia/cuda:9.0-base nvidia-smi
+```
+
+Now we can verify functionality in Scale by adding a GPU enabled job into scale and running it. 
+
+
+**Note**: The response should list the job-type id assigned to this job.
+
+POST https:your-scale-url/api/v6/job-types/
+
+```json
+{
+    "docker_image": "nvidia/cuda:9.0-base",
+    "manifest":
+    {
+        "seedVersion": "1.0.0",
+        "job": {
+            "name": "gpu-test",
+            "jobVersion": "1.0.0",
+            "packageVersion": "1.0.0",
+            "title": "GPU Test 2",
+            "description": "stresses GPU",
+            "maintainer": {
+                "name": "AIS",
+                "organization": "Applied Information Sciences",
+                "email": ""
+            },
+            "timeout": 3600,
+                "interface": {
+                "command": "nvidia-smi"
+            },
+            "resources":
+            {
+                "scalar": [
+                    { "name": "gpus", "value": 1.0 }
+                ]
+            }
+        }
+    }
+}
+```
+
+Finally we can run the job in scale.
+
+POST https:your-scale-url/api/v6/jobs
+```json
+{
+    "job_type_id": 15
+}
+```
 
 
 # Legacy NVIDIA support (<Scale 7.0.0)
