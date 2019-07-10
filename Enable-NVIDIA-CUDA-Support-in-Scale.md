@@ -87,6 +87,14 @@ POST https:your-scale-url/api/v6/jobs
 }
 ```
 
+## Development
+
+If you are developing a docker container for use in scale but wish to test it out before deploying, you can mimic the way scale calls docker for GPU jobs simply by adding --runtime=nvidia to your docker command. 
+
+```bash
+docker run --runtime=nvidia someorg/mygpudockercontainer:latest
+```
+
 
 # Legacy NVIDIA support (<Scale 7.0.0)
 
