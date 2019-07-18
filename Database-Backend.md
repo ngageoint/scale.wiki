@@ -9,3 +9,14 @@ postgres://user:password@host[:port]/name
 ```
 
 _Note:_ It is critical to be aware that the user must have full access to a `scale` and `silo` schema within the defined database `name` where all respective tables will be created. PostGIS extension is also required in the database.
+
+## Marathon hosted Postgres
+
+While Scale will deploy a local Postgres cluster automatically during launch if `DATABASE_URL` is unset, this should never be relied on for anything beyond demonstration purposes. The default Postgres deployment has no mounted persistent storage, so all Scale configuration and data will be lost if there is a container restart.
+
+The following sample marathon.json would be a reasonable starting point to provide:
+
+```
+```
+
+While the default deployment of Postgres made by Scale isn't production worthy, some minor additions can be made to the marathon configuration for it to be satisfactory for a short-term solution. The simplest approach would be 
