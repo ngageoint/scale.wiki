@@ -117,7 +117,7 @@ The following steps outline the steps to validate a build prior to a release:
 1. Drop test data into location for scanning. `/nas/DCOS/omega/testing/input/` should be used and test data can be found at `/nas/Data/happy-couples`.
 1. With an initial system configured, you can leverage our host workspace type Postman (newman) collection and environment to test an end-to-end processing pipeline. 
 	``` 
-	wget https://github.com/ngageoint/scale/blob/issue-1669/tests/postman/environment.json
-	https://github.com/ngageoint/scale/blob/issue-1669/tests/postman/full-host-test.json
+	wget https://raw.githubusercontent.com/ngageoint/scale/master/tests/postman/environment.json
+	https://raw.githubusercontent.com/ngageoint/scale/master/tests/postman/full-host-test.json
 	newman run -k -e environment.json full-host-test.json
 	```
