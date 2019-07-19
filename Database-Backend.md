@@ -17,6 +17,69 @@ While Scale will deploy a local Postgres cluster automatically during launch if 
 The following sample marathon.json would be a reasonable starting point to provide:
 
 ```
+{
+  "id": "/scale-persistent-db",
+  "instances": 1,
+  "mem": 512,
+  "gpus": 0,
+  "cpus": 0.5,
+  "disk": 0,
+  "container": {
+    "portMappings": [
+      {
+        "containerPort": 5432,
+        "labels": {
+          "VIP_0": "//scale-persistent-db:5432"
+        },
+        "protocol": "tcp"
+      }
+    ],
+    "type": "DOCKER",
+    "volumes": [
+      {
+        "persistent": {
+          "size": 10240
+        },
+        "mode": "RW",
+        "containerPath": "/var/lib/postgresql/data"
+      }
+    ],
+    "docker": {
+      "image": "mdillon/postgis:9.5-alpine",
+      "forcePullImage": true
+    }
+  },
+  "networks": [
+    {
+      "mode": "container/bridge"
+    }
+  ],
+  "env": {
+    "POSTGRES_DB": "scale",
+    "POSTGRES_PASSWORD": "scale-pass",
+    "POSTGRES_USER": "scale-user"
+  },
+  "healthChecks": [
+    {
+      "gracePeriodSeconds": 300,
+      "intervalSeconds": 30,
+      "maxConsecutiveFailures": 3,
+      "portIndex": 0,
+      "timeoutSeconds": 15,
+      "delaySeconds": 15,
+      "protocol": "MESOS_TCP",
+      "ipProtocol": "IPv4"
+    }
+  ],
+  "residency": {
+    "relaunchEscalationTimeoutSeconds": 10,
+    "taskLostBehavior": "WAIT_FOREVER"
+  }
+}
 ```
 
-While the default deployment of Postgres made by Scale isn't production worthy, some minor additions can be made to the marathon configuration for it to be satisfactory for a short-term solution. The simplest approach would be 
+The above configuration will generate a persistent storage volume (10GiB) and pin Postgres to that node. This will protect you from data loss as long as that node remains in your cluster. Setting up a truly fault tolerant, local Postgres cluster is outside the scope of this guide.
+
+**To configure Scale to use the Postgres deployed as described above we need to set environment variables as below:**
+
+  - `DATABASE_URL`: `postgres://scale-user:scale-pass@scale-persistent-db.marathon.l4lb.thisdcos.directory:5432/scale`
