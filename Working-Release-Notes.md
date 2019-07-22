@@ -16,12 +16,12 @@ Dependencies
 - Message Broker (RabbitMQ 3.6 or Amazon Web Services SQS)
 - Vault 0.6.2+ (only if not using DC/OS Enterprise for secrets storage)
 
-Breaking Changes
-================
-- The trigger rule system was removed for this release. Jobs and recipes will need to be scheduled via configuration from the workspace.
-
 Future Deprecated (Do NOT include in release notes)
 ===================================================
+N/A
+
+Breaking Changes
+================
 The v5 REST API has been deprecated and replaced by the v6 REST API. See the REST API documentation for all of the details on the v6 REST API. The following list details some of the major changes from v5 to v6:
 
 - The /v5/jobs/executions/, /v5/job-executions/ and /v5/job-executions/{id}/ APIs are deprecated and have been replaced by /v6/jobs/{job-id}/executions/ and /v6/jobs/{job-id}/executions/{exe-num}/.
@@ -33,36 +33,163 @@ The v5 REST API has been deprecated and replaced by the v6 REST API. See the RES
 Deprecated
 ==========
 - Legacy job types are now deprecated. Please transition all of your job types to be [Seed-compliant](https://github.com/ngageoint/seed).
-- The v4 version of the REST API is now deprecated. We recommend that you migrate all use of the Scale REST API to use the new v5 REST API. The changes between the v4 and v5 versions are:
-  1. The /v4/sources/{id}/ API has been replaced by a v5 version. The new v5 version removes the "ingests" and "products" fields, which were expensive to include. To get the same information, users should now use /v5/sources/{id}/ingests/, /v5/sources/{id}/jobs/, and /v5/sources/{id}/products/. The new /v5/sources/{id}/ API also removes the ability to use the file name in the URL.
-  2. The /v4/status/ API has been replaced by a v5 version. The new v5 version is designed to be a near-real time look at the scheduler status and updates approximately every 5 seconds.
-  3. The /v4/nodes/ API has been replaced with a v5 version. The new v5 version removes the *port*, *slave_id*, *is_paused_errors*, and *last_offer* fields in the response.
-  4. The /v4/nodes/{id}/ API has been replaced with a v5 version. The new v5 version removes the *port*, *slave_id*, *is_paused_errors*, *last_offer*, *resources*, *disconnected*, and *job_exes_running* fields in the response.
-  5. The /v4/nodes/status/ API has been deprecated in favor of the new /v5/status/ API.
+
 
 Known Issues
 ============
-- N/A
+- Batch is not yet completely functional. This will be corrected by 7.1.0
 
 New Features
 ============
-- Added the missing job-type V6 API endpoints ([Issue 1529](https://github.com/ngageoint/scale/issues/1529))
-- Added is_paused and unmet_resources to the job type base serializer ([Issue 1528](https://github.com/ngageoint/scale/issues/1528))
-- Added support to allow periods and other characters in data type tags ([Issue 1518](https://github.com/ngageoint/scale/issues/1518))
+- 
 
 Enhancements/Updates
 ====================
-- N/A
+- #1697
+- #1696
+- #1685
+- #1672
+- #1669
+- #1668
+- #1667
+- #1673
+- #1660
+- #1659
+- #1658
+- #1656
+- #1649
+- #1647
+- #1646
+- #1645
+- #1644
+- #1641
+- #1639
+- #1634
+- #1633
+- #1631
+- #1623
+- #1617
+- #1613
+- #1611
+- #1608
+- #1604
+- #1599
+- #1591
+- #1590
+- #1589
+- #1583
+- #1581
+- #1571
+- #1570
+- #1568
+- #1567
+- #1551
+- #1547
+- #1541
+- #1540
+- #1538
+- #1537
+- #1536
+- #1533
+- #1531
+- #1528
+- #1527
+- #1526
+- #1525
+- #1520
+- #1516
+- #1511
+- #1508
+- #1503
+- #1500-02
+- #1493
+- #1492
+- #1483
+- #1482
+- #1468
+- #1445
+- #1391
+- #1377
+- #1335
+- #1322
+- #1317
+- #1306
+- #1297
+- #1296
+- #1282
+- #1270
+- #1181
+- #1155
+- #1149
+- #1055
+- #1042
+- #1032
+- #682
+- #588
+- #406
+- #280
+- #21
+
 
 Bug Fixes
 =========
-- Added a retry decoration when certain job-type messages were throwing deadlock exceptions ([Issue 1102](https://github.com/ngageoint/scale/issues/1102))
+- #1720
+- #1709
+- #1706
+- #1705
+- #1701
+- #1695
+- #1693
+- #1691
+- #1689
+- #1688
+- #1684
+- #1682
+- #1666
+- #1654
+- #1650
+- #1648
+- #1642
+- #1640
+- #1638
+- #1636
+- #1628
+- #1626
+- #1624
+- #1620
+- #1615
+- #1601
+- #1600
+- #1598
+- #1595
+- #1594
+- #1593
+- #1586
+- #1580
+- #1574
+- #1572
+- #1566
+- #1565
+- #1564
+- #1562
+- #1559
+- #1555
+- #1554
+- #1552
+- #1548
+- #1545
+- #1542
+- #1524
+- #1518
+- #1479
+- #1438
+- #1102
 
 Database Migrations
 ===================
 These are relatively quick database changes applied using [Django migrations](https://docs.djangoproject.com/en/1.11/topics/migrations/) to alter tables, constraints, indexes, etc. The migrations are applied during the start up of the Scale scheduler.
-- The ingest data_type field was replaced with a data_type_tags field
-- The source.ScaleFile data_type field was replaced with a data_type_tags field
+- Related to v5:
+- The ___ of the job type execution fields were removed.
 
 Database Updates
 ================
