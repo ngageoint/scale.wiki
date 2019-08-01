@@ -13,6 +13,8 @@ Scale now utilizes Nvidia-docker2 for all GPU dependent jobs. In Scale 7.0.0+ pa
 
 The following steps assume a RHEL/CentOS environment, but further instructions can be found at NVIDIA CUDA repo for other distros. Please note that these steps must be performed on ALL Mesos Agents with GPUS within the cluster to ensure uniform support for GPU acceleration. All steps are run as root.
 
+First step is to install nvidia-docker
+
 ```bash
 
 # If you have nvidia-docker 1.0 installed: we need to remove it and all existing GPU containers
@@ -32,7 +34,7 @@ sudo pkill -SIGHUP dockerd
 
 ## Test
 
-First we test nvidia-docker locally with the following command:
+Then we test nvidia-docker locally with the following command:
 
 ```bash
 # Test nvidia-smi with the latest official CUDA image
