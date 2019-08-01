@@ -46,6 +46,6 @@ Here is an example of a complete basic gpu manifest job
         }
 ```
 ### 3. Test your image locally
- to test locally refer to [this guide](https://github.com/ngageoint/scale/wiki/Enable-NVIDIA-CUDA-Support-in-Scale) for setting up nvidia docker, then you can mimic the way scale calls docker for GPU jobs simply by adding --runtime=nvidia to your docker command.
+ To test locally refer to [this guide](https://github.com/ngageoint/scale/wiki/Enable-NVIDIA-CUDA-Support-in-Scale) for setting up nvidia docker, then you can mimic the way scale calls docker for GPU jobs simply by adding --runtime=nvidia to your docker command.
 
 `docker run --runtime=nvidia someorg/mygpudockercontainer:latest`
