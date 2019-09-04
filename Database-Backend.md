@@ -5,7 +5,7 @@ Our deployment includes a default deployment of Postgres using a community Docke
 We are going to focus on the configuration of Scale to connect to various backends. There is one configuration setting used by the Scale deployment to configure the various system components: environment variable `DATABASE_URL`. This environment variable follows the syntax outlined at [dj-database-url](https://github.com/kennethreitz/dj-database-url#url-schema) project. In short, it follows the form:
 
 ```
-postgres://user:password@host[:port]/name
+postgis://user:password@host[:port]/name
 ```
 
 _Note:_ It is critical to be aware that the user must have full access to a `scale` and `silo` schema within the defined database `name` where all respective tables will be created. PostGIS extension is also required in the database.
@@ -82,4 +82,4 @@ The above configuration will generate a persistent storage volume (10GiB) and pi
 
 **To configure Scale to use the Postgres deployed as described above we need to set environment variables as below:**
 
-  - `DATABASE_URL`: `postgres://scale-user:scale-pass@scale-persistent-db.marathon.l4lb.thisdcos.directory:5432/scale`
+  - `DATABASE_URL`: `postgis://scale-user:scale-pass@scale-persistent-db.marathon.l4lb.thisdcos.directory:5432/scale`
