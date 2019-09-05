@@ -298,7 +298,7 @@ echo '{
       "maxConsecutiveFailures": 3,
       "protocol": "COMMAND",
       "command": {
-        "value": "ps -ef | grep 'manage.py scale_scheduler' | grep -v grep > /dev/null"
+        "value": "ps -ef | grep scale_scheduler | grep -v grep > /dev/null"
       }
     }
   ],
