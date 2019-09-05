@@ -9,8 +9,6 @@ Terraform will allow us to create all the infrastructure with minimal headache. 
 dcos.tf
 ```
 provider "aws" {
-  # Change your default region here
-  region = "us-east-1"
 }
 
 # Used to determine your public IP for forwarding rules
@@ -132,6 +130,25 @@ resource "aws_sqs_queue" "scale" {
   name = "scale-internal-messages"
 }
 
+resource "aws_sqs_queue_policy" "scale" {
+  queue_url = "${aws_sqs_queue.scale.id}"
+  policy    = <<POLICY
+{
+  "Version": "2012-10-17",
+  "Id": "sqspolicy",
+  "Statement": [
+    {
+      "Sid": "First",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "sqs:*",
+      "Resource": "${aws_sqs_queue.scale.arn}"
+    }
+  ]
+}
+POLICY
+}
+
 output "scale-support-internal-queue" {
   value = "${aws_sqs_queue.scale.name}"
 }
@@ -147,6 +164,9 @@ output "scale-support-elasticsearch" {
 
 feeds.tf
 ```
+##### SET THIS VALUE
+## Otherwise you will get a conflict with someone else's bucket names
+## since bucket names are AWS global (across all regions)
 variable "template_name" {
   type = "string"
   default = "scale-s3-test"
@@ -258,6 +278,13 @@ output "scale-output-bucket" {
 }
 ```
 
+You'll need to set the region and run the terraform plan / apply phases.
+```
+export AWS_REGION=us-east-1
+terraform plan -out .pf
+terraform apply .pf
+```
+
 Once these are created we need to deploy Scale. This can be done by taking the generated marathon.json and dropping into DCOS Admin UI:
 
 ```
@@ -299,5 +326,5 @@ echo '{
   },
   "instances": 1,
   "id": "/scale"
-}' | jq ".env.ELASTICSEARCH_URL=\"https://$(terraform output scale-support-elasticsearch):443\"" | jq ".env.DATABASE_URL=\"postgis://scaledemo:scaledemo-pass@$(terraform output scale-support-rds)/scaledemo\"" | jq ".env.SCALE_QUEUE_NAME=\"$(terraform output scale-support-internal-queue)\"" > scale.json
+}' | jq ".env.ELASTICSEARCH_URL=\"https://$(terraform output scale-support-elasticsearch):443\"" | jq ".env.DATABASE_URL=\"postgis://scaledemo:scaledemo-pass@$(terraform output scale-support-rds)/scaledemo\"" | jq ".env.SCALE_QUEUE_NAME=\"$(terraform output scale-support-internal-queue)\"" | jq ".env.SCALE_BROKER_URL=\"sqs://$AWS_REGION\""> scale.json
 ```
