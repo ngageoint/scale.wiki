@@ -99,4 +99,4 @@ A new batch may be created from an existing batch. This will just re-run all the
 ```
 
 ## Step 3: Watch batches run
-Once a batch has been created, it is automatcially queued to begin processing. Status may be viewed by navigating to the batches view page in the Scale UI (selecting Processing -> Batches from the main menu). Progress may also be viewed through the API by navigating to /v6/batches/{id}.
+Once a batch has been created, it is automatically queued to begin processing. Status may be viewed by navigating to the batches view page in the Scale UI (selecting Processing -> Batches from the main menu). Progress may also be viewed through the API by navigating to /v6/batches/{id}.
