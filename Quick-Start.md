@@ -280,7 +280,7 @@ output "scale-output-bucket" {
 
 You'll need to set the region and run the terraform plan / apply phases.
 ```
-export AWS_REGION=us-east-1
+export AWS_DEFAULT_REGION=us-east-1
 terraform plan -out .pf
 terraform apply .pf
 ```
