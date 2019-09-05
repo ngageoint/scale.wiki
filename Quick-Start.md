@@ -172,14 +172,18 @@ variable "template_name" {
   default = "scale-s3-test"
 }
 
+resource "random_id" "bucket_suffix" {
+  byte_length = 8
+}
+
 resource "aws_s3_bucket" "b_i" {
-  bucket = "${var.template_name}-input"
+  bucket = "${var.template_name}-input-${random_id.bucket_suffix.hex}"
   force_destroy = true
   acl    = "private"
 }
 
 resource "aws_s3_bucket" "b_o" {
-  bucket = "${var.template_name}-output"
+  bucket = "${var.template_name}-output-${random_id.bucket_suffix.hex}"
   force_destroy = true
   acl    = "private"
 }
@@ -326,5 +330,5 @@ echo '{
   },
   "instances": 1,
   "id": "/scale"
-}' | jq ".env.ELASTICSEARCH_URL=\"https://$(terraform output scale-support-elasticsearch):443\"" | jq ".env.DATABASE_URL=\"postgis://scaledemo:scaledemo-pass@$(terraform output scale-support-rds)/scaledemo\"" | jq ".env.SCALE_QUEUE_NAME=\"$(terraform output scale-support-internal-queue)\"" | jq ".env.SCALE_BROKER_URL=\"sqs://$AWS_REGION\""> scale.json
+}' | jq ".env.SCALE_VHOST=\"$(terraform output public-agents-loadbalancer)\"" | jq ".env.ELASTICSEARCH_URL=\"https://$(terraform output scale-support-elasticsearch):443\"" | jq ".env.DATABASE_URL=\"postgis://scaledemo:scaledemo-pass@$(terraform output scale-support-rds)/scaledemo\"" | jq ".env.SCALE_QUEUE_NAME=\"$(terraform output scale-support-internal-queue)\"" | jq ".env.SCALE_BROKER_URL=\"sqs://$AWS_REGION\""> scale.json
 ```
