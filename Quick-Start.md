@@ -285,6 +285,8 @@ output "scale-output-bucket" {
 You'll need to set the region and run the terraform plan / apply phases.
 ```
 export AWS_DEFAULT_REGION=us-east-1
+eval $(ssh-agent)
+ssh-add ~/.ssh/id_rsa
 terraform plan -out .pf
 terraform apply .pf
 ```
@@ -330,5 +332,5 @@ echo '{
   },
   "instances": 1,
   "id": "/scale"
-}' | jq ".env.SCALE_VHOST=\"$(terraform output public-agents-loadbalancer)\"" | jq ".env.ELASTICSEARCH_URL=\"https://$(terraform output scale-support-elasticsearch):443\"" | jq ".env.DATABASE_URL=\"postgis://scaledemo:scaledemo-pass@$(terraform output scale-support-rds)/scaledemo\"" | jq ".env.SCALE_QUEUE_NAME=\"$(terraform output scale-support-internal-queue)\"" | jq ".env.SCALE_BROKER_URL=\"sqs://$AWS_REGION\""> scale.json
+}' | jq ".env.SCALE_VHOST=\"$(terraform output public-agents-loadbalancer)\"" | jq ".env.ELASTICSEARCH_URL=\"https://$(terraform output scale-support-elasticsearch):443\"" | jq ".env.DATABASE_URL=\"postgis://scaledemo:scaledemo-pass@$(terraform output scale-support-rds)/scaledemo\"" | jq ".env.SCALE_QUEUE_NAME=\"$(terraform output scale-support-internal-queue)\"" | jq ".env.SCALE_BROKER_URL=\"sqs://$AWS_DEFAULT_REGION\""> scale.json
 ```
