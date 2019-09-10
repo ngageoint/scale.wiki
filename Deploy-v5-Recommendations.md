@@ -78,7 +78,7 @@ Now to deploy Scale 5.9.5:
     "type": "DOCKER",
     "volumes": [],
     "docker": {
-      "image": "geoint/scale:5.9.4",
+      "image": "geoint/scale:5.9.6",
       "forcePullImage": true,
       "privileged": false,
       "parameters": []
