@@ -94,7 +94,7 @@ The following steps outline the steps to validate a build prior to a release:
 	"disk": 0,
 	"mem": 1024,
 	"cpus": 1,
-	"args": ["scale_scheduler"]
+	"args": ["scale_scheduler"],
 	"container": {
 		"volumes": [],
 		"docker": {
