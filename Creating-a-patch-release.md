@@ -26,3 +26,25 @@ docker push yourhubaccount/scale
 git tag 5.8.1
 git push --tags
 ```
+
+## Transfer release tag
+
+If we need to transfer the git repository across an airgap we can make a very small payload by using Git Bundle:
+
+```
+# Create commit bundle, adjust since days back to reflect time it took to make release
+git bundle create 5.8.1.bundle --since=7.days 5.8.1
+git bundle verify 5.8.1.bundle
+# The above verify should show the parent commit and the tag
+```
+
+Now the generated bundle can be transferred to the target environment. Once there it can be restored into the git repository:
+
+```
+# apply tag to local repo (must be CWD)
+git pull /file/path/5.8.1.bundle --tags
+# push tag to remote
+git push --tags
+```
+
+Assuming your target repo has the parent commit, your new tag will be made available.
