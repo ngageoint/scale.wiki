@@ -14,7 +14,7 @@ Unless an existing batch is being re-processed, batches in Scale 7 utilize the n
         "json":  {"input_c": 999, {"input_d": {"greeting": "hello"}}}
      },
      "global_parameters": { 
-        "files": [{"name": "input_a"}, {"name": "input_b", "media_types": ["application/json"], "required": false, "multiple": True}],
+        "files": [{"name": "input_a"}, {"name": "input_b", "media_types": ["application/json"], "required": false, "multiple": true}],
         "json":  [{"name": "input_c", "type": "integer"}, {"name": "input_d", "type": "object", "required": false}]
      },
      "parameters": {
