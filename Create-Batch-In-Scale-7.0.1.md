@@ -14,12 +14,12 @@ Unless an existing batch is being re-processed, batches in Scale 7 utilize the n
         "json":  {"input_c": 999, {"input_d": {"greeting": "hello"}}}
      },
      "global_parameters": { 
-        "files": [{"name": "input_a"}, {"name": "input_b", "media_types": ["application/json"], "required": False, "multiple": True}],
-        "json":  [{"name": "input_c", "type": "integer"}, {"name": "input_d", "type": "object", "required": False}]
+        "files": [{"name": "input_a"}, {"name": "input_b", "media_types": ["application/json"], "required": false, "multiple": True}],
+        "json":  [{"name": "input_c", "type": "integer"}, {"name": "input_d", "type": "object", "required": false}]
      },
      "parameters": {
-        "files": [{"name": "input_e" }, {"name": "input_f", "media_types": ["application/json"], "required": False, "multiple": True}],
-        "json":  [{"name": "input_g", "type": "integer"}, {"name": "input_h", "type": "object", "required": False}]
+        "files": [{"name": "input_e" }, {"name": "input_f", "media_types": ["application/json"], "required": false, "multiple": true}],
+        "json":  [{"name": "input_g", "type": "integer"}, {"name": "input_h", "type": "object", "required": false}]
      }
    }
 }
@@ -70,9 +70,9 @@ The following sample JSON will create a new batch using the dataset with the id 
    "recipe_type_id": 208,
    "definition": {
       "dataset": 1,
-      "supersedes": True,
+      "supersedes": true,
       "forced_nodes": {
-         "all": True
+         "all": true
       }
    },
    "configuration": {
