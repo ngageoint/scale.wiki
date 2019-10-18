@@ -181,7 +181,8 @@ Our INPUT_IMAGE.metadata.json is of the form:
   },
   "properties": {
     "dataStarted": "2019-10-14T00:00:00Z",
-    "dataEnded": "2019-10-14T00:01:00Z"
+    "dataEnded": "2019-10-14T00:01:00Z",
+    "dataTypes": [ "one", "two", "three" ]
   }
 }
 ```
