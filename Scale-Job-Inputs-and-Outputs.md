@@ -165,10 +165,10 @@ Within our `watermarked.png.metadata.json` to set a geometry and start - end dat
 
 ## Source Input Metadata
 
-Scale must ingest files before it is able to offer them to jobs. Doing so provides a very limited set of information (file size, storage location, name, etc.), but for more in depth knowledge, reading of actual data contents is required. This is often performed by a special purpose job that sits at the top of a recipe to extract this data type specific information. This job accepts an input file just like any other job, but will have the unique task of mutating the metadata of an input, as opposed to an output product. Let's take our image watermarker example again, but this time assume we want to augment the metadata of the `INPUT_IMAGE` file. To do so we write a metadata sidecar in a similar fashion, but it must live in the `OUTPUT_DIR`. For example:
+Scale must ingest files before it is able to offer them to jobs. Doing so provides a very limited set of information (file size, storage location, name, etc.), but for more in depth knowledge, reading of actual data contents is required. This is often performed by a special purpose job that sits at the top of a recipe to extract this data type specific information. This job accepts an input file just like any other job, but will have the unique task of mutating the metadata of an input, as opposed to an output product. Let's take our image watermarker example again, but this time assume we want to augment the metadata of the `INPUT_IMAGE` file. To do so we write a metadata sidecar in a similar fashion, but it must live in the `OUTPUT_DIR`. Consider the following files within the container environment:
 
-* `/scale/input_data/INPUT_IMAGE/sample_image.png`: Runtime injected input file.
-* `$OUTPUT_DIR/INPUT_IMAGE.metadata.json`: Uses the input interface key name for prefix, not the run_time injected file_name.
+* `/scale/input_data/INPUT_IMAGE/sample_image.png`: Runtime injected input file. Created by Scale.
+* `$OUTPUT_DIR/INPUT_IMAGE.metadata.json`: Uses the input interface key name for prefix, not the run_time injected file_name. Created by algorithm developer to pass metadata back to Scale.
 
 Our INPUT_IMAGE.metadata.json is of the form:
 
@@ -186,5 +186,7 @@ Our INPUT_IMAGE.metadata.json is of the form:
   }
 }
 ```
+
+Once captured by Scale on job completion, this will be provided in the Scale Context to any downstream Jobs or conditional evaluations within the parent Recipe. 
 
 ## JSON Output
