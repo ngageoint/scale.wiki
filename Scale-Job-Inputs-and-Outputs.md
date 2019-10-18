@@ -165,4 +165,25 @@ Within our `watermarked.png.metadata.json` to set a geometry and start - end dat
 
 ## Source Input Metadata
 
+Scale must ingest files before it is able to offer them to jobs. Doing so provides a very limited set of information (file size, storage location, name, etc.), but for more in depth knowledge, reading of actual data contents is required. This is often performed by a special purpose job that sits at the top of a recipe to extract this data type specific information. This job accepts an input file just like any other job, but will have the unique task of mutating the metadata of an input, as opposed to an output product. Let's take our image watermarker example again, but this time assume we want to augment the metadata of the `INPUT_IMAGE` file. To do so we write a metadata sidecar in a similar fashion, but it must live in the `OUTPUT_DIR`. For example:
+
+* `/scale/input_data/INPUT_IMAGE/sample_image.png`: Runtime injected input file.
+* `$OUTPUT_DIR/INPUT_IMAGE.metadata.json`: Uses the input interface key name for prefix, not the run_time injected file_name.
+
+Our INPUT_IMAGE.metadata.json is of the form:
+
+```
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [125.6, 10.1]
+  },
+  "properties": {
+    "dataStarted": "2019-10-14T00:00:00Z",
+    "dataEnded": "2019-10-14T00:01:00Z"
+  }
+}
+```
+
 ## JSON Output
