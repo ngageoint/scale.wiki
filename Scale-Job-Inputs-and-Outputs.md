@@ -68,7 +68,9 @@ When Scale launches this job it will provide the following at run-time:
 ** `ALLOCATED_CPUS`: The CPU cores (can be fractional) dedicated
 ** `ALLOCATED_MEM`: The memory (in Mebibytes) allocated
 ** `INPUT_IMAGE`: The absolute path to the input file
-** `INPUT_METADATA`: The absolute path to Scale metadata in JSON format. 
+** `INPUT_METADATA`: The absolute path to Scale metadata in JSON format. This provides detailed information on all inputs that are provided both from a job or the recipe which it is contained in.
 ** `OUTPUT_DIR`: The absolute path to where you must write output files and metadata.
 
-## Outputs Files
+## Outputs
+
+Scale will provide capture of the output file for you. Your algorithm must write its output image to a name that matches `$OUTPUT_DIR/*_watermark.png`. Thats all there is to it! There are more advanced options that are documented below.
